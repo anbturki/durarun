@@ -1,0 +1,15 @@
+*
+!go.mod
+!go.sum
+!cmd/
+!domain/
+!embed/
+!enginetest/
+!internal/
+!protocol/
+**/*_test.go
+**/testdata/
+**/.env
+**/.env.*
+**/*.pem
+**/*.key

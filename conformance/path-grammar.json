@@ -1,0 +1,258 @@
+{
+  "$schema-note": "Language-neutral golden fixtures for the dotted-path grammar that scopes work by a field of the event payload. There is one implementation, the engine's. The vectors are a regression pin on it and the contract a second reader would have to meet: two implementations of one grammar drift silently and produce a wrong flow key rather than an error. Every reader listed under meta.readers MUST reproduce every value here.",
+  "meta": {
+    "grammar": "durarun.path.v0",
+    "generatedFrom": "domain/flowkey.go (ValidKeyPath, DeriveKey)",
+    "readers": ["domain/flowkey_vectors_test.go (ValidKeyPath, DeriveKey)"],
+    "date": "2026-08-04"
+  },
+  "pathValidity": {
+    "source": {
+      "engine": "domain/flowkey.go (ValidKeyPath)"
+    },
+    "rules": [
+      "A path is a dot-separated list of segments. There is no array-index syntax and no escaping, so a leading dot, a trailing dot and a repeated dot are the only structural faults there are.",
+      "The empty path is VALID. It selects the workflow-global scope by design, so refusing it would refuse the default.",
+      "Any other path with an empty segment is INVALID. It derives to \"\" and would silently collapse every event into that one shared scope, which is the failure this check exists to stop.",
+      "Validity is structural only. A well-formed path naming a field the payload does not carry is valid here and resolves to \"\" in pathResolution."
+    ],
+    "vectors": [
+      {
+        "id": "PV-01",
+        "path": "",
+        "valid": true,
+        "why": "The empty path selects the workflow-global scope. Both implementations return early on it before splitting, so this pins the one case where an empty segment is allowed."
+      },
+      {
+        "id": "PV-02",
+        "path": "accountId",
+        "valid": true,
+        "why": "A single segment, the common case. Pins that a path with no dot at all is not mistaken for a malformed one."
+      },
+      {
+        "id": "PV-03",
+        "path": "user.id",
+        "valid": true,
+        "why": "Nested traversal. Pins that a dot is a separator and never part of a name."
+      },
+      {
+        "id": "PV-04",
+        "path": ".id",
+        "valid": false,
+        "why": "Leading dot: the first segment is empty. An implementation that trimmed the string before splitting, or that skipped empty leading segments, would accept this and then derive \"\" for every event."
+      },
+      {
+        "id": "PV-05",
+        "path": "id.",
+        "valid": false,
+        "why": "Trailing dot: the last segment is empty. Go's strings.Split yields that empty tail; a splitter that drops trailing empties would wrongly accept this."
+      },
+      {
+        "id": "PV-06",
+        "path": "user..id",
+        "valid": false,
+        "why": "Doubled dot: an interior empty segment. This is the typo shape a hand-edited config actually produces."
+      },
+      {
+        "id": "PV-07",
+        "path": ".",
+        "valid": false,
+        "why": "A path that is only a dot. Two empty segments and no name at all. It is not the empty path and MUST NOT be treated as one."
+      }
+    ]
+  },
+  "pathResolution": {
+    "source": {
+      "engine": "domain/flowkey.go (DeriveKey)"
+    },
+    "rules": [
+      "'path' is written in ENGINE form, resolved against the payload document directly. The connector resolves against a wrapped envelope that carries the decoded payload under 'value', so its reader prepends 'value.' to every path here. The operation either side of that prefix is the same one.",
+      "'json' carries the payload as a JSON value. A vector that needs a document which is not valid JSON carries 'rawJson' (a string holding the exact bytes) INSTEAD of 'json', because a malformed document cannot be expressed as a JSON value. Exactly one of the two fields is present per vector.",
+      "Nothing here errors. A missing field, a non-scalar value, a malformed document and a path running deeper than the data all resolve to \"\", which means the workflow-global scope.",
+      "Only an object is descended into. There is no index syntax, so an array reached at any segment ends resolution at \"\" and MUST NEVER be treated as an indexable container.",
+      "Scalars render as: string verbatim; bool via strconv.FormatBool; number via strconv.FormatFloat(v, 'f', -1, 64). The 'f' verb is load-bearing - see PR-11."
+    ],
+    "vectors": [
+      {
+        "id": "PR-01",
+        "json": {
+          "user": {
+            "id": "u-1"
+          },
+          "amount": 42
+        },
+        "path": "user.id",
+        "expected": "u-1",
+        "why": "Nested object traversal, the case the grammar exists for. A real hit through two segments."
+      },
+      {
+        "id": "PR-02",
+        "json": {
+          "user": {
+            "id": "u-1"
+          }
+        },
+        "path": "account",
+        "expected": "",
+        "why": "Missing top-level field. The engine reads a zero value out of the map and the connector checks presence; both MUST answer \"\" rather than treating the absence as a fault."
+      },
+      {
+        "id": "PR-03",
+        "json": {
+          "user": {
+            "id": "u-1"
+          }
+        },
+        "path": "user.email",
+        "expected": "",
+        "why": "Missing nested field. Distinct from PR-02 because the traversal succeeds for one segment before finding nothing."
+      },
+      {
+        "id": "PR-04",
+        "json": {
+          "lines": [
+            {
+              "sku": "abc"
+            }
+          ]
+        },
+        "path": "lines.sku",
+        "expected": "",
+        "why": "An array reached at an intermediate segment. There is no way to say which element, so resolution stops. An implementation that helpfully descended into the first element would produce a flow key the config never asked for."
+      },
+      {
+        "id": "PR-05",
+        "json": {
+          "lines": ["a", "b"]
+        },
+        "path": "lines.0",
+        "expected": "",
+        "why": "'0' is a segment name, not an index. The grammar has no index syntax, so this looks up a field called \"0\" on a value that is not an object and finds nothing."
+      },
+      {
+        "id": "PR-06",
+        "json": {
+          "lines": ["a", "b"]
+        },
+        "path": "lines",
+        "expected": "",
+        "why": "A path landing ON an array. It resolves to \"\", never to the JSON text of the array, which would make the flow key the whole payload fragment."
+      },
+      {
+        "id": "PR-07",
+        "json": {
+          "user": {
+            "id": "u-1"
+          }
+        },
+        "path": "user",
+        "expected": "",
+        "why": "A path landing ON an object. Same rule as PR-06: only a scalar is a key."
+      },
+      {
+        "id": "PR-08",
+        "json": {
+          "id": null
+        },
+        "path": "id",
+        "expected": "",
+        "why": "An explicit null leaf. A present-but-null field is indistinguishable from an absent one for scoping purposes, and both give the workflow-global scope."
+      },
+      {
+        "id": "PR-09",
+        "json": {
+          "user": null
+        },
+        "path": "user.id",
+        "expected": "",
+        "why": "Descending INTO a null. The engine finds a non-map and the connector finds a non-object; neither may panic on the nil."
+      },
+      {
+        "id": "PR-10",
+        "rawJson": "{\"id\": ",
+        "path": "id",
+        "expected": "",
+        "why": "A document that is not valid JSON. Resolution answers \"\" rather than erroring, because a malformed payload must not stop the run from being scoped at all. See the rawJson convention in rules."
+      },
+      {
+        "id": "PR-11",
+        "json": {
+          "id": 42
+        },
+        "path": "id",
+        "expected": "42",
+        "why": "THE critical vector. A JSON integer arrives as a float64 in both implementations, and an id read out of a payload has to come back as the digits it was written as. strconv.FormatFloat(v, 'f', -1, 64) gives \"42\"; fmt %v or the 'g'/'e' verbs give \"4.2e+01\", which would scope every run under a key the payload never contained."
+      },
+      {
+        "id": "PR-12",
+        "json": {
+          "id": 1234567890123
+        },
+        "path": "id",
+        "expected": "1234567890123",
+        "why": "A large integer, the shape a real account or order id has. Under fmt %v this renders \"1.234567890123e+12\". The 'f' verb keeps it in digits with no decimal point and no exponent."
+      },
+      {
+        "id": "PR-13",
+        "json": {
+          "id": 1e21
+        },
+        "path": "id",
+        "expected": "1000000000000000000000",
+        "why": "The exponent edge: 1e21 is where Go's shortest float formatting switches to exponent form on its own. 'f' never does, so the digits stay."
+      },
+      {
+        "id": "PR-14",
+        "json": {
+          "total": 42.5
+        },
+        "path": "total",
+        "expected": "42.5",
+        "why": "A fractional number. Precision -1 means the shortest form that round-trips, so no trailing zeros are invented and \"42.50\" would be a divergence."
+      },
+      {
+        "id": "PR-15",
+        "json": {
+          "paid": true
+        },
+        "path": "paid",
+        "expected": "true",
+        "why": "Bool true via strconv.FormatBool. Lowercase, unquoted."
+      },
+      {
+        "id": "PR-16",
+        "json": {
+          "paid": false
+        },
+        "path": "paid",
+        "expected": "false",
+        "why": "Bool false. Paired with PR-15 because an implementation that treated a falsy scalar as absent would return \"\" here and pass PR-15."
+      },
+      {
+        "id": "PR-17",
+        "json": {
+          "id": "u-1"
+        },
+        "path": "id",
+        "expected": "u-1",
+        "why": "A string value is the identity case: no quoting, no trimming, no escaping."
+      },
+      {
+        "id": "PR-18",
+        "json": {
+          "a": "scalar"
+        },
+        "path": "a.b",
+        "expected": "",
+        "why": "Descending PAST a scalar. The path runs deeper than the data; it selects nothing rather than the scalar it passed through."
+      },
+      {
+        "id": "PR-19",
+        "rawJson": "",
+        "path": "id",
+        "expected": "",
+        "why": "An empty document. The engine short-circuits on zero-length input; the connector sees text that is not JSON. Both answer \"\", so a record with no payload is scoped globally rather than refused."
+      }
+    ]
+  }
+}

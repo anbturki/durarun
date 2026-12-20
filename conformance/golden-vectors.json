@@ -1,0 +1,772 @@
+{
+  "$schema-note": "Language-neutral golden fixtures for the connect protocol (v0). Every SDK's offline conformance tier MUST reproduce every value here. The step-id hash vectors are byte-exact (an SDK computes the hash and compares the hex string). The envelope and opcode vectors are semantic round-trip vectors (decode -> assert fields; encode -> assert fields present with the documented types) because byte-exact envelope equality would require a canonical JSON key order that the protocol does not mandate.",
+  "meta": {
+    "protocol": "duraton.connect.v0",
+    "protocolBodyVersion": 1,
+    "generatedBy": "bun run vectors:generate in sdk, from sdk/scripts/golden-vectors-file.ts"
+  },
+  "stepIdHash": {
+    "algorithm": "lowercase_hex( SHA-256( utf8_bytes(name) ) )",
+    "source": "sdk/src/protocol/wire.ts (hashStepId)",
+    "rules": [
+      "Input is the UTF-8 encoding of the *deduplicated* human step id (see stepIdDedup). No salt, no separators, no length prefix.",
+      "Output is lowercase hex of the full 32-byte digest, always exactly 64 hex chars.",
+      "Case-sensitive. No Unicode normalization (NFC/NFD/case-fold) is applied before hashing - hash the raw UTF-8 bytes."
+    ],
+    "vectors": [
+      {
+        "id": "HV-01",
+        "name": "charge",
+        "expected": "97488fbab3282166738a47c2f619037228568494475d4ac107c46c02678cb728",
+        "why": "Canonical vector shared with the engine, which pins it in its own hash tests.",
+        "authoritative": true
+      },
+      {
+        "id": "HV-02",
+        "name": "charge:1",
+        "expected": "c4cf5b994d81d4e39be60158eab188add2e93d67e41fa26eaa35ebd4151c2834",
+        "why": "Canonical dedup vector (2nd use of 'charge'), pinned by the engine's hash tests.",
+        "authoritative": true
+      },
+      {
+        "id": "HV-03",
+        "name": "charge:2",
+        "expected": "095afe19c8051cb486b7237eba1e3c7e607a347f18dfd61f5f1a221fd7580362",
+        "why": "Added coverage: 3rd use of 'charge'. Pins that the suffix is the raw 1-based repeat count with no zero-padding."
+      },
+      {
+        "id": "HV-04",
+        "name": "ship",
+        "expected": "e5d5b971139eefeb36d6edb9938fa246740c90da2003626487eb2d5d9646aec6",
+        "why": "Case-sensitivity pair (lower). MUST differ from HV-05."
+      },
+      {
+        "id": "HV-05",
+        "name": "Ship",
+        "expected": "40970cf7b5e2e4deffe19b3447affc897de1f9ee34b8a391cf6975be024e2ed1",
+        "why": "Case-sensitivity pair (upper). Confirms no case-folding."
+      },
+      {
+        "id": "HV-06",
+        "name": "",
+        "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "why": "Empty string edge. This is the SHA-256 of zero bytes; a non-JS SDK that special-cases empty input would diverge here."
+      },
+      {
+        "id": "HV-07",
+        "name": " ",
+        "expected": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068",
+        "why": "Single ASCII space. Confirms no trimming/whitespace stripping before hashing."
+      },
+      {
+        "id": "HV-08",
+        "name": "café",
+        "nameBytesUtf8Hex": "636166c3a9",
+        "expected": "850f7dc43910ff890f8879c0ed26fe697c93a067ad93a7d50f466a7028a9bf4e",
+        "why": "Unicode Latin-1 accent. 'é' is U+00E9 PRECOMPOSED (2 UTF-8 bytes c3 a9). Pins that the id is hashed as precomposed UTF-8, not decomposed."
+      },
+      {
+        "id": "HV-09",
+        "name": "café",
+        "nameCodepoints": "U+0063 U+0061 U+0066 U+0065 U+0301",
+        "nameBytesUtf8Hex": "63616665cc81",
+        "expected": "81ef060bcd98adc7824eb5c1ada83c32491b16018e11e79f00ab9d09e04b015a",
+        "why": "DECOMPOSED form of HV-08: 'e' + U+0301 COMBINING ACUTE. Byte-different from HV-08 and MUST hash differently. This is the critical no-normalization vector: an SDK that NFC-normalizes ids before hashing would collapse HV-08 and HV-09 to the same key and silently corrupt replay."
+      },
+      {
+        "id": "HV-10",
+        "name": "日本語",
+        "expected": "77710aedc74ecfa33685e33a6c7df5cc83004da1bdcef7fb280f5c2b2e97e0a5",
+        "why": "Multi-byte CJK. Confirms UTF-8 (not UTF-16 / not per-language default) encoding."
+      },
+      {
+        "id": "HV-11",
+        "name": "🚀",
+        "nameCodepoints": "U+1F680",
+        "nameBytesUtf8Hex": "f09f9a80",
+        "expected": "ebbc0b2870eb323f2b6cffa5c493ceef81ae7eb36afc73d4e0367301631daec5",
+        "why": "Astral-plane emoji (4-byte UTF-8, surrogate pair in UTF-16). A JS SDK using String.length or Go code using rune count would still hash the same bytes; this pins that."
+      },
+      {
+        "id": "HV-12",
+        "name": "step:with:colons",
+        "expected": "67f7c4535f6593473eb9ce03c702650193bd5df8dcf4616378b50ded8491d617",
+        "why": "A human id that itself contains colons is hashed verbatim (its 1st use is bare). Confirms the ':n' dedup suffix is appended structurally by the dedup layer, never parsed out of the human id."
+      },
+      {
+        "id": "HV-14",
+        "name": "Ünïçödé:1",
+        "expected": "b594a6bc8e3c4842b2265e0322a891f041980e7ee87f566d064a296ecd2936b2",
+        "why": "Unicode id carrying a dedup suffix. Confirms the suffix is appended to the UTF-8 id before hashing, not to some transcoded form."
+      },
+      {
+        "id": "HV-15",
+        "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "nameLength": 256,
+        "expected": "02d7160d77e18c6447be80c2e355c7ed4388545271702c50253b0914c65ce5fe",
+        "why": "Long id (256 'a'). Confirms no truncation / no length cap before hashing."
+      }
+    ]
+  },
+  "stepIdDedup": {
+    "source": "sdk/src/runtime/step-proxy.ts (createStepProxy)",
+    "algorithm": "Per-pass Map<string,int> 'seen', incremented SYNCHRONOUSLY at each dispatch (before any await). n = seen[id] (default 0); seen[id] = n+1; name = n==0 ? id : id + ':' + n. Then hashStepId(name).",
+    "vectors": [
+      {
+        "id": "DV-01",
+        "calls": [
+          "charge",
+          "charge",
+          "charge"
+        ],
+        "expectedNames": [
+          "charge",
+          "charge:1",
+          "charge:2"
+        ],
+        "expectedHashes": [
+          "97488fbab3282166738a47c2f619037228568494475d4ac107c46c02678cb728",
+          "c4cf5b994d81d4e39be60158eab188add2e93d67e41fa26eaa35ebd4151c2834",
+          "095afe19c8051cb486b7237eba1e3c7e607a347f18dfd61f5f1a221fd7580362"
+        ],
+        "why": "First use bare, then :1, :2. The names feed hashStepId, matching HV-01/02/03."
+      },
+      {
+        "id": "DV-02",
+        "calls": [
+          "charge",
+          "ship",
+          "charge"
+        ],
+        "expectedNames": [
+          "charge",
+          "ship",
+          "charge:1"
+        ],
+        "why": "The counter is per-id, not global. The intervening 'ship' does not advance 'charge''s counter."
+      },
+      {
+        "id": "DV-04",
+        "note": "ORDERING INVARIANT (not a byte vector): given two concurrent branches (Promise.all / goroutines / asyncio.gather) that both call ctx.step.run('x'), the ':n' suffix MUST be assigned by dispatch order, decided synchronously before the step body is awaited - NOT by which branch completes first. A replay MUST produce the identical name->hash mapping regardless of completion order. Verified offline by driving dispatch from two interleaved coroutines and asserting stable names across 100 shuffled runs."
+      }
+    ]
+  },
+  "envelopes": {
+    "note": "Semantic round-trip vectors. 'decode' vectors: given this JSON frame, an SDK MUST parse the listed fields to the listed values. 'encode' vectors: given this logical message, an SDK MUST emit a frame that decodes back to these fields (key ORDER is not asserted; presence/absence and value/type ARE). leaseId MUST be omitted on send and ignored on receipt.",
+    "source": "sdk/src/connect/connect.ts, sdk/src/connect/register.ts, sdk/src/runtime/execute.ts, sdk/src/protocol/wire.ts",
+    "vectors": [
+      {
+        "id": "EV-01",
+        "dir": "decode",
+        "type": "hello",
+        "frame": {
+          "type": "hello",
+          "payload": {
+            "protocol": "duraton.connect.v0",
+            "protocolVersion": 1,
+            "heartbeatMs": 30000
+          }
+        },
+        "assert": {
+          "protocolVersion": 1,
+          "compatible": true,
+          "pingIntervalCap": 30000
+        },
+        "why": "Engine's first frame. Runner must accept protocolVersion 1 and cap its ping interval at min(configured, heartbeatMs)."
+      },
+      {
+        "id": "EV-02",
+        "dir": "decode",
+        "type": "hello",
+        "frame": {
+          "type": "hello",
+          "payload": {
+            "heartbeatMs": 30000
+          }
+        },
+        "assert": {
+          "protocolVersion": "absent",
+          "compatible": true
+        },
+        "why": "Absent protocolVersion is compatible (lenient on absence). A polyglot SDK MUST NOT require the field."
+      },
+      {
+        "id": "EV-03",
+        "dir": "decode",
+        "type": "hello",
+        "frame": {
+          "type": "hello",
+          "payload": {
+            "protocolVersion": 2,
+            "heartbeatMs": 30000
+          }
+        },
+        "assert": {
+          "compatible": false,
+          "action": "close-and-suppress-reconnect"
+        },
+        "why": "Present mismatch is fail-closed. Runner logs, sets closed, closes the socket."
+      },
+      {
+        "id": "EV-04",
+        "dir": "encode",
+        "type": "runner.register",
+        "message": {
+          "app": "orders",
+          "runner": "orders-1",
+          "framework": "connect",
+          "protocolVersion": 1,
+          "workflows": [
+            {
+              "name": "fulfill",
+              "triggers": [
+                {
+                  "event": "order.created"
+                }
+              ]
+            }
+          ]
+        },
+        "assert": {
+          "app": "orders",
+          "protocolVersion": 1,
+          "workflows[0].name": "fulfill",
+          "url": "absent",
+          "keyFingerprint": "absent",
+          "leaseId": "absent"
+        },
+        "why": "Connect register omits url and keyFingerprint. protocolVersion 1 always sent."
+      },
+      {
+        "id": "EV-05",
+        "dir": "decode",
+        "type": "invoke",
+        "frame": {
+          "type": "invoke",
+          "id": "inv-abc",
+          "payload": {
+            "event": {
+              "name": "order.created",
+              "data": {
+                "id": "o1"
+              }
+            },
+            "steps": {
+              "97488fbab3282166738a47c2f619037228568494475d4ac107c46c02678cb728": {
+                "data": {
+                  "chargeId": "ch_1"
+                }
+              }
+            },
+            "ctx": {
+              "runId": "r1",
+              "workflow": "fulfill",
+              "attempt": 1,
+              "app": "orders"
+            }
+          }
+        },
+        "assert": {
+          "envelopeId": "inv-abc",
+          "event.name": "order.created",
+          "memoHit": "charge->{chargeId:ch_1}",
+          "workflowDispatchKey": "fulfill"
+        },
+        "why": "One replay pass with a memo hit on 'charge'. envelope.id MUST be echoed verbatim on the result. workflow (not event.name) is the dispatch key."
+      },
+      {
+        "id": "EV-06",
+        "dir": "decode",
+        "type": "invoke",
+        "frame": {
+          "type": "invoke",
+          "id": "inv-p",
+          "payload": {
+            "event": {
+              "name": "order.created",
+              "data": {}
+            },
+            "steps": {
+              "97488fbab3282166738a47c2f619037228568494475d4ac107c46c02678cb728": {
+                "pending": true
+              }
+            },
+            "ctx": {
+              "runId": "r2",
+              "attempt": 1,
+              "app": "orders"
+            }
+          }
+        },
+        "assert": {
+          "memoState": "pending",
+          "action": "block-branch-emit-no-opcode"
+        },
+        "why": "A pending memo MUST block that branch and emit no opcode (parked engine-side). Also: ctx.workflow absent -> event.name is the dispatch key."
+      },
+      {
+        "id": "EV-17",
+        "dir": "decode",
+        "type": "invoke",
+        "frame": {
+          "type": "invoke",
+          "id": "inv-f",
+          "payload": {
+            "event": {
+              "name": "order.created",
+              "data": {}
+            },
+            "steps": {},
+            "ctx": {
+              "runId": "r3",
+              "workflow": "fulfill",
+              "attempt": 1,
+              "app": "orders",
+              "onFailure": true,
+              "error": {
+                "message": "charge declined"
+              },
+              "sourceRunId": "r1"
+            }
+          }
+        },
+        "assert": {
+          "ctx.sourceRunId": "r1",
+          "ctx.onFailure": true
+        },
+        "why": "An onFailure invoke names the failed run in ctx.sourceRunId; every other run omits it."
+      },
+      {
+        "id": "EV-18",
+        "dir": "decode",
+        "type": "invoke",
+        "frame": {
+          "type": "invoke",
+          "id": "inv-d",
+          "payload": {
+            "event": {
+              "name": "order.split.run",
+              "data": {
+                "order": "o1"
+              }
+            },
+            "steps": {},
+            "ctx": {
+              "runId": "r4",
+              "workflow": "order.split",
+              "attempt": 1,
+              "app": "orders",
+              "depth": 3
+            }
+          }
+        },
+        "assert": {
+          "ctx.depth": 3
+        },
+        "why": "A run another run started (step.runWorkflow, step.emit, a run event) carries the engine's count of that nesting in ctx.depth; a run nothing started omits it, read as 0."
+      },
+      {
+        "id": "EV-07",
+        "dir": "encode",
+        "type": "invoke.result",
+        "status": 200,
+        "message": {
+          "envelopeId": "inv-abc",
+          "status": 200,
+          "body": {
+            "data": {
+              "ok": true
+            },
+            "logs": []
+          }
+        },
+        "assert": {
+          "envelopeId": "inv-abc",
+          "status": 200,
+          "body.data": {
+            "ok": true
+          },
+          "body.logs": "array"
+        },
+        "why": "Pass done (v1 object-wrapped body). envelope.id echoes the invoke."
+      },
+      {
+        "id": "EV-08",
+        "dir": "encode",
+        "type": "invoke.result",
+        "status": 206,
+        "message": {
+          "envelopeId": "inv-abc",
+          "status": 206,
+          "body": {
+            "opcodes": [
+              {
+                "op": "StepRun",
+                "id": "97488fbab3282166738a47c2f619037228568494475d4ac107c46c02678cb728",
+                "name": "charge",
+                "data": {
+                  "chargeId": "ch_1"
+                }
+              }
+            ],
+            "logs": []
+          }
+        },
+        "assert": {
+          "status": 206,
+          "body.opcodes[0].op": "StepRun",
+          "body.opcodes[0].id": "hash(charge)"
+        },
+        "why": "Newly-discovered step(s). Opcode.id is the hashed step id. Engine allocates index/attempt (runner MUST NOT send them)."
+      },
+      {
+        "id": "EV-09",
+        "dir": "encode",
+        "type": "invoke.result",
+        "status": 500,
+        "message": {
+          "envelopeId": "inv-abc",
+          "status": 500,
+          "body": {
+            "error": "boom",
+            "logs": []
+          }
+        },
+        "assert": {
+          "status": 500,
+          "retriable": true,
+          "body.error": "boom"
+        },
+        "why": "Handler threw. >=500 is retriable. Logs up to the throw still ship."
+      },
+      {
+        "id": "EV-10",
+        "dir": "encode",
+        "type": "invoke.result",
+        "status": 400,
+        "message": {
+          "envelopeId": "inv-abc",
+          "status": 400,
+          "body": {
+            "error": "unknown workflow: ghost"
+          }
+        },
+        "assert": {
+          "status": 400,
+          "retriable": false,
+          "body.error": "unknown workflow: ghost"
+        },
+        "why": "Unknown dispatch key. 4xx is non-retriable. Note the 400 body is bare {error} (no logs)."
+      },
+      {
+        "id": "EV-11",
+        "dir": "encode",
+        "type": "ping",
+        "message": {
+          "type": "ping"
+        },
+        "assert": {
+          "type": "ping",
+          "payload": "absent"
+        },
+        "why": "App-level liveness probe, runner->engine only, no payload."
+      },
+      {
+        "id": "EV-12",
+        "dir": "decode",
+        "type": "pong",
+        "frame": {
+          "type": "pong"
+        },
+        "assert": {
+          "action": "clear-pong-watchdog-then-drop"
+        },
+        "why": "Engine->runner only. Any inbound frame clears the watchdog; a pong is dropped after clearing. The runner MUST NEVER send a pong."
+      },
+      {
+        "id": "EV-13",
+        "dir": "encode",
+        "type": "stream.chunk",
+        "message": {
+          "type": "stream.chunk",
+          "payload": {
+            "runId": "r1",
+            "step": "draft",
+            "attempt": 1,
+            "index": 0,
+            "delta": "Hel",
+            "ttftMs": 42
+          }
+        },
+        "assert": {
+          "runId": "r1",
+          "index": 0,
+          "delta": "Hel",
+          "ttftMs": 42
+        },
+        "why": "Self-addressed by runId (the engine keeps no invoke->run map). Fire-and-forget; ttftMs only on the first chunk."
+      },
+      {
+        "id": "EV-14",
+        "dir": "decode",
+        "type": "unknown",
+        "frame": {
+          "type": "definitely.not.a.real.type",
+          "payload": {}
+        },
+        "assert": {
+          "action": "ignore-keep-socket-open"
+        },
+        "why": "Unknown type is ignored by both sides (no switch default). MUST NOT close the socket."
+      },
+      {
+        "id": "EV-15",
+        "dir": "decode",
+        "type": "invoke",
+        "frame": {
+          "type": "invoke",
+          "id": "inv-bad",
+          "payload": {
+            "event": "not-an-object",
+            "steps": null,
+            "ctx": 3
+          }
+        },
+        "assert": {
+          "action": "drop-frame-log-keep-socket-open"
+        },
+        "why": "Malformed invoke body (event/steps/ctx not all objects). Structural guard drops it with a log, socket stays open."
+      },
+      {
+        "id": "EV-16",
+        "dir": "decode",
+        "type": "invoke",
+        "frame": {
+          "type": "invoke",
+          "id": "inv-lease",
+          "leaseId": "should-be-ignored",
+          "payload": {
+            "event": {
+              "name": "e",
+              "data": {}
+            },
+            "steps": {},
+            "ctx": {
+              "runId": "r3",
+              "attempt": 1,
+              "app": "orders"
+            }
+          }
+        },
+        "assert": {
+          "leaseId": "ignored",
+          "processedNormally": true
+        },
+        "why": "leaseId is reserved/unused in v0; MUST be ignored on receipt."
+      }
+    ]
+  },
+  "opcodes": {
+    "note": "Encode vectors for the opcodes a pass records. Given the call on step 'step' with the input 'send', an SDK MUST emit an opcode whose JSON is exactly 'opcode': every listed key with its value, and no other key (an absent optional field is not sent). The engine decodes 'opcode' and encodes it back unchanged.",
+    "source": "sdk/src/runtime/step-proxy.ts (webhook.send)",
+    "vectors": [
+      {
+        "id": "OV-01",
+        "call": "webhook.send",
+        "step": "notify-billing",
+        "send": {
+          "endpointId": "whe_0193a1b2c3d4",
+          "type": "order.paid",
+          "data": {
+            "orderId": "ord_1",
+            "total": 42
+          }
+        },
+        "opcode": {
+          "op": "Webhook",
+          "id": "1afff26e396d04b09339db8cc6817ed9e5aaca9c2f5467edae2df5790cf6261d",
+          "name": "notify-billing",
+          "webhookEndpointId": "whe_0193a1b2c3d4",
+          "webhookType": "order.paid",
+          "data": {
+            "orderId": "ord_1",
+            "total": 42
+          }
+        },
+        "why": "Endpoint form: the engine delivers a Standard Webhooks envelope of webhookType carrying data, signed with the endpoint's secret."
+      },
+      {
+        "id": "OV-02",
+        "call": "webhook.send",
+        "step": "notify-billing",
+        "send": {
+          "endpointId": "whe_0193a1b2c3d4"
+        },
+        "opcode": {
+          "op": "Webhook",
+          "id": "1afff26e396d04b09339db8cc6817ed9e5aaca9c2f5467edae2df5790cf6261d",
+          "name": "notify-billing",
+          "webhookEndpointId": "whe_0193a1b2c3d4"
+        },
+        "why": "Endpoint form with no type and no data: webhookType and data are not sent at all, never sent empty."
+      },
+      {
+        "id": "OV-03",
+        "call": "webhook.send",
+        "step": "notify-billing",
+        "send": {
+          "url": "https://example.com/hooks/orders",
+          "data": {
+            "orderId": "ord_1",
+            "total": 42
+          }
+        },
+        "opcode": {
+          "op": "Webhook",
+          "id": "1afff26e396d04b09339db8cc6817ed9e5aaca9c2f5467edae2df5790cf6261d",
+          "name": "notify-billing",
+          "webhookUrl": "https://example.com/hooks/orders",
+          "data": {
+            "orderId": "ord_1",
+            "total": 42
+          }
+        },
+        "why": "URL form: data posted as the body to webhookUrl, unsigned. It carries no endpoint and no type: an opcode names exactly one target."
+      }
+    ]
+  },
+  "versionNegotiation": {
+    "source": "sdk/src/connect/connect.ts",
+    "rule": "compatible(v) := v is absent/null/empty  OR  (isInteger(v) AND v == 1)",
+    "vectors": [
+      {
+        "id": "VV-01",
+        "input": null,
+        "compatible": true,
+        "why": "absent/null lenient"
+      },
+      {
+        "id": "VV-02",
+        "input": "",
+        "compatible": true,
+        "why": "empty string treated as absent"
+      },
+      {
+        "id": "VV-03",
+        "input": 1,
+        "compatible": true,
+        "why": "exact match to PROTOCOL_VERSION"
+      },
+      {
+        "id": "VV-04",
+        "input": 0,
+        "compatible": false,
+        "why": "present, != 1"
+      },
+      {
+        "id": "VV-05",
+        "input": 2,
+        "compatible": false,
+        "why": "present, != 1 (the v2 hard-cutover case)"
+      },
+      {
+        "id": "VV-06",
+        "input": 1.5,
+        "compatible": false,
+        "why": "not an integer (Number.isInteger fails)"
+      }
+    ],
+    "negotiate": {
+      "rule": "resolvePeerRange(peer) := maxProtocolVersion present ? [minProtocolVersion, maxProtocolVersion] : protocolVersion present ? [protocolVersion, protocolVersion] : [LEGACY_VERSION, LEGACY_VERSION]; negotiate(selfMin, selfMax, peerLo, peerHi) := let lo = max(selfMin, peerLo), hi = min(selfMax, peerHi) in hi >= lo ? hi : NO_OVERLAP. LEGACY_VERSION = 1 (absent peer assumed to speak exactly v1).",
+      "note": "Two-range negotiation (superset of the scalar predicate above). expected = the highest common version, or null for NO_OVERLAP (a typed error, never a silent drop). VV-01..06 stay green via resolvePeerRange's legacy/absent fallback.",
+      "vectors": [
+        {
+          "id": "VV-07",
+          "self": [
+            1,
+            1
+          ],
+          "peer": {
+            "minProtocolVersion": 1,
+            "maxProtocolVersion": 1
+          },
+          "expected": 1,
+          "why": "trivial overlap, today's [1,1] world"
+        },
+        {
+          "id": "VV-08",
+          "self": [
+            1,
+            2
+          ],
+          "peer": {
+            "minProtocolVersion": 1,
+            "maxProtocolVersion": 2
+          },
+          "expected": 2,
+          "why": "highest common version"
+        },
+        {
+          "id": "VV-09",
+          "self": [
+            1,
+            2
+          ],
+          "peer": {
+            "minProtocolVersion": 1,
+            "maxProtocolVersion": 1
+          },
+          "expected": 1,
+          "why": "new engine + lagging runner degrades gracefully to 1"
+        },
+        {
+          "id": "VV-10",
+          "self": [
+            2,
+            3
+          ],
+          "peer": {
+            "minProtocolVersion": 1,
+            "maxProtocolVersion": 1
+          },
+          "expected": null,
+          "why": "disjoint ranges: NO_OVERLAP -> typed error"
+        },
+        {
+          "id": "VV-11",
+          "self": [
+            1,
+            2
+          ],
+          "peer": {
+            "protocolVersion": 1
+          },
+          "expected": 1,
+          "why": "legacy scalar-only peer: fall back to [1,1]"
+        },
+        {
+          "id": "VV-12",
+          "self": [
+            1,
+            2
+          ],
+          "peer": {},
+          "expected": 1,
+          "why": "absent peer: lenient, assume [1,1], negotiates 1 (back-compat preserved)"
+        },
+        {
+          "id": "VV-13",
+          "self": [
+            2,
+            2
+          ],
+          "peer": {
+            "protocolVersion": 1
+          },
+          "expected": null,
+          "why": "v1 dropped (min=2): a v1-only laggard is cleanly desupported with a typed no-overlap error"
+        }
+      ]
+    }
+  }
+}
