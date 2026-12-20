@@ -21,10 +21,10 @@
   "sideEffects": false,
   "type": "module",
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
-    "@types/bun": "1.4.3",
-    "tsdown": "0.23.7",
-    "typescript": "5.9.3"
+    "@biomejs/biome": "2.6.11",
+    "@types/bun": "1.4.5",
+    "tsdown": "0.23.10",
+    "typescript": "7.0.2"
   },
   "packageManager": "bun@1.4.2",
   "repository": {
