@@ -1,0 +1,48 @@
+# The engine alone on Postgres 18:
+#
+#   export DURARUN_API_KEYS="default=drk_$(openssl rand -hex 32)"
+#   docker compose up -d --wait
+#
+# Clients and workers reach the API at http://127.0.0.1:3931/workflows/v1 with their key
+# in the apikey header.
+
+name: durarun
+
+services:
+  postgres:
+    image: postgres:18-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5
+    environment:
+      POSTGRES_USER: durarun
+      POSTGRES_PASSWORD: durarun
+      POSTGRES_DB: durarun
+    ports:
+      - "127.0.0.1:3932:5432"
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U durarun -d durarun"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  engine:
+    build: .
+    image: durarun
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DURARUN_DATABASE_URL: postgres://durarun@postgres:5432/durarun?sslmode=disable
+      PGPASSWORD: durarun
+      DURARUN_API_KEYS: ${DURARUN_API_KEYS:?set DURARUN_API_KEYS to namespace=key entries, for example default=drk_ and 64 hex digits}
+    ports:
+      - "127.0.0.1:3931:4717"
+    healthcheck:
+      test: ["CMD", "/durarun", "probe"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  postgres:

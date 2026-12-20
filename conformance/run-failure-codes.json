@@ -1,0 +1,26 @@
+{
+  "$schema-note": "Every run failure code (sdk/src/constants/runs.ts RUN_FAILURE_CODES). The engine sets exactly one of these on a failed run's error.code. Generated; never edited by hand.",
+  "meta": {
+    "contract": "durarun.run-failure-codes.v1",
+    "generatedFrom": "sdk/scripts/generate-vectors.ts (bun run vectors:generate in sdk)",
+    "date": "2026-10-30"
+  },
+  "rules": [
+    "The engine never sets a code absent from this file, and never passes on a code a runner sent.",
+    "A code is never renamed or reused: a stored run keeps the code it failed with."
+  ],
+  "codes": [
+    "step_failed",
+    "step_non_retriable",
+    "step_timeout",
+    "no_worker",
+    "workflow_not_registered",
+    "step_limit_exceeded",
+    "output_too_large",
+    "state_too_large",
+    "run_duration_exceeded",
+    "step_kind_unavailable",
+    "protocol_violation",
+    "internal"
+  ]
+}

@@ -1,0 +1,23 @@
+/** The path segments after the engine's `/workflows/v1` base. */
+export const WORKFLOW_ROUTE_SEGMENTS = {
+  events: "events",
+  workflows: "workflows",
+  runs: "runs",
+  steps: "steps",
+  logs: "logs",
+  transitions: "transitions",
+  stream: "stream",
+  cancel: "cancel",
+  replay: "replay",
+  bulkCancel: "bulk_cancel",
+  bulkReplay: "bulk_replay",
+  schedules: "schedules",
+  pause: "pause",
+  resume: "resume",
+  cronPreviews: "cron_previews",
+  tokens: "tokens",
+  complete: "complete",
+  runners: "runners",
+  limits: "limits",
+  connect: "connect",
+} as const;

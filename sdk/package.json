@@ -1,0 +1,36 @@
+{
+  "name": "durarun",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client/index.ts",
+    "./serve": "./src/serve/index.ts",
+    "./constants": "./src/constants/index.ts",
+    "./extend": "./src/extend.ts"
+  },
+  "description": "Durable workflows in TypeScript: define workflows, run them in your own worker over the engine's connection, send events and start and watch runs.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "vectors:generate": "bun scripts/generate-vectors.ts",
+    "release:build": "bun --bun tsdown && bun scripts/stage-release.ts",
+    "release:check": "bun scripts/check-release.ts",
+    "lint": "biome check .",
+    "version:bump": "npm version --no-git-tag-version --no-workspaces-update --preid alpha"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "@types/bun": "1.4.3",
+    "tsdown": "0.23.7",
+    "typescript": "5.9.3"
+  },
+  "packageManager": "bun@1.4.2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/duraton/durarun.git",
+    "directory": "sdk"
+  },
+  "version": "0.1.0-alpha.0"
+}

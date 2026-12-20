@@ -1,0 +1,26 @@
+{
+  "$schema-note": "One HTTP invoke both the engine's signer and a host's verifier derive and sign to the same bytes. Generated; never edited by hand.",
+  "meta": {
+    "contract": "durarun.invoke-signature.v1",
+    "generatedFrom": "sdk/scripts/generate-vectors.ts (bun run vectors:generate in sdk)",
+    "date": "2026-12-08"
+  },
+  "rules": [
+    "A namespace's invoke key is HKDF-SHA256 over the install signing key, with no salt and kdfInfoPrefix plus the namespace id as info.",
+    "The signature is HMAC-SHA256 over `v1.<t>.<body>` with that key, sent as `t=<t>&s=<hex>` in signatureHeader.",
+    "A host takes an invoke only within maxSkewSeconds of its clock and never takes one signature twice."
+  ],
+  "kdfInfoPrefix": "durarun.invoke.v1:",
+  "invoke": {
+    "signatureHeader": "x-duraton-signature",
+    "protocolHeader": "x-duraton-protocol",
+    "maxSkewSeconds": 300,
+    "vector": {
+      "installKey": "install-signing-key-of-32-bytes-or-more",
+      "namespaceId": "ns_vector",
+      "signedAtSeconds": 1765000000,
+      "body": "{\"event\":{\"name\":\"order.created\",\"data\":null},\"steps\":{},\"ctx\":{\"runId\":\"run_vector\",\"app\":\"orders\",\"attempt\":1}}",
+      "signature": "7b79c3975f8db53575c5048c381b51008a38a43fdc8ec7c7561f6c7ba79dcec0"
+    }
+  }
+}

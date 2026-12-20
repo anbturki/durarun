@@ -1,0 +1,57 @@
+{
+  "$schema-note": "Closed sets the engine mirrors from sdk/src/constants. Generated; never edited by hand.",
+  "meta": {
+    "contract": "durarun.closed-sets.v1",
+    "generatedFrom": "sdk/scripts/generate-vectors.ts (bun run vectors:generate in sdk)",
+    "date": "2026-10-30"
+  },
+  "rules": [
+    "engineEventNames are the events the engine sends itself when a run ends or a token is completed.",
+    "stepKinds are what a step does, from the step tool that recorded it; a step recorded before kinds existed carries none.",
+    "eventSources are how an event reached the engine: the events API, a step's emit, or an inbound webhook.",
+    "pauseReasons are why a run is paused: manual (a caller paused it)."
+  ],
+  "tokenStatuses": [
+    "waiting",
+    "completed",
+    "timed_out",
+    "cancelled"
+  ],
+  "tokenWaitOutcomes": [
+    "completed",
+    "timeout"
+  ],
+  "scheduleOverlapPolicies": [
+    "skip",
+    "cancel_running",
+    "allow_all"
+  ],
+  "missedFirePolicies": [
+    "fire_once",
+    "skip"
+  ],
+  "engineEventNames": [
+    "workflows/run.succeeded",
+    "workflows/run.failed",
+    "workflows/run.cancelled",
+    "workflows/run.finished",
+    "workflows/token.completed"
+  ],
+  "stepKinds": [
+    "run",
+    "sleep",
+    "wait",
+    "invoke",
+    "emit",
+    "webhook",
+    "approval"
+  ],
+  "eventSources": [
+    "api",
+    "emit",
+    "webhook"
+  ],
+  "pauseReasons": [
+    "manual"
+  ]
+}
