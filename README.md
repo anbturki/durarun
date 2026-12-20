@@ -131,7 +131,7 @@ The standalone binary in `cmd/durarun` is a complete example. Package documentat
 
 ## Status
 
-Durarun is at `0.1.0-alpha.0`. It is early: the HTTP API, the SDK and the Go packages can change in any release before 1.0.
+Durarun is in alpha; the current release is the `next` tag on npm (`durarun@next`). It is early: the HTTP API, the SDK and the Go packages can change in any release before 1.0.
 
 ## Development
 
