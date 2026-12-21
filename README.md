@@ -2,8 +2,6 @@
 
 Durarun is a durable workflow engine: one Go binary that keeps every run's state in Postgres, while your own workers run the steps.
 
-Duraton Cloud runs its workflows on this engine.
-
 ## What you get
 
 - Steps that run once and keep their result across retries and restarts: `step.run`, `step.sleep`, `step.sleepUntil`, `step.waitForEvent`, `step.poll`, `step.runWorkflow` and `step.emit`.
