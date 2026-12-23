@@ -49,7 +49,7 @@ const manifestBuildIDPrefix = "m:"
 
 const unavailableCode = "unavailable"
 
-// scheduleIntervalTooShortCode is the problem code (gateway-problem-codes.json) a cron
+// scheduleIntervalTooShortCode is the problem code (problem-codes.json) a cron
 // trigger refused for firing under the namespace's minimum interval closes the socket with.
 const scheduleIntervalTooShortCode = "schedule_interval_too_short"
 

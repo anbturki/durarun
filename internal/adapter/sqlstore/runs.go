@@ -578,9 +578,8 @@ func runOrderClause(opts domain.ListRunsOptions) string {
 // runKeysetSeek renders the cursor as a SQL row-value comparison over the whole order
 // key, e.g. (status, started_at, id) < (?, ?, ?). Postgres turns that into an index
 // seek on a matching multi-column index; the equivalent OR-form
-// (status < ? OR (status = ? AND ...)) can only ever be a filter, so the engine had to
-// walk the namespace from the top of the index on every page (measured: 28k buffers and
-// 304ms for one page of a 400k-run namespace, against 6 buffers here).
+// (status < ? OR (status = ? AND ...)) can only ever be a filter, which walks the
+// namespace from the top of the index on every page.
 func (s *Store) runKeysetSeek(opts domain.ListRunsOptions) (string, []any, error) {
 	cmp := " > "
 	if opts.Desc {

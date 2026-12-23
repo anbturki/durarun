@@ -97,8 +97,8 @@ func createPageRun(t *testing.T, store *sqlstore.Store, id string, i int) {
 
 // A run whose started_at reads AHEAD of a serving node's wall clock (cross-node clock
 // skew) must still appear on the DESC first page. RunListSnapshot draws the freeze bound
-// from the rows themselves, so it can never sit behind a committed row - unlike the old
-// process-clock read, which silently dropped such a row from page one.
+// from the rows themselves, so it can never sit behind a committed row - unlike a
+// process-clock read, which would silently drop such a row from page one.
 func TestRunListSnapshotCoversClockSkewedFirstPage(t *testing.T) {
 	withStoreClk(t, func(t *testing.T, store *sqlstore.Store, clk *fake.Clock) {
 		ctx := context.Background()

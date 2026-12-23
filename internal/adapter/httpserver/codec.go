@@ -21,7 +21,7 @@ const (
 	contentTypeProblem = problem.ContentType
 )
 
-// The problem codes of gateway-problem-codes.json this listener answers with by name.
+// The problem codes of problem-codes.json this listener answers with by name.
 const (
 	codeBadRequest               = "bad_request"
 	codeUnauthenticated          = "unauthenticated"

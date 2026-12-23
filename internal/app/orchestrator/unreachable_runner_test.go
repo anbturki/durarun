@@ -70,8 +70,8 @@ func openStore(t *testing.T, clk *fake.Clock) *sqlstore.Store {
 
 // A rolling engine deploy leaves every runner's endpoint row valid while its socket lives
 // in the outgoing process, so the invoke fails even though resolve succeeded. Reconnection
-// took ~24s in the incident this test was written from; the transient budget
-// is three attempts at ~1s, so the run must not be spending it here.
+// can take tens of seconds; the transient budget is three attempts at ~1s, so the run must
+// not be spending it here.
 func TestUnreachableRunnerParksAndResumes(t *testing.T) {
 	ctx := context.Background()
 	clk := fake.NewClock(time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC))
@@ -146,7 +146,7 @@ func TestUnreachableRunnerFailsPastMaxWait(t *testing.T) {
 	}
 }
 
-// The discrimination that keeps this fix honest: a runner that answers 503 itself said
+// A runner that answers 503 itself said
 // something, and must keep spending the transient budget rather than parking for minutes.
 func TestRunnerOwn503StillExhaustsTransientBudget(t *testing.T) {
 	ctx := context.Background()

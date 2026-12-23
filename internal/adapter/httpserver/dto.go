@@ -472,8 +472,7 @@ type triggeredDTO struct {
 }
 
 // manualTriggerDTO is field-compatible with triggeredDTO plus eventName; kept as its
-// own type (rather than reused) because the two shapes will diverge - this one is a
-// single outcome, not an element of a fan-out array.
+// own type because it is a single outcome, not an element of a fan-out array.
 type manualTriggerDTO struct {
 	Workflow  string `json:"workflow"`
 	App       string `json:"app,omitempty"`

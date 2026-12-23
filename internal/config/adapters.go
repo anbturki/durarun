@@ -9,8 +9,8 @@ import (
 )
 
 // Each engine full port picks its adapter by kind. Unset, a kind follows EnvRedisURL:
-// redis when it is set, in-process otherwise, so a deployment that only sets the URL
-// keeps the adapters it had.
+// redis when it is set, in-process otherwise, so setting only the URL selects the Redis
+// adapters.
 const (
 	EnvRedisURL      = Prefix + "REDIS_URL"
 	EnvQueueKind     = Prefix + "QUEUE_KIND"

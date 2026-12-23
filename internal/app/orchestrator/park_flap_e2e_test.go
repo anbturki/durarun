@@ -50,12 +50,11 @@ func (r *reparkRunner) Invoke(_ context.Context, _, _ string, req protocol.Invok
 	}}, nil
 }
 
-// TestParkedRunFlapsToRunningAfterRecoveredRetry is the end-to-end reproduction:
-// a step retries once and recovers, then the run parks on a 5-minute sleep. A
-// later dispatch (as a spurious early enqueue would cause) must find the run
-// still parked and leave it `waiting`. Because the recovered step's failed
-// attempt kept a now-past retry run_after, RunOnce instead re-invokes and writes
-// status=running - the user-visible status corruption.
+// TestParkedRunFlapsToRunningAfterRecoveredRetry: a step retries once and recovers, then
+// the run parks on a 5-minute sleep. A later dispatch (as a spurious early enqueue would
+// cause) must find the run still parked and leave it `waiting`: the recovered step's
+// failed attempt keeps a now-past retry run_after, which must not read as a due retry and
+// write status=running.
 func TestParkedRunFlapsToRunningAfterRecoveredRetry(t *testing.T) {
 	ctx := context.Background()
 	store := openSeededPolicy(t, ctx, domain.RetryPolicy{MaxAttempts: 3, Backoff: domain.BackoffFixed})

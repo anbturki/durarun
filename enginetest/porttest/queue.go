@@ -1,4 +1,4 @@
-// Package porttest holds the contract suites every adapter of an engine full port passes,
+// Package porttest holds the contract suites every adapter of an engine port passes,
 // so the in-process and Redis adapters cannot drift apart.
 package porttest
 

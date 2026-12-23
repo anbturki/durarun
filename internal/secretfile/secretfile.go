@@ -13,8 +13,8 @@ import (
 // MaxBytes bounds a key file: a P-256 private JWK or PEM key is a few hundred bytes.
 const MaxBytes = 16 << 10
 
-// groupOrOthers is every permission bit outside the owner's: the rule is mode & 0o077 == 0,
-// the same one the embedder applies to its own key files.
+// groupOrOthers is every permission bit outside the owner's: the rule is
+// mode & 0o077 == 0.
 const groupOrOthers fs.FileMode = 0o077
 
 var (

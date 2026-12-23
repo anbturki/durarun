@@ -11,10 +11,10 @@ const maxRevokedKeys = 10_000
 
 type revokedKey struct{ namespace, keyID string }
 
-// revokedKeys remembers each key closed for revocation until every admission credential the edge
-// could still hold for it has expired: a close is one-shot, and an edge serving a cached
-// key set issues fresh tokens for the key until it learns of the revocation. Per process,
-// as the sockets themselves are (one engine replica per database set).
+// revokedKeys remembers each key closed for revocation until every admission credential
+// issued for it has expired: a close is one-shot, and a proxy with a cached key set keeps
+// issuing credentials until it learns of the revocation. Per process, as the sockets
+// themselves are.
 type revokedKeys struct {
 	ttl time.Duration
 	now func() time.Time

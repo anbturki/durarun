@@ -48,7 +48,7 @@ func TestTriggerWorkflowRouteErrorMapping(t *testing.T) {
 	}
 }
 
-// TestTriggerWorkflowRouteBodylessRequestIsValid asserts §5.2: no body at all is a
+// TestTriggerWorkflowRouteBodylessRequestIsValid asserts that no body at all is a
 // valid request (a cron-only case), and a gate short-circuit (here,
 // debounced) is reported at 202, not thrown as an error.
 func TestTriggerWorkflowRouteBodylessRequestIsValid(t *testing.T) {
@@ -115,9 +115,8 @@ func TestWorkflowNotFoundMapsTo404(t *testing.T) {
 	}
 }
 
-// TestBareUnknownWorkflowStays400 is the codec-level half of the RunEval
-// non-regression: an unwrapped domain.ErrUnknownWorkflow (every pre-existing caller)
-// must keep mapping to 400 now that a 404 branch for ErrWorkflowNotFound exists.
+// TestBareUnknownWorkflowStays400: an unwrapped domain.ErrUnknownWorkflow maps to 400;
+// only ErrWorkflowNotFound maps to 404.
 func TestBareUnknownWorkflowStays400(t *testing.T) {
 	if got := statusForError(domain.ErrUnknownWorkflow); got != http.StatusBadRequest {
 		t.Fatalf("statusForError(ErrUnknownWorkflow) = %d, want 400", got)

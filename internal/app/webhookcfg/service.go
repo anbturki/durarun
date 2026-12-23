@@ -1,6 +1,6 @@
 // Package webhookcfg owns the webhook write surface: creating, editing, and deleting
-// endpoints and sources (validation, secret sealing, id/token generation, timestamps
-// that the CLI and config API both need), plus re-enqueueing a delivery for redelivery.
+// endpoints and sources (validation, secret sealing, id/token generation, timestamps),
+// plus re-enqueueing a delivery for redelivery.
 package webhookcfg
 
 import (

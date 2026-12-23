@@ -4,12 +4,12 @@ import { PROTOCOL_VERSION_HEADER, type RunLogLevel } from "../constants";
 /** `duraton.connect.v0`, the worker connection protocol. */
 export const CONNECT_SUBPROTOCOL = "duraton.connect.v0";
 export const CONNECT_PATH_SEGMENT = "connect";
-/** The protocol body version this SDK speaks, low and high (section 5). */
+/** The protocol body version this SDK speaks, low and high. */
 export const MIN_PROTOCOL_VERSION = 1;
 export const MAX_PROTOCOL_VERSION = 1;
 /** The header that carries the negotiated body version on an HTTP invoke. */
 export { PROTOCOL_VERSION_HEADER };
-/** Each side's inbound frame limit (section 2.2). */
+/** Each side's inbound frame limit. */
 export const MAX_FRAME_BYTES = 1 << 20;
 
 /** The message types, plus `runner.drain`. */
@@ -23,7 +23,7 @@ export const MESSAGE_TYPE = {
   pong: "pong",
 } as const;
 
-/** The opcodes (section 6.2). */
+/** The opcodes. */
 export const OPCODE = {
   stepRun: "StepRun",
   skip: "Skip",
@@ -37,7 +37,7 @@ export const OPCODE = {
 } as const;
 export type Opcode = (typeof OPCODE)[keyof typeof OPCODE];
 
-/** HTTP-style pass outcomes (section 3.4). */
+/** HTTP-style pass outcomes. */
 export const PASS_STATUS = {
   done: 200,
   discovered: 206,
@@ -92,7 +92,7 @@ export interface WireOpcode {
   readonly [field: string]: unknown;
 }
 
-/** The scope of a line logged outside any `step.run` (section 3.4). */
+/** The scope of a line logged outside any `step.run`. */
 export const ROOT_LOG_SCOPE = "@root";
 
 export interface LogLine {
@@ -104,7 +104,7 @@ export interface LogLine {
   readonly tsMs?: number;
 }
 
-/** The cross-language memo key: lowercase hex SHA-256 of the UTF-8 step name (section 6.1). */
+/** The cross-language memo key: lowercase hex SHA-256 of the UTF-8 step name. */
 export function hashStepId(name: string): string {
   return createHash("sha256").update(name, "utf8").digest("hex");
 }
@@ -117,7 +117,7 @@ export function isEnvelope(value: unknown): value is Envelope {
   return isObject(value) && typeof value.type === "string";
 }
 
-/** The structural guard of section 3.3: a malformed invoke is dropped, never fatal. */
+/** The structural guard: a malformed invoke is dropped, never fatal. */
 export function isInvokeRequest(value: unknown): value is InvokeRequest {
   return (
     isObject(value) &&

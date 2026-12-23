@@ -9,7 +9,7 @@ import (
 
 const probeTimeout = 2 * time.Second
 
-// ReadinessPath is where the engine's listeners and the Data API front answer readiness.
+// ReadinessPath is where the engine's listeners answer readiness.
 const ReadinessPath = "/readyz"
 
 // The readiness answer's status words, on every listener that serves one.

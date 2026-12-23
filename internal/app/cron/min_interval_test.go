@@ -48,7 +48,7 @@ func (d *countingDispatcher) Trigger(context.Context, string, domain.WorkflowDef
 	return nil
 }
 
-// A cron trigger registered before the minimum interval existed (every second) is claimed
+// A stored cron trigger under the minimum interval (every second) is claimed
 // on each tick but runs only once the minimum has passed since its last fired tick, and a
 // skipped tick leaves the last fired tick where it was.
 func TestSweepSkipsATickSoonerThanTheMinimumInterval(t *testing.T) {

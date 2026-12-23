@@ -125,8 +125,7 @@ func (s *Store) reservedNames() []string {
 }
 
 // pinnedSearchPath is the search_path of every store connection: nothing another role
-// could create is ever on it, so a statement must name its table's schema, the
-// legacy store's included.
+// could create is ever on it, so a statement must name its table's schema.
 const pinnedSearchPath = "pg_catalog, pg_temp"
 
 // OpenPostgres opens a store on an embedder's own schema in the database at dsn, which

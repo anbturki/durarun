@@ -9,7 +9,7 @@ import (
 )
 
 // Two namespaces debouncing the same (workflow, key) keep independent buffers: claiming
-// one namespace's buffer must not remove the other's (the 0008 PK now includes namespace_id).
+// one namespace's buffer must not remove the other's (the primary key includes namespace_id).
 func TestDebounceIsolatesByNamespace(t *testing.T) {
 	ctx := context.Background()
 	store := openStore(t)
@@ -31,7 +31,7 @@ func TestDebounceIsolatesByNamespace(t *testing.T) {
 }
 
 // Two namespaces registering the same (app, runner_id) resolve to their own URL, not a
-// cross-namespace overwrite (the 0008 runner_endpoint key now includes namespace_id).
+// cross-namespace overwrite (the runner_endpoint key includes namespace_id).
 func TestRunnerEndpointIsolatesByNamespace(t *testing.T) {
 	ctx := context.Background()
 	store := openStore(t)

@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// SuspendReason is why a namespace refuses new top-level runs (WORKFLOW_SUSPEND_REASONS).
+// SuspendReason is why a namespace refuses new top-level runs.
 type SuspendReason string
 
 const (
@@ -23,7 +23,7 @@ type NamespaceLimits struct {
 	MaxQueuedRuns     int
 	MaxSchedules      int
 	// MinScheduleInterval is the shortest gap its schedules and cron triggers may fire at;
-	// zero (a namespace pushed before the limit existed) reads as DefaultMinScheduleInterval.
+	// zero reads as DefaultMinScheduleInterval.
 	MinScheduleInterval  time.Duration
 	MaxConnections       int
 	MaxStepOutputBytes   int

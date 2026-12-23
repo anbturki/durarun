@@ -320,11 +320,9 @@ func TestEraseNamespaceDataIdempotent(t *testing.T) {
 	}
 }
 
-// TestPurgeNamespaceDataClearsBothInboundDeliveryLogs: a purge once covered the
-// outbound webhook_delivery table but neither inbound log, so a tenant asking to purge
-// their data kept the payloads they had sent us - which is the class of data a purge is
-// asked for most often. The sources themselves stay: a purge removes data, not
-// configuration.
+// TestPurgeNamespaceDataClearsTheInboundDeliveryLog: a purge must cover the inbound
+// delivery log as well as webhook_delivery, or the payloads a tenant sent in survive it.
+// The sources themselves stay: a purge removes data, not configuration.
 func TestPurgeNamespaceDataClearsTheInboundDeliveryLog(t *testing.T) {
 	ctx := context.Background()
 	store := openStore(t)

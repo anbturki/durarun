@@ -26,7 +26,7 @@ func TestRunDatabaseStateStoreContract(t *testing.T) {
 }
 
 // A pool of one session fails, by never answering, any store method that holds a session
-// while it asks for another (workflows.pool_size 1).
+// while it asks for another.
 func TestRunDatabaseStateStoreContractOnOneSession(t *testing.T) {
 	runProjectContract(t, 1)
 }

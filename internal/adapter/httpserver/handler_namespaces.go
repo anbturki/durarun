@@ -11,15 +11,15 @@ import (
 	"github.com/anbturki/durarun/internal/app/schedules"
 )
 
-// namespaceLimitsDTO is NamespaceLimits in the embedder's own units, the units of
-// WORKFLOW_SETTING_KINDS (days and hours), so no conversion sits between the two planes.
+// namespaceLimitsDTO is NamespaceLimits in the embedder's own units (days and
+// hours), so the embedder converts nothing.
 type namespaceLimitsDTO struct {
 	MaxStepsPerRun    int `json:"maxStepsPerRun"`
 	MaxConcurrentRuns int `json:"maxConcurrentRuns"`
 	MaxQueuedRuns     int `json:"maxQueuedRuns"`
 	MaxSchedules      int `json:"maxSchedules"`
-	// MinScheduleIntervalSeconds is absent from an embedder older than the limit:
-	// zero reads as the default (domain.DefaultMinScheduleInterval).
+	// MinScheduleIntervalSeconds is optional: zero reads as the default
+	// (domain.DefaultMinScheduleInterval).
 	MinScheduleIntervalSeconds int `json:"minScheduleIntervalSeconds"`
 	MaxConnections             int `json:"maxConnections"`
 	MaxStepOutputBytes         int `json:"maxStepOutputBytes"`

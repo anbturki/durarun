@@ -67,7 +67,7 @@ func TestUsageCountsInTheHourAndReadsClosedHours(t *testing.T) {
 }
 
 // An erase keeps the counters the usage sweep has not read yet, so a
-// deleted namespace's last hours are still billed.
+// deleted namespace's last hours are still counted.
 func TestEraseKeepsUsageCountersForTheSweep(t *testing.T) {
 	withStore(t, func(t *testing.T, store *sqlstore.Store) {
 		ctx := context.Background()
@@ -113,7 +113,7 @@ func persistEvent(t *testing.T, store *sqlstore.Store, id string, data []byte) {
 }
 
 // An hour's byte-hours are the namespace's journal bytes, sampled
-// in that hour, at their peak (bytes x 1 hour), as database.storage_byte_hours.
+// in that hour, at their peak (bytes x 1 hour).
 func TestStateByteHoursAreTheHoursPeakJournalBytes(t *testing.T) {
 	withStore(t, func(t *testing.T, store *sqlstore.Store) {
 		ctx := context.Background()
@@ -196,9 +196,8 @@ func TestStateBytesSampleSkipsWhileAnotherReplicaSamples(t *testing.T) {
 	})
 }
 
-// Counters older than the embedder ledger's limit (domain.UsageMaxAge) can never be
-// billed, so the purge takes them, at most limit rows a call; newer hours and the open
-// hour stay for the usage sweep.
+// Counters older than domain.UsageMaxAge are too old to be read, so the purge takes them,
+// at most limit rows a call; newer hours and the open hour stay for the usage sweep.
 func TestDeleteUsageBeforeTakesOnlyHoursPastTheCutoff(t *testing.T) {
 	withStoreClk(t, func(t *testing.T, store *sqlstore.Store, clk *fake.Clock) {
 		ctx := context.Background()

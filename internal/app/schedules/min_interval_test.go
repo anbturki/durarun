@@ -14,7 +14,7 @@ import (
 	"github.com/anbturki/durarun/internal/app/schedules"
 )
 
-// A schedule made before the minimum interval existed (every second) is claimed on each
+// A stored schedule under the minimum interval (every second) is claimed on each
 // tick but fires only once the namespace's minimum has passed since its last fire.
 func TestSweepSkipsAFireSoonerThanTheNamespaceMinimum(t *testing.T) {
 	ctx := context.Background()

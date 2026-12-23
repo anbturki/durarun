@@ -48,7 +48,7 @@ func TestRunListStatusFilterExactWithActiveAlias(t *testing.T) {
 			}
 		}
 
-		assertStatus(domain.RunRunning, "r1") // running only: waiting no longer folds in
+		assertStatus(domain.RunRunning, "r1") // running only: waiting is not included
 		assertStatus(domain.RunWaiting, "w1")
 		assertStatus(domain.RunQueued, "q1")
 		assertStatus(domain.RunSucceeded, "d1")
@@ -58,7 +58,7 @@ func TestRunListStatusFilterExactWithActiveAlias(t *testing.T) {
 
 // The "all" filter alias means "no status filter", identical to omitting the param:
 // both span every lifecycle state, while a real status (succeeded) still filters. This
-// guards bug #102 - "all" was being treated as a literal status matching nothing.
+// guards against "all" being treated as a literal status matching nothing.
 func TestRunListStatusAllAndEmptyMeanNoFilter(t *testing.T) {
 	withStore(t, func(t *testing.T, store *sqlstore.Store) {
 		ctx := context.Background()

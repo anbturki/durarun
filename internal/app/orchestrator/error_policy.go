@@ -66,13 +66,11 @@ func invokeFailureCode(invokeErr error, permanent bool) domain.RunFailureCode {
 //
 // CONTRACT: a run whose workflow has no live runner registered for it parks and
 // retries, and fails only after NoRunnerMaxWait has elapsed since the wait began.
-// It is never dispatched to a live-but-incapable runner. This replaces two older
-// behaviours: an incapable runner used to be dispatched to anyway and killed the run
-// with a per-invoke "unknown workflow" crash, and a pinned run used to fail fast on
-// the first miss (so a pinned runner's rolling restart failed its in-flight runs).
-// Both now wait for a capable runner to (re)appear, bounded so an orphaned run - one
-// whose app is scaled to zero, or whose workflow no runner serves any more - still
-// reaches a terminal state with a clear reason rather than parking forever.
+// It is never dispatched to a live-but-incapable runner, which would kill it with "unknown
+// workflow", and a pinned run does not fail on the first miss, so a pinned runner's
+// rolling restart spares its in-flight runs. The wait is bounded so an orphaned run - one
+// whose app is scaled to zero, or whose workflow no runner serves any more - still reaches
+// a terminal state with a clear reason rather than parking forever.
 //
 // The wait is measured from a durable stamp, not from this pass, so an engine restart
 // cannot reset the clock. Any error other than a resolve miss propagates.
@@ -85,7 +83,7 @@ func (o *Orchestrator) handleResolveError(ctx context.Context, run domain.Run, d
 
 // awaitRunner parks the run until a runner it can reach appears, bounded by
 // noRunnerMaxWait. It never touches run.Attempt: waiting for a runner is not a failed
-// attempt, and consuming the budget here is what let a reconnect outlive the run.
+// attempt, and consuming the budget here would let a reconnect outlast the run.
 func (o *Orchestrator) awaitRunner(ctx context.Context, run domain.Run, def domain.WorkflowDefinition, now time.Time) (Outcome, error) {
 	since, err := o.deps.Store.MarkAwaitingRunner(ctx, run.ID, now)
 	if err != nil {

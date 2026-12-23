@@ -131,9 +131,9 @@ func TestListExpiredApprovalsSkipsAnApprovalAlreadyDecided(t *testing.T) {
 	}
 }
 
-// An approval written before on_timeout existed carries "", and the two sweeps partition
-// on that column alone: EscalateExpiredApprovals matches `on_timeout = 'escalate'` exactly
-// while ListExpiredApprovals matches `<> 'escalate'`. So a row persisted as "" would be
+// An approval created with no on_timeout must not be stored as "": the two sweeps
+// partition on that column alone: EscalateExpiredApprovals matches `on_timeout =
+// 'escalate'` exactly while ListExpiredApprovals matches `<> 'escalate'`. So a row persisted as "" would be
 // handed to the resolver and never escalated - the opposite of the documented default.
 // The normalisation that prevents it is in the adapter (approval.go:33), not the app, so
 // it is proved here.

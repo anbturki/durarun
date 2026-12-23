@@ -47,10 +47,9 @@ func TestResolveRunnerURLSkipsStaleHTTPEndpoint(t *testing.T) {
 	})
 }
 
-// A connected endpoint was once exempt from the stale TTL, on the reasoning that the
-// gateway deletes it on disconnect. That only holds while exactly one gateway exists and
-// always shuts down cleanly. It now expires like any other endpoint, and its gateway keeps
-// it alive by touching it.
+// A connected endpoint expires like any other, and its gateway keeps it alive by touching
+// it. Relying on delete-on-disconnect alone would only hold while exactly one gateway
+// exists and always shuts down cleanly.
 func TestConnEndpointExpiresLikeAnyOtherWithoutATouch(t *testing.T) {
 	withStoreClk(t, func(t *testing.T, store *sqlstore.Store, clk *fake.Clock) {
 		ctx := context.Background()

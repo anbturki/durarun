@@ -7,8 +7,7 @@ import (
 	"time"
 )
 
-// DefaultMinScheduleInterval is the minimum a namespace without its own limit gets
-// (workflows.min_schedule_interval_seconds, 60).
+// DefaultMinScheduleInterval is the minimum a namespace without its own limit gets.
 const DefaultMinScheduleInterval = time.Minute
 
 // ScheduleIntervalError refuses a schedule or cron trigger that fires, or may fire, sooner

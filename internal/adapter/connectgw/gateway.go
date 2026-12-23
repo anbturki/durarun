@@ -46,10 +46,9 @@ type Registrar interface {
 // RunnerStore keeps a connected runner's endpoint row in step with its socket: touched
 // while the socket answers, deleted the moment it does not.
 //
-// There is deliberately no bulk delete here. An earlier version cleared every conn://
-// row at startup to drop a dead process's endpoints, which is indistinguishable from
-// clearing a live one's: it deregisters the outgoing process's runners partway through
-// a rolling deploy. Letting a row expire is the only eviction that can tell the two apart.
+// There is deliberately no bulk delete here. Clearing every conn:// row at startup cannot
+// tell a dead process's endpoints from a live one's, and would deregister the outgoing
+// process's runners partway through a rolling deploy. Letting a row expire can.
 type RunnerStore interface {
 	DeleteRunner(ctx context.Context, url string) error
 	TouchRunner(ctx context.Context, url string) error
@@ -373,9 +372,8 @@ func (g *Hub) readLoop(ctx context.Context, namespace string, c *conn) {
 }
 
 // appendChunk records one streamed token delta on its run's timeline. It runs inline
-// on the read loop (chunk appends are one small insert, and connect v0 is a single
-// in-process node); the async-drain path is a scale concern for the multi-node future
-// noted on the message set. A malformed or cross-namespace frame is dropped and logged
+// on the read loop: a chunk append is one small insert. A malformed or cross-namespace
+// frame is dropped and logged
 // at debug, never closing the socket - streaming is best-effort and must not disrupt
 // the invoke/result multiplexing that shares this connection.
 func (g *Hub) appendChunk(ctx context.Context, namespace string, c *conn, payload json.RawMessage) {

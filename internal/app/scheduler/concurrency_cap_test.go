@@ -13,8 +13,7 @@ import (
 
 // This file keeps a REAL store on purpose. The cap is applied by ClaimRun inside its own
 // transaction - two engines both reading "< limit" and both claiming is exactly what the
-// SQL prevents - so a fake reproducing it would only be asserting the fake. Recorded at
-// checklist 4.3.7.3.
+// SQL prevents - so a fake reproducing it would only be asserting the fake.
 
 func newRealStore(t *testing.T) *sqlstore.Store {
 	t.Helper()

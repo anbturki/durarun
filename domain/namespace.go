@@ -13,7 +13,7 @@ type Namespace struct {
 	// ConcurrencyLimit caps runs holding a live lease at once across the whole
 	// namespace, layered above the per-workflow cap. 0 means unlimited.
 	ConcurrencyLimit int
-	// SuspendReason is set while suspended; empty on a namespace suspended before reasons.
+	// SuspendReason is set while suspended; empty when the suspension carries none.
 	SuspendReason SuspendReason
 	Limits        NamespaceLimits
 	LimitsVersion int64

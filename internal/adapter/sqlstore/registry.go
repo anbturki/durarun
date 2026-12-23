@@ -38,8 +38,8 @@ func (s *Store) registerWorkflowIn(ctx context.Context, tx *sql.Tx, def domain.W
 	if err != nil {
 		return fmt.Errorf("register workflow: %w", err)
 	}
-	// A nil manifest stays NULL (jsonArg maps empty bytes to NULL), so a workflow that
-	// declared none is byte-for-byte as before; only a non-empty manifest is marshaled.
+	// A nil manifest stays NULL (jsonArg maps empty bytes to NULL); only a non-empty one is
+	// marshaled.
 	var steps json.RawMessage
 	if len(def.Steps) > 0 {
 		if steps, err = json.Marshal(def.Steps); err != nil {

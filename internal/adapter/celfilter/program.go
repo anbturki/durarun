@@ -9,11 +9,9 @@ import (
 	"github.com/maypok86/otter/v2"
 )
 
-// programCacheSize bounds the compiled programs one env holds. A trigger filter used to
-// come only from a registered workflow, a finite admin-controlled set, so an
-// unbounded map was safe. An approval rule comes from a form, where every save
-// of an edited rule is a new key that would never be collected, and the Builder will
-// register triggers the same way - so both envs evict.
+// programCacheSize bounds the compiled programs one env holds. Rules and filters can be
+// edited at run time, and every edit is a new key that would never be collected, so both
+// envs evict.
 const programCacheSize = 1024
 
 // programCache compiles an expression against one env and keeps the hot programs. Every

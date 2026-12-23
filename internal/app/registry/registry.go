@@ -293,7 +293,7 @@ const (
 )
 
 // stepsFromWire maps the wire manifest to domain form. Nil in -> nil out, so a workflow
-// that declared no manifest stays exactly as before.
+// that declared no manifest stores none.
 func stepsFromWire(entries []protocol.StepManifestEntry) []domain.StepManifest {
 	if len(entries) == 0 {
 		return nil
@@ -340,7 +340,7 @@ func validateStepManifest(wf protocol.RegisterWorkflow) error {
 var toolManifestSources = map[string]struct{}{"declared": {}, "mcpServer": {}}
 
 // toolsFromWire maps the wire manifest to domain form. Nil in -> nil out, so a workflow
-// that declared no manifest stays exactly as before.
+// that declared no manifest stores none.
 func toolsFromWire(entries []protocol.ToolManifestEntry) []domain.ToolManifest {
 	if len(entries) == 0 {
 		return nil
@@ -402,7 +402,7 @@ func validateToolManifest(wf protocol.RegisterWorkflow) error {
 }
 
 // agentsFromWire maps the wire agent manifest to domain form. Nil in -> nil out, so a
-// workflow that declared no manifest stays exactly as before.
+// workflow that declared no manifest stores none.
 func agentsFromWire(entries []protocol.AgentManifestEntry) []domain.AgentManifest {
 	if len(entries) == 0 {
 		return nil

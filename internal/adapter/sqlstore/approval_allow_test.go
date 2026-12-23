@@ -87,7 +87,7 @@ func TestNoAllowListPermitsEveryVerb(t *testing.T) {
 	}
 }
 
-// The reason and the response are the point of the whole change: they ride the step
+// The reason and the response ride the step
 // output, which is what the SDK reads back and hands to the model.
 func TestARefusalCarriesItsReasonOntoTheStep(t *testing.T) {
 	ctx := context.Background()

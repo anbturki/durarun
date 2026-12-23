@@ -73,7 +73,7 @@ type Step struct {
 	Index   int
 	Attempt int
 	Status  StepStatus
-	// Kind is empty for a step recorded before the engine stored it.
+	// Kind is empty when none was recorded.
 	Kind   StepKind
 	Input  json.RawMessage
 	Output json.RawMessage

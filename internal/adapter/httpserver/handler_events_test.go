@@ -108,8 +108,7 @@ func (invalidDataIngestor) Ingest(context.Context, string, protocol.EventRequest
 }
 
 // TestEventInvalidDataMapsTo400: an Ingestor rejection for unstorable event data must
-// reach the caller as a clean 4xx, not the unmapped-error 500 default - the regression
-// this guards is a NUL-escape event 500ing instead of 400ing.
+// reach the caller as a clean 4xx, not the unmapped-error 500 default.
 func TestEventInvalidDataMapsTo400(t *testing.T) {
 	req := httptest.NewRequest(http.MethodPost, "/events", strings.NewReader(oneEvent(`{"name":"order.created","data":{"note":"bad"}}`)))
 	rec := httptest.NewRecorder()
@@ -150,8 +149,8 @@ func (noopQueue) Stop()                             {}
 
 // TestEventNULEscapeInAnyFieldReturns400: a NUL escape in any text field the ingest
 // path binds must surface as a 400 from the real Ingestor, never a 500 from Postgres
-// refusing the bound parameter, and the body must name the field that carried it -
-// reporting "data" for a bad name is what sent callers hunting the wrong field.
+// refusing the bound parameter, and the body must name the field that carried it: "data"
+// for a bad name points the caller at the wrong field.
 func TestEventNULEscapeInAnyFieldReturns400(t *testing.T) {
 	cases := []struct {
 		field string

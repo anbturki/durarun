@@ -9,12 +9,10 @@ import (
 	"github.com/anbturki/durarun/protocol"
 )
 
-// Subprotocol is duraton's own connect wire identity, negotiated on the WS handshake.
+// Subprotocol is the engine's connect wire identity, negotiated on the WS handshake.
 const Subprotocol = "duraton.connect.v0"
 
-// Message types. A single in-process gateway needs only a greeting, a register,
-// and a correlated invoke/result pair; ack messages and leasing are reserved for
-// a multi-node future.
+// Message types: a greeting, a register, and a correlated invoke/result pair.
 const (
 	msgHello       = "hello"           // engine -> runner: greeting + heartbeat hint
 	msgRegister    = "runner.register" // runner -> engine: identity + workflow manifest
@@ -29,7 +27,7 @@ const (
 
 // Envelope is the generic transport frame. ID correlates an invoke with its
 // result so one connection multiplexes many concurrent passes. LeaseID is
-// reserved for per-invoke leasing under multi-gateway; unused in v0.
+// unused in v0.
 type Envelope struct {
 	Type    string          `json:"type"`
 	ID      string          `json:"id,omitempty"`
@@ -65,7 +63,7 @@ type registerPayload struct {
 	Workflows      []protocol.RegisterWorkflow `json:"workflows"`
 }
 
-// resultPayload carries the runner's pass outcome using duraton's own HTTP
+// resultPayload carries the runner's pass outcome using the invoke protocol's HTTP
 // status codes (200 done / 206 opcodes / 4xx-5xx error) so DecodeResult maps it
 // identically to the HTTP transport.
 type resultPayload struct {

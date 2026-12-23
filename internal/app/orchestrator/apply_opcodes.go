@@ -147,10 +147,8 @@ func (o *Orchestrator) applyOpcodes(ctx context.Context, run domain.Run, steps [
 // un-fails it. The handler run id is deterministic and GetRun-guarded, so a crash
 // between the fail and the spawn re-resolves to the same run rather than a duplicate.
 // EmitRunFailureEffects fires what an observer sees when a run fails: the terminal
-// metric, the run.failed webhook and the run events. Exported because a run can
-// now fail outside a replay cycle - an approval whose deadline passed under
-// onTimeout: "fail" - and a failure nobody is told about is the one thing that action
-// exists to prevent. One definition, so the two paths cannot drift apart.
+// metric, the run.failed webhook and the run events. Exported so a caller can fail a run
+// outside a replay cycle with the same effects.
 //
 // A shadow (fork-compare) run is excluded throughout: dry-run replay data must
 // not reach production dashboards, webhooks or the event log.
@@ -306,7 +304,7 @@ func (o *Orchestrator) applySleepUntil(ctx context.Context, runID string, op pro
 // parkedWaitResolver, implemented by the event bus (ingest), wakes a run whose
 // waitForEvent just parked if a matching event already arrived before the park (the
 // dispatch-then-park race). Optional: a Dispatcher that does not implement it (a
-// test double) simply parks, matching the pre-retention behavior.
+// test double) simply parks.
 type parkedWaitResolver interface {
 	ResolveParkedWait(ctx context.Context, pw domain.ParkedWait) (bool, error)
 }
@@ -524,8 +522,8 @@ func stepKind(op protocol.Opcode) domain.StepKind {
 	return kind
 }
 
-// stepInput is the per-step input persisted onto the step row for the dashboard's
-// Input tab. A StepRun carries the runner-supplied input verbatim (nil for the bare
+// stepInput is the per-step input persisted onto the step row for display. A StepRun
+// carries the runner-supplied input verbatim (nil for the bare
 // step.run(id, fn) form); the structural opcodes synthesize a normalized object from
 // the fields already on the opcode, so the row is self-contained for display.
 func stepInput(op protocol.Opcode) json.RawMessage {

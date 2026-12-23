@@ -117,7 +117,7 @@ func stepsNamed(t *testing.T, ctx context.Context, s *sqlstore.Store, name strin
 	return out
 }
 
-// TestRestartSurvival is the definition-of-done: a run that is mid-sleep when the
+// TestRestartSurvival: a run that is mid-sleep when the
 // engine "crashes" resumes from the database on restart and never re-executes its
 // already-completed "charge" step.
 func TestRestartSurvival(t *testing.T) {
@@ -544,7 +544,7 @@ func TestStepExhaustsRetriesAndFails(t *testing.T) {
 }
 
 // TestNoRetryByDefault: the default policy (maxAttempts=1) fails a failing step
-// immediately, preserving pre-retry behavior.
+// immediately.
 func TestNoRetryByDefault(t *testing.T) {
 	ctx := context.Background()
 	clk := fake.NewClock(time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC))
@@ -1109,7 +1109,7 @@ func TestPinnedRunRoutesToPinnedRunner(t *testing.T) {
 }
 
 // TestRunRecordsExecutingRunner: a run records the id of the runner that executed
-// it, so the inspector can show who ran it.
+// it, so a run read shows who ran it.
 func TestRunRecordsExecutingRunner(t *testing.T) {
 	ctx := context.Background()
 	store := openSeeded(t, ctx)
@@ -1199,7 +1199,7 @@ func TestIncapableRunnerIsNeverDispatchedTo(t *testing.T) {
 }
 
 // TestPinnedRunWithMissingRunnerParksThenFails: pinning to a runner that isn't
-// registered no longer fails fast - it parks, so a pinned runner's rolling restart
+// registered does not fail fast - it parks, so a pinned runner's rolling restart
 // does not kill its in-flight runs - and fails only once the bounded wait elapses,
 // with a message naming the workflow rather than a raw "unknown workflow".
 func TestPinnedRunWithMissingRunnerParksThenFails(t *testing.T) {

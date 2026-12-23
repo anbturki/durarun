@@ -90,8 +90,7 @@ func TestDueDebouncesSpanEveryNamespace(t *testing.T) {
 }
 
 // The sliding window is the whole point of a debounce, and the ON CONFLICT clause is what
-// implements it. Every other caller in the tree upserts distinct keys, so nothing exercised
-// the update path until here.
+// implements it, so this test upserts the same key twice.
 func TestUpsertDebounceSlidesTheDeadlineAndKeepsOnlyTheLatestPayload(t *testing.T) {
 	ctx := context.Background()
 	t0 := time.Date(2026, 6, 14, 10, 0, 0, 0, time.UTC)

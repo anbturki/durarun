@@ -1,7 +1,7 @@
 // Package retention purges terminal runs, event-log rows, and terminal webhook
 // deliveries past a max age, bounding state growth: each namespace's own retention,
 // and the install-wide max age when one is configured. Every sweep also purges usage
-// counters the embedder's ledger could no longer accept (domain.UsageMaxAge).
+// counters older than domain.UsageMaxAge.
 package retention
 
 import (
@@ -129,8 +129,8 @@ func (s *Sweeper) sweepNamespaces(ctx context.Context) {
 	}
 }
 
-// purgeUsage deletes, batch by batch, the counters whose hour the usage ledger would
-// refuse; an error ends this sweep's purge and the next sweep resumes it.
+// purgeUsage deletes, batch by batch, the counters older than domain.UsageMaxAge; an error
+// ends this sweep's purge and the next sweep resumes it.
 func (s *Sweeper) purgeUsage(ctx context.Context) {
 	if s.deps.Usage == nil {
 		return

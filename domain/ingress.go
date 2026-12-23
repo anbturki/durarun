@@ -66,20 +66,18 @@ var IngressRedeliveryOwners = []IngressRedeliveryOwner{RedeliverySender}
 
 func (r IngressRedeliveryOwner) Valid() bool { return validEnum(r, IngressRedeliveryOwners) }
 
-// RunOrdering is what Duraton preserves downstream of ingest, which is a different question
+// RunOrdering is what the engine preserves downstream of ingest, which is a different question
 // from what the transport guarantees on the way in.
 //
-// It is a separate field, and today it is "none" for every transport, because that is the
-// truth: runs are admitted from a queue sorted on due time with no creation-order tiebreak,
+// It is a separate field, "none" for every transport: runs are admitted from a queue
+// sorted on due time with no creation-order tiebreak,
 // and a concurrency key buys mutual exclusion rather than sequence. Rendering a transport's
 // ordering without this beside it tells a user a true fact about their transport that
 // they will read as a promise about their runs.
 type RunOrdering string
 
 const (
-	// RunOrderingNone is no ordering across runs. Ordered execution is opt-in work that
-	// does not exist yet; when it does, a member is added here rather than this field
-	// being quietly reinterpreted.
+	// RunOrderingNone is no ordering across runs.
 	RunOrderingNone RunOrdering = "none"
 )
 
