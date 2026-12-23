@@ -266,10 +266,9 @@ type CreateRunInput struct {
 func (r Run) Shadowed() bool { return r.Fork != nil }
 
 // ClaimResult reports the outcome of a lease acquisition. Requeue is true when the
-// claim was refused but the run is still this engine's to take - a full concurrency
-// scope, or a slot/lease race it lost - so the caller must re-enqueue it. It is false
-// only when the run is terminal, suspended, or held by a peer's live lease: cases
-// where some other party owns the run and re-enqueuing would spin.
+// claim was refused but the run still has to be driven - a full concurrency scope, a
+// race it lost, or a peer's live lease - so the caller must re-enqueue it after a delay
+// or lose the wake. It is false only when the run is terminal, suspended or gone.
 type ClaimResult struct {
 	Claimed        bool
 	Requeue        bool

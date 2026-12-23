@@ -38,6 +38,9 @@ var (
 	ErrUpgrading = errors.New("runschema: the schema is newer than this engine")
 	// ErrChecksum: an applied migration's file differs from the one recorded.
 	ErrChecksum = errors.New("runschema: an applied migration changed")
+	// ErrForeignOwner: a role that is not the engine's login owns the schema or something
+	// in it, so a trigger it put there would run with the login's rights.
+	ErrForeignOwner = errors.New("runschema: another role owns the schema")
 )
 
 //go:embed migrations/*.sql
@@ -78,6 +81,9 @@ func install(ctx context.Context, db *sql.DB, fsys fs.FS, settings Settings) (in
 
 func installAll(ctx context.Context, db *sql.DB, migrations []migration, settings Settings) (int, error) {
 	if err := settings.valid(); err != nil {
+		return 0, err
+	}
+	if err := refuseForeignOwner(ctx, db); err != nil {
 		return 0, err
 	}
 	applied, err := appliedChecksums(ctx, db)

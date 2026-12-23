@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"strconv"
 
 	"github.com/jackc/pgx/v5/pgconn"
@@ -20,12 +21,40 @@ const ledgerDDL = `CREATE TABLE IF NOT EXISTS workflows.schema_migrations (
 
 const ledgerExists = `SELECT pg_catalog.to_regclass('workflows.schema_migrations') IS NOT NULL`
 
+// An owner that may act as this login already has its rights, as a superuser has.
+const foreignOwner = `SELECT owned.name, pg_catalog.pg_get_userbyid(owned.owner), CURRENT_USER
+FROM (
+  SELECT 'schema workflows' AS name, nspowner AS owner FROM pg_catalog.pg_namespace WHERE nspname = 'workflows'
+  UNION ALL
+  SELECT 'workflows.' || c.relname, c.relowner
+  FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+  WHERE n.nspname = 'workflows'
+) owned
+WHERE NOT pg_catalog.pg_has_role(owned.owner, CURRENT_USER, 'MEMBER')
+LIMIT 1`
+
+func refuseForeignOwner(ctx context.Context, db *sql.DB) error {
+	var object, owner, login string
+	err := db.QueryRowContext(ctx, foreignOwner).Scan(&object, &owner, &login)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	return fmt.Errorf("%w: %s belongs to %q and the engine connects as %q; have an administrator check the schema, then give it and everything in it to the engine's login",
+		ErrForeignOwner, object, owner, login)
+}
+
 // The SQLSTATEs of a lock the owner holds past lock_timeout, or a statement it kept past
 // statement_timeout (PostgreSQL 18 docs, Appendix A).
 var busyStates = map[string]bool{"55P03": true, "57014": true}
 
 // Head answers the highest version the database's ledger holds; 0 before any install.
 func Head(ctx context.Context, db *sql.DB) (int, error) {
+	if err := refuseForeignOwner(ctx, db); err != nil {
+		return 0, err
+	}
 	var exists bool
 	if err := db.QueryRowContext(ctx, ledgerExists).Scan(&exists); err != nil || !exists {
 		return 0, err

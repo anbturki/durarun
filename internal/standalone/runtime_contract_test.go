@@ -150,6 +150,7 @@ func TestConcurrencyKeyBoundsRunsPerKey(t *testing.T) {
 	var mu sync.Mutex
 	inFlight, peak := map[string]int{}, map[string]int{}
 	peakAll := 0
+	u2Started := make(chan struct{})
 	e.startWorker(namespaceA, wf, func(req protocol.InvokeRequest) protocol.InvokeResult {
 		var data struct {
 			User string `json:"user"`
@@ -160,6 +161,13 @@ func TestConcurrencyKeyBoundsRunsPerKey(t *testing.T) {
 		peak[data.User] = max(peak[data.User], inFlight[data.User])
 		peakAll = max(peakAll, inFlight["u1"]+inFlight["u2"])
 		mu.Unlock()
+		if data.User == "u2" {
+			close(u2Started)
+		}
+		select {
+		case <-u2Started:
+		case <-time.After(settleWait / 2):
+		}
 		time.Sleep(heldPass)
 		mu.Lock()
 		inFlight[data.User]--

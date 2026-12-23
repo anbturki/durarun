@@ -13,6 +13,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/anbturki/durarun/domain"
 	"github.com/anbturki/durarun/embed"
 	"github.com/anbturki/durarun/enginetest/porttest/redistest"
 	"github.com/anbturki/durarun/internal/standalone"
@@ -24,7 +25,10 @@ const (
 	throttlePerMs    = 3_600_000
 	shortPassTimeout = 300 * time.Millisecond
 	retryDelayMs     = 20
-	longerThanAPass  = time.Second
+	longRetryDelayMs = 1_500
+	// 1, 2 and 4 s: the exponential default without a maxDelayMs.
+	uncappedRetries = 7 * time.Second
+	longerThanAPass = time.Second
 )
 
 type invocations struct {
@@ -156,6 +160,51 @@ func TestEachStepHasItsOwnTries(t *testing.T) {
 	}
 	if n := tries.count("always-slow/b"); n != 3 {
 		t.Fatalf("a step that never answers in time was tried %d times, want 3", n)
+	}
+}
+
+func TestAWorkflowsRetryDelaysAreKept(t *testing.T) {
+	var mu sync.Mutex
+	triedAt := map[string][]time.Time{}
+	shortest, longest := int64(retryDelayMs), int64(longRetryDelayMs)
+	exponential := string(domain.BackoffExponential)
+	e := newEngineUnderTest(t)
+	e.ensureNamespace(namespaceA)
+	e.connectWorker(namespaceA, "key-1", registration{App: appName, Runner: "w", Workflows: []protocol.RegisterWorkflow{
+		{Name: "starts-long", Retry: &protocol.RetryConfig{MaxAttempts: 2, InitialDelayMs: &longest}},
+		{Name: "capped-short", Retry: &protocol.RetryConfig{MaxAttempts: 4, Backoff: exponential, MaxDelayMs: &shortest}},
+	}}, func(req protocol.InvokeRequest) protocol.InvokeResult {
+		if memoized(req, "flaky") {
+			return done(`null`)
+		}
+		mu.Lock()
+		defer mu.Unlock()
+		name := req.Ctx.Workflow
+		triedAt[name] = append(triedAt[name], time.Now())
+		op := stepRun("flaky", `1`)
+		if name == "starts-long" {
+			time.Sleep(longRetryDelayMs * time.Millisecond)
+			triedAt[name][len(triedAt[name])-1] = time.Now()
+		}
+		if name == "capped-short" && len(triedAt[name]) < 4 || len(triedAt[name]) < 2 {
+			op.Data, op.Error = nil, &protocol.StepError{Message: "not yet"}
+		}
+		return protocol.InvokeResult{Opcodes: []protocol.Opcode{op}}
+	})
+	e.waitWorkflow(namespaceA, "capped-short")
+
+	for _, workflow := range []string{"starts-long", "capped-short"} {
+		e.startRun(workflow, map[string]any{})
+		e.waitRuns(namespaceA, workflow, "the retried run finished", func(r []runView) bool { return countStatus(r, "succeeded") == 1 })
+	}
+
+	mu.Lock()
+	defer mu.Unlock()
+	if long := triedAt["starts-long"]; long[1].Sub(long[0]) < 2*longRetryDelayMs*time.Millisecond {
+		t.Errorf("a step that takes %[1]d ms and waits %[1]d ms before a retry ended twice within %[2]s", longRetryDelayMs, long[1].Sub(long[0]))
+	}
+	if short := triedAt["capped-short"]; short[3].Sub(short[0]) > uncappedRetries-2*time.Second {
+		t.Errorf("three retries capped at %d ms took %s", retryDelayMs, short[3].Sub(short[0]))
 	}
 }
 

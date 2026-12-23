@@ -17,13 +17,12 @@ func (s *StateStore) ClaimRun(_ context.Context, runID, engineID string, leaseMs
 	if !ok {
 		return domain.ClaimResult{}, nil
 	}
-	ours := r.active() && r.free(engineID, now)
-	if ours && s.underLimits(r, now) {
+	if r.active() && r.free(engineID, now) && s.underLimits(r, now) {
 		expires := now.Add(time.Duration(leaseMs) * time.Millisecond)
 		r.leased, r.run.LeasedBy, r.run.LeaseExpiresAt = true, engineID, &expires
 		return domain.ClaimResult{Claimed: true, LeaseExpiresAt: expires}, nil
 	}
-	return domain.ClaimResult{Requeue: ours}, nil
+	return domain.ClaimResult{Requeue: r.active()}, nil
 }
 
 func (r *runRow) free(engineID string, now time.Time) bool {

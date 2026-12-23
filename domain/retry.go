@@ -1,6 +1,9 @@
 package domain
 
-import "time"
+import (
+	"math"
+	"time"
+)
 
 // BackoffStrategy selects how retry delay grows with attempts.
 type BackoffStrategy string
@@ -14,6 +17,8 @@ const (
 const (
 	defaultInitialDelayMs int64 = 1_000
 	defaultMaxDelayMs     int64 = 30_000
+	// A longer wait would overflow time.Duration into a negative one.
+	longestDelayMs = math.MaxInt64 / int64(time.Millisecond)
 )
 
 // RetryPolicy bounds and shapes step retries. Ported from executorjs
@@ -99,6 +104,9 @@ func (p RetryPolicy) ComputeBackoffDelay(attempt int) time.Duration {
 	}
 	if delay > max {
 		delay = max
+	}
+	if delay > longestDelayMs {
+		delay = longestDelayMs
 	}
 	return time.Duration(delay) * time.Millisecond
 }

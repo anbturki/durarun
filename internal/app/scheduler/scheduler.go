@@ -193,9 +193,10 @@ func (s *Scheduler) process(ctx context.Context, namespace, runID string) {
 		return
 	}
 	if !claim.Claimed {
-		// The run is still ours to take (a full scope, or a lease race we lost): wait
-		// and retry rather than abandon it. Dropping it here would strand it, since a
-		// queued run holding no lease is not swept by the stuck-run reaper.
+		// The run still has to be driven (a full scope, a race we lost, a peer that may
+		// not have seen this wake): wait and retry rather than abandon it. Dropping it
+		// here would strand it, since a queued run holding no lease is not swept by the
+		// stuck-run reaper.
 		if claim.Requeue {
 			s.deps.Queue.Enqueue(namespace, runID, s.deps.Clock.Now().Add(claimRetryDelay))
 		}

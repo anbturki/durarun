@@ -458,7 +458,7 @@ func decodeAllow(raw json.RawMessage) ([]domain.HitlDecision, error) {
 	return out, nil
 }
 
-const workflowColumns = `name, namespace_id, app, max_attempts, backoff, flow_control, has_on_failure, registered_at, updated_at, steps, tools, agents`
+const workflowColumns = `name, namespace_id, app, max_attempts, backoff, initial_delay_ms, max_delay_ms, flow_control, has_on_failure, registered_at, updated_at, steps, tools, agents`
 
 const appColumns = `namespace_id, name, created_at, updated_at`
 
@@ -733,8 +733,6 @@ func scanWebhookSourceDeliveryAttempt(sc rowScanner) (domain.WebhookSourceDelive
 func scanWorkflow(sc rowScanner) (domain.WorkflowDefinition, error) {
 	var (
 		def          domain.WorkflowDefinition
-		maxAttempts  int
-		backoff      string
 		flow         dbJSON
 		registeredAt dbTime
 		updatedAt    dbTime
@@ -742,10 +740,9 @@ func scanWorkflow(sc rowScanner) (domain.WorkflowDefinition, error) {
 		tools        dbJSON
 		agents       dbJSON
 	)
-	if err := sc.Scan(&def.Name, &def.NamespaceID, &def.App, &maxAttempts, &backoff, &flow, &def.OnFailure, &registeredAt, &updatedAt, &steps, &tools, &agents); err != nil {
+	if err := sc.Scan(&def.Name, &def.NamespaceID, &def.App, &def.Retry.MaxAttempts, &def.Retry.Backoff, &def.Retry.InitialDelayMs, &def.Retry.MaxDelayMs, &flow, &def.OnFailure, &registeredAt, &updatedAt, &steps, &tools, &agents); err != nil {
 		return domain.WorkflowDefinition{}, err
 	}
-	def.Retry = domain.RetryPolicy{MaxAttempts: maxAttempts, Backoff: domain.BackoffStrategy(backoff)}
 	if len(flow.Raw) > 0 {
 		if err := json.Unmarshal(flow.Raw, &def.Flow); err != nil {
 			return domain.WorkflowDefinition{}, fmt.Errorf("scan flow_control: %w", err)

@@ -28,7 +28,7 @@ func (s *Store) ClaimRun(ctx context.Context, runID, engineID string, leaseMs in
 	if claimed {
 		return domain.ClaimResult{Claimed: true, LeaseExpiresAt: expires}, nil
 	}
-	requeue, err := s.runClaimableLater(ctx, runID, engineID, now)
+	requeue, err := s.runClaimableLater(ctx, runID)
 	if err != nil {
 		return domain.ClaimResult{}, err
 	}
@@ -93,19 +93,12 @@ func (s *Store) claimRunSerialized(ctx context.Context, runID, engineID string, 
 // claim itself applies: a slot freed between the claim and this check would otherwise
 // read back as "not capped", and the caller would drop a run that nothing else ever
 // wakes (it sits queued with no lease, which the stuck-run reaper does not sweep).
-// Asking only "is this run still ours to take?" makes both outcomes safe - a run that
-// is capped, or that lost a race it could now win, is re-enqueued; one that is
-// terminal, suspended, or held by a peer's live lease is left to its owner.
-func (s *Store) runClaimableLater(ctx context.Context, runID, engineID string, now time.Time) (bool, error) {
+// A run a peer holds under a live lease is re-enqueued too: the peer may already have
+// read the steps this wake is about, and nothing else would tell it.
+func (s *Store) runClaimableLater(ctx context.Context, runID string) (bool, error) {
 	var ok bool
 	row := s.queryRow(ctx,
-		`SELECT EXISTS(
-		   SELECT 1 FROM workflow_run
-		   WHERE id = ?
-		     AND `+sqlRunActive+`
-		     AND (leased_by IS NULL OR leased_by = ? OR lease_expires_at IS NULL OR lease_expires_at < ?))`,
-		runID, engineID, s.d.timeArg(now),
-	)
+		`SELECT EXISTS(SELECT 1 FROM workflow_run WHERE id = ? AND `+sqlRunActive+`)`, runID)
 	if err := row.Scan(&ok); err != nil {
 		return false, fmt.Errorf("claim run requeue check: %w", err)
 	}

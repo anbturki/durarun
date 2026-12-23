@@ -46,7 +46,7 @@ func (o *Orchestrator) applyOpcodes(ctx context.Context, run domain.Run, steps [
 		attempt := stepAttempt(steps, op.Name)
 		switch op.Op {
 		case protocol.OpStepRun:
-			res, err := o.applyStepRun(ctx, runID, op, index, attempt, effectiveRetryPolicy(def, op), now)
+			res, err := o.applyStepRun(ctx, runID, op, index, attempt, effectiveRetryPolicy(def, op))
 			if err != nil {
 				return Outcome{}, err
 			}
@@ -217,7 +217,7 @@ func effectiveRetryPolicy(def domain.WorkflowDefinition, op protocol.Opcode) dom
 // failed so applyOpcodes can cascade the run failure after the rest of the batch.
 // A NonRetriableError (Retriable false) skips remaining attempts and fails now; a
 // RetryAfterError (RetryAfterMs set) overrides the backoff for this retry.
-func (o *Orchestrator) applyStepRun(ctx context.Context, runID string, op protocol.Opcode, index, attempt int, policy domain.RetryPolicy, now time.Time) (stepOutcome, error) {
+func (o *Orchestrator) applyStepRun(ctx context.Context, runID string, op protocol.Opcode, index, attempt int, policy domain.RetryPolicy) (stepOutcome, error) {
 	start := o.deps.Clock.Now()
 	if err := o.deps.Store.StartStep(ctx, domain.StartStepInput{
 		RunID: runID, Name: op.Name, Index: index, Attempt: attempt, Status: domain.StepRunning, Kind: stepKind(op), Input: stepInput(op),
@@ -237,12 +237,13 @@ func (o *Orchestrator) applyStepRun(ctx context.Context, runID string, op protoc
 	stepErr := *op.Error
 	stepErr.Code = ""
 	if !nonRetriable(op) && attempt < policy.MaxAttempts {
-		runAfter := now.Add(policy.ComputeBackoffDelay(attempt))
+		wait := policy.ComputeBackoffDelay(attempt)
 		if op.RetryAfterMs != nil && *op.RetryAfterMs >= 0 {
-			// RFC 9110 section 10.2.3: delay-seconds count from the answer, which came after
-			// this pass's now, so the wait starts at the clock as the answer is applied.
-			runAfter = o.deps.Clock.Now().Add(time.Duration(*op.RetryAfterMs) * time.Millisecond)
+			wait = time.Duration(*op.RetryAfterMs) * time.Millisecond
 		}
+		// The wait counts from the answer (RFC 9110 section 10.2.3 for a Retry-After), not
+		// from this pass's now: a step longer than its delay would be retried at once.
+		runAfter := o.deps.Clock.Now().Add(wait)
 		if err := o.deps.Store.FailStep(ctx, domain.FailStepInput{
 			RunID: runID, Name: op.Name, Attempt: attempt, Error: stepErr, RunAfter: &runAfter,
 		}); err != nil {
