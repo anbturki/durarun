@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // stepBuildOfRun stamps a new step attempt with the build of the pass recording it, which

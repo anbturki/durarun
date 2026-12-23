@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/problem"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/problem"
 )
 
 type suspendedNamespaces struct{ Namespaces }

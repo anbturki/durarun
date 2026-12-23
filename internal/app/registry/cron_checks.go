@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // cronChecks holds what one Register call's cron triggers share: the namespace's minimum

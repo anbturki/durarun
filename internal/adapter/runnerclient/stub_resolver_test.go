@@ -3,7 +3,7 @@ package runnerclient_test
 import (
 	"context"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // stubResolver returns fixed keys, standing in for the per-namespace resolver.

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // functionRetryAfter is the wait a busy function asks for in the call cases.

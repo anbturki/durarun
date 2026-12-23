@@ -3,8 +3,8 @@ package fake
 import (
 	"encoding/json"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/protocol"
 )
 
 func addInt(sum *int64, v int64) *int64 {

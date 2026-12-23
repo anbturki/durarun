@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // Pause and resume a run, its logs, the event log and each step's kind, through the

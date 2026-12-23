@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/adapter/clock"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/adapter/clock"
 )
 
 // SchemeVerifier checks one signing scheme's request headers against the raw body

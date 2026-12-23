@@ -9,9 +9,9 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/duraton/durarun/enginetest/testpg"
-	"github.com/duraton/durarun/internal/adapter/runschema"
-	"github.com/duraton/durarun/internal/adapter/sqlstore"
+	"github.com/anbturki/durarun/enginetest/testpg"
+	"github.com/anbturki/durarun/internal/adapter/runschema"
+	"github.com/anbturki/durarun/internal/adapter/sqlstore"
 )
 
 func quoteIdent(name string) string { return pgx.Identifier{name}.Sanitize() }

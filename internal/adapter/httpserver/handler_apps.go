@@ -3,7 +3,7 @@ package httpserver
 import (
 	"net/http"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 func runnerSocket(d Deps, url string) (domain.RunnerSocket, bool) {

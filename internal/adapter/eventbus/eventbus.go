@@ -7,7 +7,7 @@ package eventbus
 import (
 	"sync"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // subscriberBuffer bounds each subscriber's backlog before events drop.

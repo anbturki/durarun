@@ -7,11 +7,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/enginetest/fake"
-	"github.com/duraton/durarun/enginetest/testpg"
-	"github.com/duraton/durarun/internal/adapter/cronparse"
-	"github.com/duraton/durarun/internal/app/schedules"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/enginetest/fake"
+	"github.com/anbturki/durarun/enginetest/testpg"
+	"github.com/anbturki/durarun/internal/adapter/cronparse"
+	"github.com/anbturki/durarun/internal/app/schedules"
 )
 
 // A schedule made before the minimum interval existed (every second) is claimed on each

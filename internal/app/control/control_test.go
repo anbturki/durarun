@@ -7,12 +7,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/enginetest/fake"
-	"github.com/duraton/durarun/internal/adapter/idgen"
-	"github.com/duraton/durarun/internal/app/control"
-	"github.com/duraton/durarun/internal/jsontest"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/enginetest/fake"
+	"github.com/anbturki/durarun/internal/adapter/idgen"
+	"github.com/anbturki/durarun/internal/app/control"
+	"github.com/anbturki/durarun/internal/jsontest"
+	"github.com/anbturki/durarun/protocol"
 )
 
 type fakeQueue struct{ enqueued, namespaces []string }

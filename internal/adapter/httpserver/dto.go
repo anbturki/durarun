@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/protocol"
 )
 
 type runDTO struct {

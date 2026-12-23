@@ -6,8 +6,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/adapter/sqlstore"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/adapter/sqlstore"
 )
 
 // agentEvents reads back a run's agent_event rows, decoded, in seq order.

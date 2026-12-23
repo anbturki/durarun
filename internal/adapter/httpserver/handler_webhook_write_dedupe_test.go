@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/duraton/durarun/internal/app/webhookcfg"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/internal/app/webhookcfg"
+	"github.com/anbturki/durarun/protocol"
 )
 
 type webhookWrite struct {

@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // requireNamespace refuses a write that names no namespace. An empty namespace never falls

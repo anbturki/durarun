@@ -15,7 +15,7 @@ import (
 	"go.opentelemetry.io/otel/trace"
 )
 
-const tracerName = "github.com/duraton/durarun"
+const tracerName = "github.com/anbturki/durarun"
 
 // Tracer is the engine tracer (no-op until a provider is registered).
 func Tracer() trace.Tracer { return otel.Tracer(tracerName) }

@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // Keyset paging must walk every row exactly once, in the same order as the

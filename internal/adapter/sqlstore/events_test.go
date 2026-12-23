@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/adapter/sqlstore"
-	"github.com/duraton/durarun/internal/jsontest"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/adapter/sqlstore"
+	"github.com/anbturki/durarun/internal/jsontest"
 )
 
 // matchAll accepts every waiter; used where a test parks waiters without a CEL filter.

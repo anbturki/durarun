@@ -12,7 +12,7 @@ import (
 	"go.opentelemetry.io/otel/metric"
 )
 
-const meterName = "github.com/duraton/durarun"
+const meterName = "github.com/anbturki/durarun"
 
 // Metric label keys.
 const (

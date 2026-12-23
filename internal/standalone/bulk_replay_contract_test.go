@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // A bulk replay's fromStep reruns every matched run from that step, as a single replay's

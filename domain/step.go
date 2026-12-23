@@ -5,7 +5,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // StepStatus is the lifecycle state of a single step within a run.

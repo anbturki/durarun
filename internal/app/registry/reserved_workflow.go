@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // ReservedWorkflow validates the manifests of a workflow the embedder registers for a

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/adapter/sqlstore"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/adapter/sqlstore"
 )
 
 // A step's input round-trips through StartStep/ListSteps; a step with no input

@@ -7,7 +7,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // sqlRunPausable is the precondition for the pause transition: the run is in flight. It is

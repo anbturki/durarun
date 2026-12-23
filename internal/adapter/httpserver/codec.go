@@ -8,12 +8,12 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/app/registry"
-	"github.com/duraton/durarun/internal/app/schedules"
-	"github.com/duraton/durarun/internal/app/webhookcfg"
-	"github.com/duraton/durarun/internal/problem"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/app/registry"
+	"github.com/anbturki/durarun/internal/app/schedules"
+	"github.com/anbturki/durarun/internal/app/webhookcfg"
+	"github.com/anbturki/durarun/internal/problem"
+	"github.com/anbturki/durarun/protocol"
 )
 
 const (

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/enginetest/fake"
+	"github.com/anbturki/durarun/enginetest/fake"
 )
 
 func TestClaimDedupeFirstWinsThenDuplicate(t *testing.T) {

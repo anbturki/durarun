@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // cronCursor is a cron trigger's carried-forward state: the next-fire cursor plus

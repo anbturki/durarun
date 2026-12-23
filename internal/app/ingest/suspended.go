@@ -3,7 +3,7 @@ package ingest
 import (
 	"context"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // SuspendedReasons is a store that can tell why a namespace it reads as suspended starts no

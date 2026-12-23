@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 const eventDataVectorsPath = "../conformance/webhook-event-data.json"

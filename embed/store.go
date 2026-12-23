@@ -1,15 +1,15 @@
 package embed
 
 import (
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/adapter/connectgw"
-	"github.com/duraton/durarun/internal/adapter/httpserver"
-	"github.com/duraton/durarun/internal/app/orchestrator"
-	"github.com/duraton/durarun/internal/app/retention"
-	"github.com/duraton/durarun/internal/app/schedules"
-	"github.com/duraton/durarun/internal/app/statebytes"
-	"github.com/duraton/durarun/internal/app/waittokens"
-	"github.com/duraton/durarun/internal/app/webhookcfg"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/adapter/connectgw"
+	"github.com/anbturki/durarun/internal/adapter/httpserver"
+	"github.com/anbturki/durarun/internal/app/orchestrator"
+	"github.com/anbturki/durarun/internal/app/retention"
+	"github.com/anbturki/durarun/internal/app/schedules"
+	"github.com/anbturki/durarun/internal/app/statebytes"
+	"github.com/anbturki/durarun/internal/app/waittokens"
+	"github.com/anbturki/durarun/internal/app/webhookcfg"
 )
 
 // Store is the state the engine runs on: every namespace's runs, runners, schedules and tokens.

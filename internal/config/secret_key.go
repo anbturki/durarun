@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/duraton/durarun/internal/secretfile"
+	"github.com/anbturki/durarun/internal/secretfile"
 )
 
 // EnvSecretKeyFile names a file holding EnvSecretKey's value: owner-only, read through

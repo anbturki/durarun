@@ -13,11 +13,11 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/app/ingest"
-	"github.com/duraton/durarun/internal/app/waittokens"
-	"github.com/duraton/durarun/internal/app/webhookcfg"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/app/ingest"
+	"github.com/anbturki/durarun/internal/app/waittokens"
+	"github.com/anbturki/durarun/internal/app/webhookcfg"
+	"github.com/anbturki/durarun/protocol"
 )
 
 type Ingestor interface {

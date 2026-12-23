@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 func (h *harness) claim(runID, engine string) domain.ClaimResult {

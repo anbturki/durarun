@@ -4,7 +4,7 @@ import (
 	"math"
 	"time"
 
-	"github.com/duraton/durarun/internal/adapter/cronparse/robfigcron"
+	"github.com/anbturki/durarun/internal/adapter/cronparse/robfigcron"
 )
 
 const (

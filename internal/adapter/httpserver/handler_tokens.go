@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/app/waittokens"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/app/waittokens"
 )
 
 // tokenSecretBytes is the callback secret's entropy: 256 bits.

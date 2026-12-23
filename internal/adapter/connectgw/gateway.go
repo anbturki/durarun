@@ -12,9 +12,9 @@ import (
 	"github.com/coder/websocket"
 	"github.com/coder/websocket/wsjson"
 
-	"github.com/duraton/durarun/domain"
-	appregistry "github.com/duraton/durarun/internal/app/registry"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	appregistry "github.com/anbturki/durarun/internal/app/registry"
+	"github.com/anbturki/durarun/protocol"
 )
 
 const (

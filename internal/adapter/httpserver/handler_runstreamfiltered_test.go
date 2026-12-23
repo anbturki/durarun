@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/adapter/telemetrybus"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/adapter/telemetrybus"
 )
 
 // streamReader maps run-status frames and per-run attributes so the filtered stream can be

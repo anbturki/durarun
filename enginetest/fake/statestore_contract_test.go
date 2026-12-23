@@ -3,9 +3,9 @@ package fake_test
 import (
 	"testing"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/enginetest/fake"
-	"github.com/duraton/durarun/enginetest/storetest"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/enginetest/fake"
+	"github.com/anbturki/durarun/enginetest/storetest"
 )
 
 func TestStateStoreContract(t *testing.T) {

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // Store is the persistence schedules live in. The sql store satisfies it.

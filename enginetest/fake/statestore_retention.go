@@ -5,7 +5,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // deleteRun removes a run and what cascades from it: steps, timeline and tags (on the

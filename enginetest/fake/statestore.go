@@ -13,9 +13,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/adapter/cronparse"
-	"github.com/duraton/durarun/internal/redact"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/adapter/cronparse"
+	"github.com/anbturki/durarun/internal/redact"
 )
 
 // StateStore is an in-memory domain.StateStore that passes the same contract as the

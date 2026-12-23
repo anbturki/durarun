@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // nextWakesSQL reads, in one round trip, when each kind of timed work the store holds

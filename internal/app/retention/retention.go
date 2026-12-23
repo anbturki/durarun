@@ -9,7 +9,7 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 const defaultInterval = time.Hour

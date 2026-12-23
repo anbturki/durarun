@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/duraton/durarun/internal/app/webhookcfg"
+	"github.com/anbturki/durarun/internal/app/webhookcfg"
 )
 
 const urlVectorsPath = "../../../conformance/webhook-urls.json"

@@ -9,7 +9,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // ErrNoSigningKey refuses to resolve a key when the install has no signing key: an invoke

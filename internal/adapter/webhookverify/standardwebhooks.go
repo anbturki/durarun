@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // Standard Webhooks headers. The signed content is "{id}.{timestamp}.{body}" and the

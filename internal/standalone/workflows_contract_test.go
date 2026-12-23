@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // Schedules, wait tokens, delayed starts and the namespace limits, through the internal

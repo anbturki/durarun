@@ -8,10 +8,10 @@ import (
 	"errors"
 	"log/slog"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/app/dedupe"
-	"github.com/duraton/durarun/internal/app/ingest"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/app/dedupe"
+	"github.com/anbturki/durarun/internal/app/ingest"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // Store keeps wait tokens. The sql store satisfies it.

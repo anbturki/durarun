@@ -1,15 +1,15 @@
 package embed
 
 import (
-	"github.com/duraton/durarun/internal/adapter/connectgw"
-	"github.com/duraton/durarun/internal/adapter/httpserver"
-	"github.com/duraton/durarun/internal/adapter/runnertransports"
-	"github.com/duraton/durarun/internal/adapter/sqlstore"
-	"github.com/duraton/durarun/internal/app/registry"
-	"github.com/duraton/durarun/internal/app/schedules"
-	"github.com/duraton/durarun/internal/app/waittokens"
-	"github.com/duraton/durarun/internal/config"
-	"github.com/duraton/durarun/internal/secretbox"
+	"github.com/anbturki/durarun/internal/adapter/connectgw"
+	"github.com/anbturki/durarun/internal/adapter/httpserver"
+	"github.com/anbturki/durarun/internal/adapter/runnertransports"
+	"github.com/anbturki/durarun/internal/adapter/sqlstore"
+	"github.com/anbturki/durarun/internal/app/registry"
+	"github.com/anbturki/durarun/internal/app/schedules"
+	"github.com/anbturki/durarun/internal/app/waittokens"
+	"github.com/anbturki/durarun/internal/config"
+	"github.com/anbturki/durarun/internal/secretbox"
 )
 
 type (

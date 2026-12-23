@@ -1,4 +1,4 @@
-module github.com/duraton/durarun
+module github.com/anbturki/durarun
 
 go 1.26.0
 

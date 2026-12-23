@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/duraton/durarun/security/advisories/new
+    url: https://github.com/anbturki/durarun/security/advisories/new
     about: Report a vulnerability privately, never in a public issue.

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 func doReq(t *testing.T, d Deps, path string) (int, map[string]any) {

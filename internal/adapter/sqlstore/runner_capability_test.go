@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/enginetest/fake"
-	"github.com/duraton/durarun/internal/adapter/sqlstore"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/enginetest/fake"
+	"github.com/anbturki/durarun/internal/adapter/sqlstore"
 )
 
 func registerRunner(t *testing.T, ctx context.Context, store *sqlstore.Store, runnerID, url string, workflows ...string) {

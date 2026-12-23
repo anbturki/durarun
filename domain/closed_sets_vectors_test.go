@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 const closedSetsVectorsPath = "../conformance/closed-sets.json"

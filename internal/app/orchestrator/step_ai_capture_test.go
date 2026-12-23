@@ -6,8 +6,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/duraton/durarun/internal/app/orchestrator"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/internal/app/orchestrator"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // TestStepAIMetadataCaptured drives a step-run opcode carrying an ai:{…} journal

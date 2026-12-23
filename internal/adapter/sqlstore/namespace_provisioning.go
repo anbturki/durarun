@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // namespaceLimitsRow is NamespaceLimits as the namespace.limits column holds it.

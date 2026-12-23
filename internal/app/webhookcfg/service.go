@@ -14,9 +14,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/app/dedupe"
-	"github.com/duraton/durarun/internal/secretbox"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/app/dedupe"
+	"github.com/anbturki/durarun/internal/secretbox"
 )
 
 // ErrInvalid wraps every validation failure so a caller can map the whole class to one

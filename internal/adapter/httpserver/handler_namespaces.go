@@ -7,8 +7,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/app/schedules"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/app/schedules"
 )
 
 // namespaceLimitsDTO is NamespaceLimits in the embedder's own units, the units of

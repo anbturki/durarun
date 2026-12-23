@@ -3,8 +3,8 @@ package webhookverify
 import (
 	"errors"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/adapter/signing"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/adapter/signing"
 )
 
 // classify maps a scheme verifier's error to a stable, non-sensitive reason. Both the

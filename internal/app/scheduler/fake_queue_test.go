@@ -4,7 +4,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // fakeQueue feeds run ids on a channel the test controls and records Enqueues.

@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // NamespaceOf is the namespace inNamespace placed in context from the token-checked

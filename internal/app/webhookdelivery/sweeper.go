@@ -18,9 +18,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/egress"
-	"github.com/duraton/durarun/internal/secretbox"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/egress"
+	"github.com/anbturki/durarun/internal/secretbox"
 )
 
 // HTTPDoer executes one delivery POST. Satisfied by *http.Client; the concrete

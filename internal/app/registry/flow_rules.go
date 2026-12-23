@@ -1,6 +1,6 @@
 package registry
 
-import "github.com/duraton/durarun/protocol"
+import "github.com/anbturki/durarun/protocol"
 
 // FlowControlConflict names the two flow-control fields a workflow may not combine.
 type FlowControlConflict struct {

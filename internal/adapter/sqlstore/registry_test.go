@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 func TestLookupWorkflowPrefersAppThenAnyApp(t *testing.T) {

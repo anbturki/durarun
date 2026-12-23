@@ -5,8 +5,8 @@ package connectgw
 import (
 	"encoding/json"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // Subprotocol is duraton's own connect wire identity, negotiated on the WS handshake.

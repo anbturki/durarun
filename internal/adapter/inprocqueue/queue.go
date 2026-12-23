@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 type item struct {

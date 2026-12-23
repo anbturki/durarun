@@ -5,10 +5,10 @@ import (
 	"log/slog"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/enginetest/porttest"
-	"github.com/duraton/durarun/enginetest/porttest/redistest"
-	"github.com/duraton/durarun/internal/adapter/redistelemetry"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/enginetest/porttest"
+	"github.com/anbturki/durarun/enginetest/porttest/redistest"
+	"github.com/anbturki/durarun/internal/adapter/redistelemetry"
 )
 
 const redisDB = 13

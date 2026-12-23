@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // TestRunSessionFallbackAndPassthrough covers the session model: a run with no

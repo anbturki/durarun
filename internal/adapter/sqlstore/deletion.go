@@ -7,7 +7,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 func (s *Store) txExecCount(ctx context.Context, tx *sql.Tx, query string, args ...any) (int64, error) {

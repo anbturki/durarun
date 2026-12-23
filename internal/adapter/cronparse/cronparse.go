@@ -6,7 +6,7 @@ package cronparse
 import (
 	"time"
 
-	"github.com/duraton/durarun/internal/adapter/cronparse/robfigcron"
+	"github.com/anbturki/durarun/internal/adapter/cronparse/robfigcron"
 )
 
 type Parser struct{}

@@ -3,8 +3,8 @@ package runnerclient
 import (
 	"context"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // Transport is the serve kind of the RunnerTransport port: the engine

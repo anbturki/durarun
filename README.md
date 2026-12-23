@@ -111,7 +111,7 @@ An API key grants full read and write on its namespace's workflows; the namespac
 The packages `embed`, `domain`, `protocol` and `enginetest` run the engine inside another Go program. `embed.Start` returns the API and connect handlers to serve on your own listeners.
 
 ```sh
-go get github.com/duraton/durarun
+go get github.com/anbturki/durarun
 ```
 
 ```go
@@ -125,7 +125,7 @@ engine, err := embed.Start(ctx, embed.Options{
 })
 ```
 
-The standalone binary in `cmd/durarun` is a complete example. Package documentation: [pkg.go.dev/github.com/duraton/durarun/embed](https://pkg.go.dev/github.com/duraton/durarun/embed).
+The standalone binary in `cmd/durarun` is a complete example. Package documentation: [pkg.go.dev/github.com/anbturki/durarun/embed](https://pkg.go.dev/github.com/anbturki/durarun/embed).
 
 ## Status
 
