@@ -81,7 +81,7 @@ func (s *StateStore) newRunRow(in domain.CreateRunInput, now time.Time) (*runRow
 			Depth: in.Depth, Runner: in.Runner, ConcurrencyKey: in.ConcurrencyKey, ConcurrencyLimit: in.ConcurrencyLimit,
 			SingletonKey: in.SingletonKey, OnFailure: in.OnFailure, SourceRunID: in.SourceRunID, ReplayOf: in.ReplayOf,
 			SourceEventID: in.SourceEventID, Session: in.Session, TraceID: in.TraceID, RootSpanID: in.RootSpanID,
-			LinkTraceparent: in.LinkTraceparent,
+			LinkTraceparent: in.LinkTraceparent, RunAfter: pgTimePtr(in.RunAfter),
 		},
 		fork: fork,
 		tags: maps.Clone(in.Tags),
@@ -325,7 +325,7 @@ func (s *StateStore) ResumeRun(_ context.Context, runID string) error {
 	return s.appendRunStatus(r, domain.RunStatusPayload{Status: string(r.run.Status)})
 }
 
-func (s *StateStore) IncrementRunAttempt(_ context.Context, runID string) error {
+func (s *StateStore) RecordFailedPass(_ context.Context, runID string, retryAt time.Time) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	r, ok := s.runs[runID]
@@ -334,6 +334,17 @@ func (s *StateStore) IncrementRunAttempt(_ context.Context, runID string) error 
 	}
 	if !r.terminal() {
 		r.run.Attempt++
+		r.run.FailedPasses++
+		r.run.RunAfter = pgTimePtr(&retryAt)
+	}
+	return nil
+}
+
+func (s *StateStore) ClearFailedPasses(_ context.Context, runID string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if r, ok := s.runs[runID]; ok {
+		r.run.FailedPasses = 0
 	}
 	return nil
 }
@@ -378,6 +389,7 @@ func (s *StateStore) leanRun(r *runRow) domain.Run {
 	out.DurationMs = cloneInt(r.run.DurationMs)
 	out.LeaseExpiresAt = cloneTime(r.run.LeaseExpiresAt)
 	out.AwaitingRunnerSince = cloneTime(r.run.AwaitingRunnerSince)
+	out.RunAfter = cloneTime(r.run.RunAfter)
 	out.CurrentStepIndex = -1
 	out.Tags = nil
 	return out

@@ -77,7 +77,10 @@ type StateStore interface {
 	// crash can never leave a closed approval on a run still parked for it. applied is
 	// false when a concurrent terminal transition won (see CompleteRun).
 	CloseApprovalForTimeout(ctx context.Context, in CloseApprovalInput) (applied bool, err error)
-	IncrementRunAttempt(ctx context.Context, runID string) error
+	// RecordFailedPass counts a pass no runner answered and holds the next one until retryAt.
+	RecordFailedPass(ctx context.Context, runID string, retryAt time.Time) error
+	// ClearFailedPasses starts the count of failed passes again, once a runner answered.
+	ClearFailedPasses(ctx context.Context, runID string) error
 
 	StartStep(ctx context.Context, in StartStepInput) error
 	CompleteStep(ctx context.Context, in CompleteStepInput) error

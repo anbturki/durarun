@@ -621,11 +621,12 @@ func newStepIndexer(steps []domain.Step) func(name string) int {
 }
 
 // stepAttempt is the 1-indexed attempt for the next occurrence of name: one past
-// the rows already recorded for it (a first occurrence is attempt 1).
+// the rows already recorded for it (a first occurrence is attempt 1). A step cut off
+// while it was being recorded keeps its attempt, so the ids derived from it stay the same.
 func stepAttempt(steps []domain.Step, name string) int {
 	n := 0
 	for _, s := range steps {
-		if s.Name == name {
+		if s.Name == name && s.Status != domain.StepRunning {
 			n++
 		}
 	}

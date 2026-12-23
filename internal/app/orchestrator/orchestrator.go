@@ -63,7 +63,8 @@ type Journal interface {
 	CompleteRun(ctx context.Context, runID string, result []byte) (applied bool, err error)
 	FailRunCascade(ctx context.Context, runID string, e protocol.StepError) (applied bool, err error)
 	UpdateRunStatus(ctx context.Context, runID string, status domain.RunStatus) error
-	IncrementRunAttempt(ctx context.Context, runID string) error
+	RecordFailedPass(ctx context.Context, runID string, retryAt time.Time) error
+	ClearFailedPasses(ctx context.Context, runID string) error
 	CancelRun(ctx context.Context, runID string) error
 }
 
@@ -156,10 +157,10 @@ func New(d Deps) *Orchestrator {
 	return o
 }
 
-// transientRetryAttempts bounds retries of transport/runner errors that aren't
-// tied to a specific step (5xx, connection refused, timeout). It is independent
-// of a workflow's per-step RetryPolicy so an infra blip does not instantly fail
-// a run whose policy opts out of step retries.
+// transientRetryAttempts bounds the passes in a row that may fail on a transport/runner
+// error (5xx, timeout), so each step has its own tries. It is independent of a
+// workflow's per-step RetryPolicy so an infra blip does not instantly fail a run whose
+// policy opts out of step retries.
 const transientRetryAttempts = 3
 
 // defaultNoRunnerRetryDelay is how long a run waits before re-checking for a live
@@ -212,6 +213,9 @@ func (o *Orchestrator) RunOnce(ctx context.Context, runID string) (Outcome, erro
 	}
 	if outlived(run, limits, now) {
 		return o.terminalFailure(ctx, run, def, limitFailure(domain.RunFailureRunDurationExceeded, "the run outlived its namespace's longest run"))
+	}
+	if run.RunAfter != nil && now.Before(*run.RunAfter) {
+		return Outcome{Kind: Parked, RunAfter: *run.RunAfter}, nil
 	}
 
 	steps, err := o.deps.Store.ListSteps(ctx, runID)
@@ -310,6 +314,11 @@ func (o *Orchestrator) RunOnce(ctx context.Context, runID string) (Outcome, erro
 		}
 		run.AwaitingRunnerSince = nil
 	}
+	if run.FailedPasses > 0 {
+		if err := o.deps.Store.ClearFailedPasses(ctx, runID); err != nil {
+			return Outcome{}, err
+		}
+	}
 	if result.Done {
 		applied, err := o.deps.Store.CompleteRun(ctx, runID, result.Data)
 		if err != nil {
@@ -329,7 +338,56 @@ func (o *Orchestrator) RunOnce(ctx context.Context, runID string) (Outcome, erro
 		}
 		return Outcome{Kind: Done}, nil
 	}
+	if len(result.Opcodes) == 0 {
+		// The worker no longer reports the step this pass was due for, so asking again
+		// at once would spin: wait for whatever else the run is parked on.
+		if out := parkOutcome(earliestWaitDeadline, blocked, steps, now); out != nil {
+			if err := o.deps.Store.UpdateRunStatus(ctx, runID, domain.RunWaiting); err != nil {
+				return Outcome{}, err
+			}
+			settled, err := o.waitSettledSince(ctx, runID, steps)
+			if err != nil {
+				return Outcome{}, err
+			}
+			if settled {
+				return Outcome{Kind: Continue}, nil
+			}
+			return *out, nil
+		}
+	}
 	return o.applyOpcodes(ctx, run, steps, result.Opcodes, def, limits, now)
+}
+
+// waitSettledSince reports whether an event or a child settled one of the waiting steps
+// after they were read: another engine drops that wake while this one holds the lease.
+func (o *Orchestrator) waitSettledSince(ctx context.Context, runID string, steps []domain.Step) (bool, error) {
+	fresh, err := o.deps.Store.ListSteps(ctx, runID)
+	if err != nil {
+		return false, err
+	}
+	stillWaiting := make(map[string]bool, len(fresh))
+	for _, s := range fresh {
+		stillWaiting[s.ID] = s.Status == domain.StepWaiting
+	}
+	for _, s := range steps {
+		if s.Status != domain.StepWaiting {
+			continue
+		}
+		if !stillWaiting[s.ID] {
+			return true, nil
+		}
+		if s.ChildRunID == "" {
+			continue
+		}
+		child, err := o.deps.Store.GetRunLean(ctx, s.ChildRunID)
+		if err != nil {
+			return false, err
+		}
+		if child.Status.IsTerminal() {
+			return true, nil
+		}
+	}
+	return false, nil
 }
 
 // persistLogs records a pass's captured logs on the run timeline. It is
@@ -465,10 +523,15 @@ func childFailureError(child domain.Run) protocol.StepError {
 // parks at the earliest future wake (waiter or retry), and only Blocks on a
 // pending child when no timer exists.
 func joinOutcome(earliestWaitDeadline time.Time, blocked bool, steps []domain.Step, now time.Time) *Outcome {
-	retryAt, hasFutureRetry, hasDueRetry := retryState(steps, now)
-	if hasDueRetry {
+	if _, _, hasDueRetry := retryState(steps, now); hasDueRetry {
 		return nil
 	}
+	return parkOutcome(earliestWaitDeadline, blocked, steps, now)
+}
+
+// parkOutcome is where a run with nothing due waits, or nil when it waits on nothing.
+func parkOutcome(earliestWaitDeadline time.Time, blocked bool, steps []domain.Step, now time.Time) *Outcome {
+	retryAt, hasFutureRetry, _ := retryState(steps, now)
 	park := earliestWaitDeadline
 	if hasFutureRetry && (park.IsZero() || retryAt.Before(park)) {
 		park = retryAt
@@ -493,6 +556,7 @@ func joinOutcome(earliestWaitDeadline time.Time, blocked bool, steps []domain.St
 // attempt per name is considered: FailStep never clears a superseded attempt's
 // run_after, so once a step recovers on a later attempt that stale failed row
 // would otherwise read as a due retry forever, re-driving an already-parked run.
+// A step still running between passes was cut off as it was recorded: it is due now.
 func retryState(steps []domain.Step, now time.Time) (earliest time.Time, hasFuture, hasDue bool) {
 	latest := make(map[string]domain.Step, len(steps))
 	for _, s := range steps {
@@ -501,6 +565,10 @@ func retryState(steps []domain.Step, now time.Time) (earliest time.Time, hasFutu
 		}
 	}
 	for _, s := range latest {
+		if s.Status == domain.StepRunning {
+			hasDue = true
+			continue
+		}
 		if s.Status != domain.StepFailed || s.RunAfter == nil {
 			continue
 		}

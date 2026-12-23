@@ -485,10 +485,6 @@ func (i *Ingestor) startRun(ctx context.Context, namespaceID, eventID string, de
 			return res, nil
 		}
 	}
-	run, err := i.deps.Store.CreateRun(ctx, in)
-	if err != nil {
-		return domain.TriggerOutcome{}, err
-	}
 	runAfter, err := i.startAt(ctx, def, req)
 	if err != nil {
 		return domain.TriggerOutcome{}, err
@@ -498,6 +494,11 @@ func (i *Ingestor) startRun(ctx context.Context, namespaceID, eventID string, de
 	}
 	if start.ExpiresAt != nil && start.ExpiresAt.Before(runAfter) {
 		runAfter = *start.ExpiresAt
+	}
+	in.RunAfter = &runAfter
+	run, err := i.deps.Store.CreateRun(ctx, in)
+	if err != nil {
+		return domain.TriggerOutcome{}, err
 	}
 	i.deps.Queue.Enqueue(run.NamespaceID, run.ID, runAfter)
 	res.RunID = run.ID

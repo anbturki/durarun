@@ -17,6 +17,8 @@ import (
 // Options is what an embedder builds the engine from. Callers, Admission, Reserved,
 // ModelRefs and Residents are required: the engine refuses to start without them.
 type Options struct {
+	// Settings start from ConfigFromEnv or ConfigFromEnvPrefix, which fill every default;
+	// Start refuses the settings the durarun binary refuses.
 	Settings Config
 	Log      *slog.Logger
 	// Callers names who calls the internal listener.
@@ -121,5 +123,5 @@ func (o Options) validate() error {
 	if o.Settings.RevokedKeyTTL <= 0 {
 		return errRevokedKeyTTL
 	}
-	return nil
+	return errors.Join(o.Settings.Validate(), o.Settings.ValidateEngine())
 }

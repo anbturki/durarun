@@ -11,7 +11,8 @@ import (
 // buildInvokeRequest assembles the replay request: the triggering event plus the
 // memo map keyed by hashed step id. A completed step replays its output; a step
 // still in flight (a parked sleep/waitForEvent/runWorkflow) is marked pending so
-// the runner blocks on it instead of re-discovering it. For an onFailure run the
+// the runner blocks on it instead of re-discovering it. A running step is left out:
+// it was cut off as it was recorded, so its body runs again. For an onFailure run the
 // request carries the failure flag + terminal error so the runner dispatches to
 // the onFailure handler.
 func buildInvokeRequest(ctx context.Context, run domain.Run, steps []domain.Step, failErr *protocol.StepError) protocol.InvokeRequest {
@@ -20,7 +21,7 @@ func buildInvokeRequest(ctx context.Context, run domain.Run, steps []domain.Step
 		switch {
 		case s.Status.IsComplete():
 			memo[protocol.HashStepID(s.Name)] = protocol.StepMemo{Data: s.Output}
-		case s.Status == domain.StepRunning || s.Status == domain.StepWaiting:
+		case s.Status == domain.StepWaiting:
 			memo[protocol.HashStepID(s.Name)] = protocol.StepMemo{Pending: true}
 		}
 	}

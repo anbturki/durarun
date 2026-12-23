@@ -170,6 +170,12 @@ type Run struct {
 	// is what the bounded park-then-fail wait is measured from. Nil whenever a runner
 	// is available, so reading it non-nil is also how a dispatch knows to clear it.
 	AwaitingRunnerSince *time.Time
+	// RunAfter is the earliest the run's next pass may start: startAfter, a throttle or
+	// priority at creation, then the backoff after a failed pass. Nil sets none.
+	RunAfter *time.Time
+	// FailedPasses counts the passes that failed since a runner last answered one; Attempt
+	// counts every failed pass of the run's life.
+	FailedPasses int
 	// ConcurrencyKey + ConcurrencyLimit snapshot the run's admission policy at
 	// creation; the claim gate counts active leases in (WorkflowName, ConcurrencyKey)
 	// against ConcurrencyLimit (0 = unlimited).
@@ -250,6 +256,8 @@ type CreateRunInput struct {
 	Tags map[string]string
 	// ExpiresAt is the latest the run may start (ttlSeconds); nil for no deadline.
 	ExpiresAt *time.Time
+	// RunAfter is the earliest the run may start; nil starts it now.
+	RunAfter *time.Time
 }
 
 // Shadowed reports whether a run's engine-mediated side effects (emit, webhook, child

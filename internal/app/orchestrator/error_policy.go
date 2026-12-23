@@ -14,7 +14,7 @@ import (
 // runner waits (see below). A permanent (non-retriable) error fails the run immediately
 // so it is not re-enqueued forever by recovery. Any other error - a retriable runner
 // response or a bare transport error - retries with backoff until transientRetryAttempts
-// is reached, then fails the run. The retriable signal is read off the error via a
+// passes in a row have failed, then fails the run. The retriable signal is read off the error via a
 // behavioral interface to keep this layer free of any adapter import.
 func (o *Orchestrator) handleInvokeError(ctx context.Context, run domain.Run, def domain.WorkflowDefinition, now time.Time, invokeErr error) (Outcome, error) {
 	// A socket this engine cannot reach is the same situation as no runner at all, so it
@@ -28,16 +28,18 @@ func (o *Orchestrator) handleInvokeError(ctx context.Context, run domain.Run, de
 	var retriableErr interface{ Retriable() bool }
 	permanent := errors.As(invokeErr, &retriableErr) && !retriableErr.Retriable()
 
-	if !permanent && run.Attempt < transientRetryAttempts {
-		o.deps.Log.Warn("transient runner error; retrying", "runId", run.ID, "attempt", run.Attempt, "err", invokeErr)
+	failed := run.FailedPasses + 1
+	if !permanent && failed < transientRetryAttempts {
+		o.deps.Log.Warn("transient runner error; retrying", "runId", run.ID, "attempt", failed, "err", invokeErr)
 		o.deps.Metrics.RunRetried(ctx, run.WorkflowName, run.App)
-		if err := o.deps.Store.IncrementRunAttempt(ctx, run.ID); err != nil {
+		retryAt := now.Add(def.Retry.ComputeBackoffDelay(failed))
+		if err := o.deps.Store.RecordFailedPass(ctx, run.ID, retryAt); err != nil {
 			return Outcome{}, err
 		}
 		if err := o.deps.Store.UpdateRunStatus(ctx, run.ID, domain.RunWaiting); err != nil {
 			return Outcome{}, err
 		}
-		return Outcome{Kind: Parked, RunAfter: now.Add(def.Retry.ComputeBackoffDelay(run.Attempt))}, nil
+		return Outcome{Kind: Parked, RunAfter: retryAt}, nil
 	}
 
 	o.deps.Log.Warn("runner error; failing run", "runId", run.ID, "permanent", permanent, "err", invokeErr)
@@ -82,7 +84,7 @@ func (o *Orchestrator) handleResolveError(ctx context.Context, run domain.Run, d
 }
 
 // awaitRunner parks the run until a runner it can reach appears, bounded by
-// noRunnerMaxWait. It never touches run.Attempt: waiting for a runner is not a failed
+// noRunnerMaxWait. It never counts a failed pass: waiting for a runner is not a failed
 // attempt, and consuming the budget here would let a reconnect outlast the run.
 func (o *Orchestrator) awaitRunner(ctx context.Context, run domain.Run, def domain.WorkflowDefinition, now time.Time) (Outcome, error) {
 	since, err := o.deps.Store.MarkAwaitingRunner(ctx, run.ID, now)

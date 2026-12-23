@@ -23,7 +23,8 @@ var nextWakesSQL = fmt.Sprintf(`SELECT
 	(SELECT min(COALESCE(lease_expires_at, ?)) FROM workflow_run
 	  WHERE status IN (?, ?, ?) AND (lease_expires_at IS NOT NULL OR status = ?)),
 	(SELECT min(due) FROM (
-		SELECT CAST(? AS timestamptz) AS due FROM workflow_run WHERE status = ?
+		SELECT COALESCE(run_after, ?) AS due FROM workflow_run WHERE status = ?
+		UNION ALL SELECT run_after FROM workflow_run WHERE status = ? AND failed_passes > 0
 		UNION ALL SELECT s.run_after FROM workflow_step s JOIN workflow_run r ON r.id = s.run_id
 		  WHERE r.status IN (?, ?, ?) AND s.run_after IS NOT NULL
 		    AND (s.status = ? OR (s.status = ? AND s.run_after > ?))) w)`,
@@ -47,8 +48,8 @@ const (
 
 // NextWakes answers, per kind of timed work, when the store next has some due; a kind
 // with none is absent. A running run holding no lease is due for the reaper at now; a
-// queued run is run work due now, and a parked one when its waiting step or its next
-// retry falls due. A run waiting with no timer (an event, a child) has none.
+// queued run is run work due at its RunAfter, or now when it has none, and a parked one
+// when its waiting step or its next retry falls due. A run waiting with no timer (an event, a child) has none.
 func (s *Store) NextWakes(ctx context.Context, now time.Time) (map[TimedWork]time.Time, error) {
 	times := make([]sql.NullTime, timedWorkKinds)
 	dest := make([]any, len(times))
@@ -59,7 +60,7 @@ func (s *Store) NextWakes(ctx context.Context, now time.Time) (map[TimedWork]tim
 	queued, running, waiting := string(domain.RunQueued), string(domain.RunRunning), string(domain.RunWaiting)
 	err := s.queryRow(ctx, nextWakesSQL, string(domain.TriggerCron), at,
 		queued, running, waiting, running,
-		at, queued, queued, running, waiting, string(domain.StepWaiting), string(domain.StepFailed), at).Scan(dest...)
+		at, queued, waiting, queued, running, waiting, string(domain.StepWaiting), string(domain.StepFailed), at).Scan(dest...)
 	if err != nil {
 		return nil, fmt.Errorf("next wakes: %w", err)
 	}

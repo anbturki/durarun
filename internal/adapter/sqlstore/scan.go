@@ -227,6 +227,7 @@ func scanRunRow(sc rowScanner, lean bool) (domain.Run, error) {
 		startBuild  sql.NullString
 		lastBuild   sql.NullString
 		awaitingRnr dbTime
+		runAfter    dbTime
 		sourceRun   sql.NullString
 		sourceEvent sql.NullString
 		traceID     sql.NullString
@@ -245,7 +246,7 @@ func scanRunRow(sc rowScanner, lean bool) (domain.Run, error) {
 		&r.ErrorCount, &r.Attempt, &currentStep, &startedAt, &endedAt,
 		&durationMs, &leasedBy, &leaseExp, &parentRun, &parentStep, &parentAtt, &r.Depth, &r.Runner, &executedBy, &awaitingRnr,
 		&r.ConcurrencyKey, &r.ConcurrencyLimit, &r.SingletonKey, &r.OnFailure, &sourceRun, &r.EventName, &sourceEvent, &r.TriggerKind,
-		&traceID, &rootSpanID, &linkTrace, &replayOf, &session, &forkSpec, &startBuild, &lastBuild,
+		&traceID, &rootSpanID, &linkTrace, &replayOf, &session, &forkSpec, &startBuild, &lastBuild, &runAfter, &r.FailedPasses,
 	}
 	if !lean {
 		dest = append(dest, &stepCount, &curStepIx, &aiTokens, &aiCost)
@@ -270,6 +271,7 @@ func scanRunRow(sc rowScanner, lean bool) (domain.Run, error) {
 	r.StartedBuildID = startBuild.String
 	r.BuildID = lastBuild.String
 	r.AwaitingRunnerSince = awaitingRnr.ptr()
+	r.RunAfter = runAfter.ptr()
 	r.StartedAt = startedAt.Time
 	r.EndedAt = endedAt.ptr()
 	r.DurationMs = intPtr(durationMs)
@@ -292,7 +294,7 @@ func scanRunRow(sc rowScanner, lean bool) (domain.Run, error) {
 // don't surface the step/AI aggregates read this projection to skip the four
 // correlated subqueries below, which under load are the engine's largest single share
 // of Postgres time (GetRun runs several times per invoke cycle).
-const runColumnsBase = `id, workflow_name, namespace_id, app, status, input, result, error, paused_by, error_count, attempt, current_step_name, started_at, ended_at, duration_ms, leased_by, lease_expires_at, parent_run_id, parent_step, parent_attempt, depth, runner, executed_by, awaiting_runner_since, concurrency_key, concurrency_limit, singleton_key, on_failure, source_run_id, event_name, source_event_id, trigger_kind, trace_id, root_span_id, link_traceparent, replay_of, session, fork_spec, started_build_id, build_id`
+const runColumnsBase = `id, workflow_name, namespace_id, app, status, input, result, error, paused_by, error_count, attempt, current_step_name, started_at, ended_at, duration_ms, leased_by, lease_expires_at, parent_run_id, parent_step, parent_attempt, depth, runner, executed_by, awaiting_runner_since, concurrency_key, concurrency_limit, singleton_key, on_failure, source_run_id, event_name, source_event_id, trigger_kind, trace_id, root_span_id, link_traceparent, replay_of, session, fork_spec, started_build_id, build_id, run_after, failed_passes`
 
 // runColumns adds the derived rollups for the read/DTO/MCP surface. The four subqueries
 // must stay in this order to match scanRunRow's non-lean Scan destinations.

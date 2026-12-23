@@ -37,9 +37,6 @@ func main() {
 
 func run(log *slog.Logger) error {
 	settings := config.FromEnv()
-	if err := errors.Join(settings.Validate(), settings.ValidateEngine()); err != nil {
-		return err
-	}
 	raw, err := config.APIKeysFromEnv()
 	if err != nil {
 		return err

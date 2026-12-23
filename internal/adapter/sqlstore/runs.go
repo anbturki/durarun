@@ -73,8 +73,8 @@ func sqlStatusList[T ~string](ss []T) string {
 }
 
 const runInsertSQL = `INSERT INTO workflow_run
-	   (id, workflow_name, namespace_id, app, status, input, started_at, parent_run_id, parent_step, parent_attempt, depth, runner, concurrency_key, concurrency_limit, singleton_key, on_failure, source_run_id, event_name, source_event_id, trigger_kind, trace_id, root_span_id, link_traceparent, replay_of, session, fork_spec, expires_at)
-	 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+	   (id, workflow_name, namespace_id, app, status, input, started_at, parent_run_id, parent_step, parent_attempt, depth, runner, concurrency_key, concurrency_limit, singleton_key, on_failure, source_run_id, event_name, source_event_id, trigger_kind, trace_id, root_span_id, link_traceparent, replay_of, session, fork_spec, expires_at, run_after)
+	 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
 
 // forkSpecJSON marshals a run's fork override for the fork_spec column (NULL for an
 // ordinary run). The shape is a small fixed struct, so Marshal cannot fail in practice.
@@ -117,7 +117,7 @@ func (s *Store) runInsertArgs(in domain.CreateRunInput, now time.Time) []any {
 		nullString(in.ParentRunID), nullString(in.ParentStep), in.ParentAttempt, in.Depth, in.Runner,
 		in.ConcurrencyKey, in.ConcurrencyLimit, in.SingletonKey, in.OnFailure, in.SourceRunID, in.EventName, nullString(in.SourceEventID), string(in.TriggerKind),
 		nullString(in.TraceID), nullString(in.RootSpanID), nullString(in.LinkTraceparent), in.ReplayOf,
-		nullString(in.Session), s.d.jsonArg(forkSpecJSON(in.Fork)), s.d.timePtrArg(in.ExpiresAt),
+		nullString(in.Session), s.d.jsonArg(forkSpecJSON(in.Fork)), s.d.timePtrArg(in.ExpiresAt), s.d.timePtrArg(in.RunAfter),
 	}
 }
 
@@ -332,13 +332,21 @@ func (s *Store) CompleteRun(ctx context.Context, runID string, result []byte) (b
 	return applied, nil
 }
 
-func (s *Store) IncrementRunAttempt(ctx context.Context, runID string) error {
+func (s *Store) RecordFailedPass(ctx context.Context, runID string, retryAt time.Time) error {
 	res, err := s.exec(ctx,
-		`UPDATE workflow_run SET attempt = attempt + 1 WHERE id = ? AND `+sqlRunNotTerminal, runID)
+		`UPDATE workflow_run SET attempt = attempt + 1, failed_passes = failed_passes + 1, run_after = ?
+		 WHERE id = ? AND `+sqlRunNotTerminal, s.d.timeArg(retryAt), runID)
 	if err != nil {
-		return fmt.Errorf("increment run attempt: %w", err)
+		return fmt.Errorf("record failed pass: %w", err)
 	}
-	return s.terminalResult(ctx, res, runID, "increment run attempt")
+	return s.terminalResult(ctx, res, runID, "record failed pass")
+}
+
+func (s *Store) ClearFailedPasses(ctx context.Context, runID string) error {
+	if _, err := s.exec(ctx, `UPDATE workflow_run SET failed_passes = 0 WHERE id = ?`, runID); err != nil {
+		return fmt.Errorf("clear failed passes: %w", err)
+	}
+	return nil
 }
 
 func (s *Store) GetRun(ctx context.Context, runID string) (domain.Run, error) {

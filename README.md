@@ -115,8 +115,12 @@ go get github.com/anbturki/durarun
 ```
 
 ```go
+settings := embed.ConfigFromEnv() // the DURARUN_ variables, or their defaults
+settings.DatabaseURL = databaseURL
+settings.RevokedKeyTTL = time.Hour
+
 engine, err := embed.Start(ctx, embed.Options{
-	Settings:  embed.Config{DatabaseURL: databaseURL, RevokedKeyTTL: time.Hour},
+	Settings:  settings,
 	Callers:   keys, // embed.Callers: who may call the API
 	Admission: keys, // embed.Admission: which workers may connect
 	Reserved:  domain.NoReservedApps{},

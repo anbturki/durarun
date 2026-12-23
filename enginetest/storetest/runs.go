@@ -368,21 +368,28 @@ func runRunCases(t *testing.T, newStore NewStore) {
 		expectErr(t, "pause terminal", h.store.PauseRun(h.ctx, "done", by), domain.ErrRunTerminal)
 	})
 
-	t.Run("increment run attempt skips a terminal run", func(t *testing.T) {
+	t.Run("a failed pass counts, holds the run and skips a terminal one", func(t *testing.T) {
 		h := open(t, newStore)
 		h.run("run-a")
-		expectNoErr(t, "increment", h.store.IncrementRunAttempt(h.ctx, "run-a"))
-		if got := h.getRun("run-a").Attempt; got != 2 {
-			t.Fatalf("attempt = %d", got)
+		retryAt := h.now().Add(time.Minute)
+		expectNoErr(t, "record", h.store.RecordFailedPass(h.ctx, "run-a", retryAt))
+		failed := h.getRun("run-a")
+		if failed.Attempt != 2 || failed.FailedPasses != 1 {
+			t.Fatalf("attempt = %d, failed passes = %d", failed.Attempt, failed.FailedPasses)
+		}
+		expectTime(t, "run after", failed.RunAfter, retryAt)
+		expectNoErr(t, "clear", h.store.ClearFailedPasses(h.ctx, "run-a"))
+		if got := h.getRun("run-a"); got.Attempt != 2 || got.FailedPasses != 0 {
+			t.Fatalf("after clear: attempt = %d, failed passes = %d", got.Attempt, got.FailedPasses)
 		}
 		if _, err := h.store.CompleteRun(h.ctx, "run-a", nil); err != nil {
 			t.Fatal(err)
 		}
-		expectNoErr(t, "increment terminal", h.store.IncrementRunAttempt(h.ctx, "run-a"))
+		expectNoErr(t, "record terminal", h.store.RecordFailedPass(h.ctx, "run-a", retryAt))
 		if got := h.getRun("run-a").Attempt; got != 2 {
 			t.Fatalf("terminal attempt moved to %d", got)
 		}
-		expectErr(t, "increment missing", h.store.IncrementRunAttempt(h.ctx, "nope"), domain.ErrRunNotFound)
+		expectErr(t, "record missing", h.store.RecordFailedPass(h.ctx, "nope", retryAt), domain.ErrRunNotFound)
 	})
 
 	t.Run("get run rolls up steps and model usage", func(t *testing.T) {

@@ -66,6 +66,9 @@ func Start(ctx context.Context, o Options) (_ *Engine, err error) {
 	if err != nil {
 		return nil, err
 	}
+	if lossy, ok := a.queue.(domain.QueueResyncer); ok {
+		lossy.SetResync(svc.scheduler.Recover)
+	}
 	built := builtOf(ctx, o, a, svc)
 	stop, err := spawnLoops(ctx, o, built, svc)
 	if err != nil {
