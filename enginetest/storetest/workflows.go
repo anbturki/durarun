@@ -32,7 +32,7 @@ func (h *harness) listWorkflows(ns string) []domain.WorkflowDefinition {
 func fullDefinition() domain.WorkflowDefinition {
 	return domain.WorkflowDefinition{
 		Name: workflowName, NamespaceID: nsA, App: appName,
-		Retry:     domain.RetryPolicy{MaxAttempts: 3, Backoff: domain.BackoffExponential},
+		Retry:     domain.RetryPolicy{MaxAttempts: 3, Backoff: domain.BackoffExponential, InitialDelayMs: 200, MaxDelayMs: 5_000},
 		Flow:      domain.FlowControl{Concurrency: &domain.Concurrency{Limit: 2, Key: "event.data.user"}, Throttle: &domain.Rate{Limit: 5, Per: time.Minute}},
 		OnFailure: true,
 		Steps:     []domain.StepManifest{{Name: "charge", Description: "charge the card"}},

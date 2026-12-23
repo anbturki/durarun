@@ -96,9 +96,8 @@ func TestRefusedClaimRequeuesWhenTheSlotFreesMidClaim(t *testing.T) {
 	}
 }
 
-// A run a peer holds under a live lease is that peer's to drive: no requeue, or both
-// engines would spin on it.
-func TestRefusedClaimDoesNotRequeueAPeersLiveLease(t *testing.T) {
+// The peer may have read the run's steps before this wake: it is kept, not dropped.
+func TestRefusedClaimRequeuesAPeersLiveLease(t *testing.T) {
 	ctx := context.Background()
 	s := concStore(t)
 	concRun(t, s, "r1", "", 0)
@@ -110,8 +109,8 @@ func TestRefusedClaimDoesNotRequeueAPeersLiveLease(t *testing.T) {
 	if err != nil {
 		t.Fatalf("claim r1: %v", err)
 	}
-	if c.Claimed || c.Requeue {
-		t.Fatalf("claim r1 = %+v, want refused with no requeue (a peer holds a live lease)", c)
+	if c.Claimed || !c.Requeue {
+		t.Fatalf("claim r1 = %+v, want refused with a requeue (a peer holds a live lease)", c)
 	}
 }
 

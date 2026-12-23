@@ -59,14 +59,15 @@ func (s *Store) registerWorkflowIn(ctx context.Context, tx *sql.Tx, def domain.W
 		}
 	}
 	_, err = tx.ExecContext(ctx, s.d.rebind(
-		`INSERT INTO workflow_definition (name, namespace_id, app, max_attempts, backoff, flow_control, has_on_failure, registered_at, updated_at, steps, tools, agents)
-		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+		`INSERT INTO workflow_definition (name, namespace_id, app, max_attempts, backoff, initial_delay_ms, max_delay_ms, flow_control, has_on_failure, registered_at, updated_at, steps, tools, agents)
+		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 		 ON CONFLICT(namespace_id, app, name) DO UPDATE SET
 		   max_attempts = excluded.max_attempts,
-		   backoff = excluded.backoff, flow_control = excluded.flow_control,
+		   backoff = excluded.backoff, initial_delay_ms = excluded.initial_delay_ms,
+		   max_delay_ms = excluded.max_delay_ms, flow_control = excluded.flow_control,
 		   has_on_failure = excluded.has_on_failure, updated_at = excluded.updated_at,
 		   steps = excluded.steps, tools = excluded.tools, agents = excluded.agents`),
-		def.Name, def.NamespaceID, def.App, def.Retry.MaxAttempts, string(def.Retry.Backoff), s.d.jsonArg(flow), def.OnFailure, now, now, s.d.jsonArg(steps), s.d.jsonArg(tools), s.d.jsonArg(agents),
+		def.Name, def.NamespaceID, def.App, def.Retry.MaxAttempts, string(def.Retry.Backoff), def.Retry.InitialDelayMs, def.Retry.MaxDelayMs, s.d.jsonArg(flow), def.OnFailure, now, now, s.d.jsonArg(steps), s.d.jsonArg(tools), s.d.jsonArg(agents),
 	)
 	if err != nil {
 		return fmt.Errorf("register workflow: %w", err)

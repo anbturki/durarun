@@ -57,7 +57,7 @@ func decodeManifest[T any](raw json.RawMessage) ([]T, error) {
 func newWorkflowRow(def domain.WorkflowDefinition) (*workflowRow, error) {
 	row := &workflowRow{def: domain.WorkflowDefinition{
 		Name: def.Name, NamespaceID: def.NamespaceID, App: def.App, OnFailure: def.OnFailure,
-		Retry: domain.RetryPolicy{MaxAttempts: def.Retry.MaxAttempts, Backoff: def.Retry.Backoff},
+		Retry: def.Retry,
 	}}
 	var err error
 	if row.flow, err = json.Marshal(def.Flow); err != nil {

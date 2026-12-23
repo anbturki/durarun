@@ -16,6 +16,7 @@ import {
   MAX_PROTOCOL_VERSION,
   MESSAGE_TYPE,
   MIN_PROTOCOL_VERSION,
+  PASS_STATUS,
 } from "../protocol/wire";
 import {
   executePass,
@@ -199,20 +200,39 @@ function closeIfDrained(worker: Worker): void {
   }
 }
 
-async function servePass(worker: Worker, envelope: Envelope): Promise<void> {
+function resultFrame(id: string | undefined, payload: PassResult): string {
+  return JSON.stringify({ type: MESSAGE_TYPE.result, id, payload });
+}
+
+/** Answers the pass as failed when middleware throws or a result is not JSON: nothing awaits this, so an error would end the process. */
+async function answerOf(
+  worker: Worker,
+  id: string | undefined,
+  request: InvokeRequest,
+): Promise<string> {
+  try {
+    return resultFrame(id, await worker.pass(request));
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return resultFrame(id, {
+      status: PASS_STATUS.failed,
+      body: { error: message },
+    });
+  }
+}
+
+/** The answer goes to the connection that asked. Once that is gone it is dropped, and the engine asks again. */
+async function servePass(
+  worker: Worker,
+  asker: WebSocket,
+  envelope: Envelope,
+): Promise<void> {
   if (!isInvokeRequest(envelope.payload) || worker.closing) return;
   worker.inFlight += 1;
-  try {
-    const result = await worker.pass(envelope.payload);
-    send(worker, {
-      type: MESSAGE_TYPE.result,
-      id: envelope.id,
-      payload: result,
-    });
-  } finally {
-    worker.inFlight -= 1;
-    closeIfDrained(worker);
-  }
+  const answer = await answerOf(worker, envelope.id, envelope.payload);
+  if (asker.readyState === WebSocket.OPEN) asker.send(answer);
+  worker.inFlight -= 1;
+  closeIfDrained(worker);
 }
 
 function onHello(worker: Worker, payload: unknown): void {
@@ -233,11 +253,11 @@ function onHello(worker: Worker, payload: unknown): void {
   worker.ready.resolve();
 }
 
-function onMessage(worker: Worker, data: unknown): void {
+function onMessage(worker: Worker, from: WebSocket, data: unknown): void {
   const parsed = envelopeOf(data);
   if (parsed === null) return;
   if (parsed.type === MESSAGE_TYPE.hello) onHello(worker, parsed.payload);
-  if (parsed.type === MESSAGE_TYPE.invoke) void servePass(worker, parsed);
+  if (parsed.type === MESSAGE_TYPE.invoke) void servePass(worker, from, parsed);
 }
 
 function dial(worker: Worker): void {
@@ -247,7 +267,9 @@ function dial(worker: Worker): void {
     headers: { ...options.headers, [API_KEY_HEADER]: options.apiKey },
   });
   worker.socket = opened;
-  opened.addEventListener("message", (event) => onMessage(worker, event.data));
+  opened.addEventListener("message", (event) =>
+    onMessage(worker, opened, event.data),
+  );
   opened.addEventListener("close", (event) =>
     onClose(worker, event.code, event.reason),
   );

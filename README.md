@@ -106,6 +106,17 @@ The binary reads its settings from the environment.
 
 An API key grants full read and write on its namespace's workflows; the namespace itself is managed through this configuration and the database, never through the API.
 
+### The database login
+
+Give the engine a database of its own and a login that owns it, not a superuser:
+
+```sql
+CREATE ROLE durarun LOGIN PASSWORD 'change-me';
+CREATE DATABASE durarun OWNER durarun;
+```
+
+The engine creates the `workflows` schema at its first start and owns it. It refuses to start when another login owns that schema or a table in it, because a trigger added there would run with the engine's rights. An owner that already has those rights, such as a superuser, is accepted.
+
 ## Embedding in Go
 
 The packages `embed`, `domain`, `protocol` and `enginetest` run the engine inside another Go program. `embed.Start` returns the API and connect handlers to serve on your own listeners.
@@ -139,7 +150,7 @@ Durarun is in alpha; the current release is the `next` tag on npm (`durarun@next
 
 | Part | Commands |
 |---|---|
-| Engine | `go build ./...`, `go vet ./...`, `golangci-lint run`, and `go test -p 1 -parallel 1 ./...` with `DURARUN_TEST_PG_DSN` naming a throwaway Postgres 18 database |
+| Engine | `go build ./...`, `go vet ./...`, `golangci-lint run`, and `go test -p 1 -parallel 1 ./...` with `DURARUN_TEST_PG_DSN` naming a throwaway Postgres 18 database and `DURARUN_TEST_REDIS_URL` a throwaway Redis 8 (without it the Redis tests are skipped) |
 | SDK | In `sdk/`: `bun install`, `bun run typecheck`, `bun run lint`, `bun run test`, `bun run release:build` and `bun run release:check` |
 | Conformance vectors | In `sdk/`: `bun run vectors:generate`; the files in `conformance/` are never edited by hand |
 

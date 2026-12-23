@@ -40,7 +40,7 @@ func runLeaseCases(t *testing.T, newStore NewStore) {
 			t.Fatalf("leased by = %q", run.LeasedBy)
 		}
 		expectTime(t, "lease expires", run.LeaseExpiresAt, h.now().Add(lease))
-		expectClaim(t, "peer claim", h.claim("run-a", engineB), false, false)
+		expectClaim(t, "peer claim", h.claim("run-a", engineB), false, true)
 		expectClaim(t, "holder re-claim", h.claim("run-a", engineA), true, false)
 		h.advance(lease + tick)
 		expectClaim(t, "peer claim after expiry", h.claim("run-a", engineB), true, false)

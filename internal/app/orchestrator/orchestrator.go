@@ -345,49 +345,10 @@ func (o *Orchestrator) RunOnce(ctx context.Context, runID string) (Outcome, erro
 			if err := o.deps.Store.UpdateRunStatus(ctx, runID, domain.RunWaiting); err != nil {
 				return Outcome{}, err
 			}
-			settled, err := o.waitSettledSince(ctx, runID, steps)
-			if err != nil {
-				return Outcome{}, err
-			}
-			if settled {
-				return Outcome{Kind: Continue}, nil
-			}
 			return *out, nil
 		}
 	}
 	return o.applyOpcodes(ctx, run, steps, result.Opcodes, def, limits, now)
-}
-
-// waitSettledSince reports whether an event or a child settled one of the waiting steps
-// after they were read: another engine drops that wake while this one holds the lease.
-func (o *Orchestrator) waitSettledSince(ctx context.Context, runID string, steps []domain.Step) (bool, error) {
-	fresh, err := o.deps.Store.ListSteps(ctx, runID)
-	if err != nil {
-		return false, err
-	}
-	stillWaiting := make(map[string]bool, len(fresh))
-	for _, s := range fresh {
-		stillWaiting[s.ID] = s.Status == domain.StepWaiting
-	}
-	for _, s := range steps {
-		if s.Status != domain.StepWaiting {
-			continue
-		}
-		if !stillWaiting[s.ID] {
-			return true, nil
-		}
-		if s.ChildRunID == "" {
-			continue
-		}
-		child, err := o.deps.Store.GetRunLean(ctx, s.ChildRunID)
-		if err != nil {
-			return false, err
-		}
-		if child.Status.IsTerminal() {
-			return true, nil
-		}
-	}
-	return false, nil
 }
 
 // persistLogs records a pass's captured logs on the run timeline. It is

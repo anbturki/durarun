@@ -32,7 +32,7 @@ func (o *Orchestrator) handleInvokeError(ctx context.Context, run domain.Run, de
 	if !permanent && failed < transientRetryAttempts {
 		o.deps.Log.Warn("transient runner error; retrying", "runId", run.ID, "attempt", failed, "err", invokeErr)
 		o.deps.Metrics.RunRetried(ctx, run.WorkflowName, run.App)
-		retryAt := now.Add(def.Retry.ComputeBackoffDelay(failed))
+		retryAt := o.deps.Clock.Now().Add(def.Retry.ComputeBackoffDelay(failed))
 		if err := o.deps.Store.RecordFailedPass(ctx, run.ID, retryAt); err != nil {
 			return Outcome{}, err
 		}

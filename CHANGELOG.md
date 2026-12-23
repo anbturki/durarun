@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.1.0-alpha.6
+
+### Fixed
+
+- **A worker no longer exits when a step finishes while it is reconnecting.** The SDK sent the result on a connection that was not open yet, and the error ended the process. The worker now stays up, and the engine asks for that step again on the new connection. As with any step that is cut off, its work may happen twice.
+- **An error in a worker's middleware, or a result that is not JSON, no longer ends the worker.** The run gets the error instead.
+- **`initialDelayMs` and `maxDelayMs` in a workflow's `retry` work.** The engine did not store them, so every retry used the defaults of 1 second and 30 seconds. They now set the wait after a failed step, and after a try that ran out of time or that the worker answered with an error. The wait counts from the end of the failed try, for a step's own delays too; it counted from the start, so a step longer than its delay ran again at once. Delays set on a single step already worked.
+- **The engine refuses a `workflows` schema that another login owns, in whole or in part.** Whoever could create that schema before the engine's first start could add a trigger to it, which then ran with the rights of the engine's login. The engine now stops with "another role owns the schema". See [the database login](README.md#the-database-login).
+- **A run no longer waits forever when two engines share one Redis** and the event or child it waits for arrives just as one of them puts it to sleep. The other engine dropped that signal; it now tries again a second later.
+
+### Upgrading from 0.1.0-alpha.5
+
+- The engine adds two columns to its `workflow_definition` table at the first start. After that, 0.1.0-alpha.5 cannot start on the same database.
+- Workflows with `initialDelayMs` or `maxDelayMs` start to use them when their worker connects to the new engine, so check the values you set. `maxDelayMs` is 30 seconds unless you set it, also when `initialDelayMs` is longer.
+- If the engine stops with "another role owns the schema", have an administrator check the `workflows` schema for triggers and functions the engine did not create, then give the schema and everything in it to the engine's login.
+- Go programs that embed the engine:
+  - `embed.ErrSchemaForeignOwner` is that refusal, also from `embed.SchemaHead`.
+  - In `domain.StateStore`, `RegisterWorkflow` must keep `Retry.InitialDelayMs` and `Retry.MaxDelayMs`, and `ClaimRun` answers `Requeue` for a run another engine holds.
+  - A program that keeps the engine's tables in its own schema adds `initial_delay_ms bigint NOT NULL DEFAULT 0` and `max_delay_ms bigint NOT NULL DEFAULT 0` to `workflow_definition`.
+
 ## 0.1.0-alpha.5
 
 ### Fixed

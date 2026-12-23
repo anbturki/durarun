@@ -78,6 +78,7 @@ var (
 	NewDerivedInvokeKeys  = invokekeys.NewDerived
 	ErrSchemaBusy         = runschema.ErrBusy
 	ErrSchemaUpgrading    = runschema.ErrUpgrading
+	ErrSchemaForeignOwner = runschema.ErrForeignOwner
 	SchemaHead            = runschema.Head
 	InstallSchema         = runschema.Install
 	KnownSchemaVersion    = runschema.KnownVersion
