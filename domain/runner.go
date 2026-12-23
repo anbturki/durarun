@@ -7,7 +7,7 @@ import (
 // RunnerRegistration is the data a runner sends when it registers an endpoint:
 // its routing identity (App, RunnerID, URL), the workflows it can execute, plus
 // optional handshake metadata describing the runner (Runtime, Language, SDKName,
-// Version, Framework, Region) for the fleet view. RunnerID empty means key the endpoint
+// Version, Framework, Region) for the runner list. RunnerID empty means key the endpoint
 // by URL.
 type RunnerRegistration struct {
 	NamespaceID string

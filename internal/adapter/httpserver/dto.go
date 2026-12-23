@@ -131,9 +131,8 @@ type scheduleDTO struct {
 }
 
 // triggerDTO mirrors protocol.Trigger: exactly one of Event/Cron is set, and the
-// kind is inferred from which one. It lets the dashboard know which event fires a
-// workflow (so it can offer a contextual "run" affordance), which the schedule
-// view alone does not convey.
+// kind is inferred from which one. It tells a client which event fires a
+// workflow, which its schedules alone do not convey.
 type triggerDTO struct {
 	Event string `json:"event,omitempty"`
 	If    string `json:"if,omitempty"`
@@ -158,7 +157,7 @@ type workflowDTO struct {
 
 // stepManifestDTO re-emits one declared step manifest entry. hidden lets a consumer split
 // the customer-facing progress view from an admin/debug view; the manifest is advisory,
-// so the run view diffs these declared names against the run's executed steps.
+// so a client can diff these declared names against the run's executed steps.
 type stepManifestDTO struct {
 	Name        string `json:"name"`
 	Description string `json:"description,omitempty"`
@@ -621,7 +620,7 @@ type webhookEndpointDTO struct {
 }
 
 // webhookEndpointStatsDTO is the rolled-up delivery health for one endpoint over the
-// requested window, keyed by endpoint id so the dashboard can join it onto the list.
+// requested window, keyed by endpoint id so a client can join it onto the list.
 type webhookEndpointStatsDTO struct {
 	EndpointID   string `json:"endpointId"`
 	Delivered    int    `json:"delivered"`

@@ -210,7 +210,7 @@ func (s *Store) DeleteWebhookEndpoint(ctx context.Context, namespaceID, id strin
 }
 
 // WebhookEndpointStats rolls up the outbound delivery log per endpoint within one
-// namespace since `since`, so the dashboard can show delivery health (volume, success
+// namespace since `since`, so a client can show delivery health (volume, success
 // rate, last delivery, derived failing state) without a stored health field.
 func (s *Store) WebhookEndpointStats(ctx context.Context, namespaceID string, since time.Time) ([]domain.WebhookEndpointStats, error) {
 	rows, err := s.query(ctx,

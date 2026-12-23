@@ -249,7 +249,7 @@ type Opcode struct {
 	// the proposed Args in Data, at Risk, gated by Policy, with a Summary/Context for
 	// the decider and EscalatesTo naming the escalation target. TimeoutMs (reused from
 	// waitForEvent) is the deadline and OnTimeout what reaching it does; an empty
-	// OnTimeout escalates, which is what a deadline always used to mean.
+	// OnTimeout escalates, the default.
 	Tool        string   `json:"tool,omitempty"`
 	Risk        string   `json:"risk,omitempty"`
 	Policy      string   `json:"policy,omitempty"`

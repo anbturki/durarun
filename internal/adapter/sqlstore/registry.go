@@ -446,7 +446,7 @@ func (s *Store) ResolveRunnerURL(ctx context.Context, namespaceID, app, workflow
 
 // ListRunners returns the registered runners for a namespace, optionally filtered to
 // one app (app == "" lists every app's runners). An endpoint past the stale TTL is
-// returned with Live=false rather than hidden, so the fleet view can show a runner that
+// returned with Live=false rather than hidden, so a client can show a runner that
 // recently stopped heartbeating.
 func (s *Store) ListRunners(ctx context.Context, namespaceID, app string) ([]domain.RunnerEndpoint, error) {
 	q := `SELECT runner_id, app, url, runtime, language, sdk_name, sdk_version, framework, region,
