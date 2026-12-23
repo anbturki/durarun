@@ -11,6 +11,8 @@ Open an issue to report a bug or propose a change. Describe what you did, what y
 3. Make sure the repository's checks pass.
 4. Open a pull request that says what changed and why.
 
+After a change to the Go modules, run `sh scripts/licenses.sh`.
+
 Build and test commands: see the [README](README.md#development).
 
 ## Releases
