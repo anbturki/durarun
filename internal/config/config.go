@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // EnvSecretKey is the hex-encoded 32-byte key that seals stored secrets at rest

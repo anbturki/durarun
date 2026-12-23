@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // A run records the build of its first pass and of its latest, and each step attempt the

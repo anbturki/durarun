@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/enginetest/fake"
-	"github.com/duraton/durarun/enginetest/testpg"
+	"github.com/anbturki/durarun/enginetest/fake"
+	"github.com/anbturki/durarun/enginetest/testpg"
 )
 
 // rawTestDB reaches the schema directly, for what no store method reads or writes.

@@ -3,10 +3,10 @@ package sqlstore_test
 import (
 	"testing"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/enginetest/storetest"
-	"github.com/duraton/durarun/enginetest/testpg"
-	"github.com/duraton/durarun/internal/adapter/sqlstore"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/enginetest/storetest"
+	"github.com/anbturki/durarun/enginetest/testpg"
+	"github.com/anbturki/durarun/internal/adapter/sqlstore"
 )
 
 func TestStateStoreContract(t *testing.T) {

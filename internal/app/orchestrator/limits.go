@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/protocol"
 )
 
 func (o *Orchestrator) namespaceLimits(ctx context.Context, namespaceID string) (domain.NamespaceLimits, error) {

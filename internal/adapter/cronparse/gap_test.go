@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/adapter/cronparse"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/adapter/cronparse"
 )
 
 func TestCheckScheduleInterval(t *testing.T) {

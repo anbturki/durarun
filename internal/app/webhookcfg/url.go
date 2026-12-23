@@ -3,7 +3,7 @@ package webhookcfg
 import (
 	"strings"
 
-	"github.com/duraton/durarun/internal/egress"
+	"github.com/anbturki/durarun/internal/egress"
 )
 
 // URLRefusal is why an endpoint URL is refused when it is written, the first rule that

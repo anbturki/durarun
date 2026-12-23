@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // defaultRunnerStaleTTL is how long a runner endpoint is trusted after its last

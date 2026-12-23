@@ -10,10 +10,10 @@ import (
 	"path"
 	"strings"
 
-	"github.com/duraton/durarun/internal/adapter/connectgw"
-	"github.com/duraton/durarun/internal/adapter/httpserver"
-	"github.com/duraton/durarun/internal/apikeys"
-	"github.com/duraton/durarun/internal/problem"
+	"github.com/anbturki/durarun/internal/adapter/connectgw"
+	"github.com/anbturki/durarun/internal/adapter/httpserver"
+	"github.com/anbturki/durarun/internal/apikeys"
+	"github.com/anbturki/durarun/internal/problem"
 )
 
 // PublicBase is where the standalone engine serves its API, the path clients are given.

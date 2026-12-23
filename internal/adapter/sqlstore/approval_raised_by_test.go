@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 func TestRaisedByRoundTrips(t *testing.T) {

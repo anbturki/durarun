@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/duraton/durarun/internal/adapter/httpserver"
-	"github.com/duraton/durarun/internal/config"
+	"github.com/anbturki/durarun/internal/adapter/httpserver"
+	"github.com/anbturki/durarun/internal/config"
 )
 
 const probeTimeout = 2 * time.Second

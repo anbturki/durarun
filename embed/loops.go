@@ -5,15 +5,15 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/duraton/durarun/internal/app/batch"
-	"github.com/duraton/durarun/internal/app/cron"
-	"github.com/duraton/durarun/internal/app/debounce"
-	"github.com/duraton/durarun/internal/app/dedupe"
-	"github.com/duraton/durarun/internal/app/reaper"
-	"github.com/duraton/durarun/internal/app/retention"
-	"github.com/duraton/durarun/internal/app/schedules"
-	"github.com/duraton/durarun/internal/app/statebytes"
-	"github.com/duraton/durarun/internal/app/webhookdelivery"
+	"github.com/anbturki/durarun/internal/app/batch"
+	"github.com/anbturki/durarun/internal/app/cron"
+	"github.com/anbturki/durarun/internal/app/debounce"
+	"github.com/anbturki/durarun/internal/app/dedupe"
+	"github.com/anbturki/durarun/internal/app/reaper"
+	"github.com/anbturki/durarun/internal/app/retention"
+	"github.com/anbturki/durarun/internal/app/schedules"
+	"github.com/anbturki/durarun/internal/app/statebytes"
+	"github.com/anbturki/durarun/internal/app/webhookdelivery"
 )
 
 type loops struct {

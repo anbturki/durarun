@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // unmatchedReportInterval is how often one event name may say again that nothing is

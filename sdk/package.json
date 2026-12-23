@@ -29,8 +29,8 @@
   "packageManager": "bun@1.4.2",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/duraton/durarun.git",
+    "url": "git+https://github.com/anbturki/durarun.git",
     "directory": "sdk"
   },
-  "version": "0.1.0-alpha.1"
+  "version": "0.1.0-alpha.2"
 }

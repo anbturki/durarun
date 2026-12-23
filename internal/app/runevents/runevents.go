@@ -6,8 +6,8 @@ import (
 	"encoding/json"
 	"log/slog"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // Subscribers reports whether a namespace has a workflow an event name triggers.

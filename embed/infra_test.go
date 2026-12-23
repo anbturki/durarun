@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/enginetest/fake"
-	"github.com/duraton/durarun/enginetest/porttest/redistest"
-	"github.com/duraton/durarun/internal/adapter/httpserver"
-	"github.com/duraton/durarun/internal/config"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/enginetest/fake"
+	"github.com/anbturki/durarun/enginetest/porttest/redistest"
+	"github.com/anbturki/durarun/internal/adapter/httpserver"
+	"github.com/anbturki/durarun/internal/config"
 )
 
 // malformedRedisURL makes a redis kind fail inside its adapter, never on selection.

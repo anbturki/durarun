@@ -8,17 +8,17 @@ import (
 	"slices"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/adapter/httpserver"
-	"github.com/duraton/durarun/internal/adapter/inproclimiter"
-	"github.com/duraton/durarun/internal/adapter/inprocqueue"
-	"github.com/duraton/durarun/internal/adapter/redislimiter"
-	"github.com/duraton/durarun/internal/adapter/redisqueue"
-	"github.com/duraton/durarun/internal/adapter/redistelemetry"
-	"github.com/duraton/durarun/internal/adapter/runschema"
-	"github.com/duraton/durarun/internal/adapter/sqlstore"
-	"github.com/duraton/durarun/internal/adapter/telemetrybus"
-	"github.com/duraton/durarun/internal/config"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/adapter/httpserver"
+	"github.com/anbturki/durarun/internal/adapter/inproclimiter"
+	"github.com/anbturki/durarun/internal/adapter/inprocqueue"
+	"github.com/anbturki/durarun/internal/adapter/redislimiter"
+	"github.com/anbturki/durarun/internal/adapter/redisqueue"
+	"github.com/anbturki/durarun/internal/adapter/redistelemetry"
+	"github.com/anbturki/durarun/internal/adapter/runschema"
+	"github.com/anbturki/durarun/internal/adapter/sqlstore"
+	"github.com/anbturki/durarun/internal/adapter/telemetrybus"
+	"github.com/anbturki/durarun/internal/config"
 )
 
 var (

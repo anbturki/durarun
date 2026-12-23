@@ -9,8 +9,8 @@ import (
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 
-	"github.com/duraton/durarun/enginetest/testpg"
-	"github.com/duraton/durarun/internal/adapter/runschema"
+	"github.com/anbturki/durarun/enginetest/testpg"
+	"github.com/anbturki/durarun/internal/adapter/runschema"
 )
 
 func openLogin(t *testing.T, dsn string) *sql.DB {

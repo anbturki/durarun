@@ -8,9 +8,9 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/embed"
-	"github.com/duraton/durarun/internal/apikeys"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/embed"
+	"github.com/anbturki/durarun/internal/apikeys"
 )
 
 // revokedKeyTTL is how long a key whose sockets were closed stays refused new ones; a key

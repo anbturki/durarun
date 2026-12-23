@@ -18,9 +18,9 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/stdlib"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/adapter/runschema"
-	"github.com/duraton/durarun/internal/adapter/sqlstore"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/adapter/runschema"
+	"github.com/anbturki/durarun/internal/adapter/sqlstore"
 )
 
 // DSN returns the scratch database's DSN with the run schema first on search_path and

@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/duraton/durarun/internal/adapter/httpserver"
+	"github.com/anbturki/durarun/internal/adapter/httpserver"
 )
 
 // Prefix starts every key, so a leaked one is recognisable in a scan.

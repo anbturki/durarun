@@ -1,8 +1,8 @@
 package orchestrator
 
 import (
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // emitRefusal is why a worker may not emit op's event, or empty when it may.

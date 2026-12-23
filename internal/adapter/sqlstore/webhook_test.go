@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/adapter/sqlstore"
-	"github.com/duraton/durarun/internal/jsontest"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/adapter/sqlstore"
+	"github.com/anbturki/durarun/internal/jsontest"
 )
 
 func source(id, namespace, token string, at time.Time) domain.WebhookSource {

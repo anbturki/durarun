@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/duraton/durarun/internal/secretfile"
+	"github.com/anbturki/durarun/internal/secretfile"
 )
 
 // The standalone engine's API keys, as namespace=key entries: inline, or in a file read

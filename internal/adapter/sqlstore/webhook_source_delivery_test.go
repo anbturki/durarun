@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 func sourceDelivery(id, namespace, sourceID string, status domain.WebhookSourceDeliveryStatus, at time.Time) domain.WebhookSourceDelivery {

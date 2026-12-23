@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // ApprovalRisk classifies the risk of a tool call awaiting a decision. Closed set:

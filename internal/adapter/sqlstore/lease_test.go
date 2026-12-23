@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/enginetest/fake"
-	"github.com/duraton/durarun/internal/adapter/sqlstore"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/enginetest/fake"
+	"github.com/anbturki/durarun/internal/adapter/sqlstore"
 )
 
 func leaseStore(t *testing.T) (*sqlstore.Store, *fake.Clock) {

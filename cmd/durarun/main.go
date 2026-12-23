@@ -13,9 +13,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/duraton/durarun/internal/apikeys"
-	"github.com/duraton/durarun/internal/config"
-	"github.com/duraton/durarun/internal/standalone"
+	"github.com/anbturki/durarun/internal/apikeys"
+	"github.com/anbturki/durarun/internal/config"
+	"github.com/anbturki/durarun/internal/standalone"
 )
 
 // probeArg runs the readiness probe in place of the engine.

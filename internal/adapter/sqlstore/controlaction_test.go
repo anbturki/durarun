@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/jsontest"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/jsontest"
 )
 
 func controlAction(id, namespace string, kind domain.ControlActionKind, runID string, at time.Time) domain.ControlAction {

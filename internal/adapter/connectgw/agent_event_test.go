@@ -9,9 +9,9 @@ import (
 	"github.com/coder/websocket"
 	"github.com/coder/websocket/wsjson"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/adapter/sqlstore"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/adapter/sqlstore"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // agentEventRows reads back every agent_event row on a run, decoded.

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // Rows written by the removed Kafka connector are history: its event provenance and audit

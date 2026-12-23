@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // retainedScanLimit bounds how many recent same-name events the park-time lookback

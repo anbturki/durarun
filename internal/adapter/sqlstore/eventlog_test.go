@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/jsontest"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/jsontest"
 )
 
 func event(id, name, app string, at time.Time) domain.EventRecord {

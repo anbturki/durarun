@@ -3,8 +3,8 @@ package connectgw
 import (
 	"context"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // Transport is the connect kind of the RunnerTransport port: invokes

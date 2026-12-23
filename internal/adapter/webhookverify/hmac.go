@@ -3,7 +3,7 @@ package webhookverify
 import (
 	"net/http"
 
-	"github.com/duraton/durarun/internal/adapter/signing"
+	"github.com/anbturki/durarun/internal/adapter/signing"
 )
 
 // hmacVerifier is the default scheme: the engine's own X-Duraton-Signature

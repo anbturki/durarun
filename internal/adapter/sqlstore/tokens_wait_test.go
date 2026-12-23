@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/adapter/sqlstore"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/adapter/sqlstore"
 )
 
 func createWaitToken(t *testing.T, store *sqlstore.Store, id string, runID *string) domain.WaitToken {

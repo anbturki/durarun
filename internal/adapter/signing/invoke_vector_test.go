@@ -7,9 +7,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/duraton/durarun/internal/adapter/invokekeys"
-	"github.com/duraton/durarun/internal/adapter/signing"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/internal/adapter/invokekeys"
+	"github.com/anbturki/durarun/internal/adapter/signing"
+	"github.com/anbturki/durarun/protocol"
 )
 
 const invokeVectorPath = "../../../conformance/invoke-signature.json"

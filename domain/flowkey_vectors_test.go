@@ -5,7 +5,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 const pathGrammarVectorsPath = "../conformance/path-grammar.json"

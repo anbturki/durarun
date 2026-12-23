@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 const scheduleColumns = `id, namespace_id, app, workflow_name, external_id, cron_expr, timezone, overlap, missed_fire,

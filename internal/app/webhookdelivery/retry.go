@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // RetryPolicy is the delivery schedule as data (Standard Webhooks, "Retry schedule"):

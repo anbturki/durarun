@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // namespaceStreamLookback is how much overlap each poll re-queries. Timestamps can commit out

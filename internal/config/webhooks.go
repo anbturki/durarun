@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // The outbound webhook delivery settings. Defaults follow Standard

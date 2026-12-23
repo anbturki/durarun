@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 func (s *StateStore) EnsureNamespace(_ context.Context, spec domain.NamespaceSpec) (domain.Namespace, error) {

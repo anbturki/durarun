@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // defaultStreamPoll is the DB-tail cadence when DURARUN_STREAM_POLL_MS is unset.

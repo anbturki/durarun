@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // StripeSignatureHeader carries Stripe's `t=<unix>,v1=<hex>[,v1=<hex>...]` signature.

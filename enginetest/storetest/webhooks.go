@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 func source(id, ns, name, token string) domain.WebhookSource {

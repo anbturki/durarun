@@ -7,11 +7,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/enginetest/porttest"
-	"github.com/duraton/durarun/enginetest/porttest/redistest"
-	"github.com/duraton/durarun/internal/adapter/clock"
-	"github.com/duraton/durarun/internal/adapter/redisqueue"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/enginetest/porttest"
+	"github.com/anbturki/durarun/enginetest/porttest/redistest"
+	"github.com/anbturki/durarun/internal/adapter/clock"
+	"github.com/anbturki/durarun/internal/adapter/redisqueue"
 )
 
 const (

@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/adapter/telemetrybus"
-	"github.com/duraton/durarun/internal/redact"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/adapter/telemetrybus"
+	"github.com/anbturki/durarun/internal/redact"
 
 	"github.com/redis/go-redis/v9"
 )

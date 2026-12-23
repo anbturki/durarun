@@ -2,7 +2,7 @@
 // domain.Signer interface, plus a Stub that signs nothing for dev and tests.
 package signing
 
-import "github.com/duraton/durarun/domain"
+import "github.com/anbturki/durarun/domain"
 
 // Stub satisfies domain.Signer and signs nothing.
 type Stub struct{}

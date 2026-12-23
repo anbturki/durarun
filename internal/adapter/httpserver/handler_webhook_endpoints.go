@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/app/webhookcfg"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/app/webhookcfg"
 )
 
 // validDeliveryStatusFilter refuses an unknown ?status= with a 400 naming the accepted

@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 func runNamespaceCases(t *testing.T, newStore NewStore) {

@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 type scheduleWorkflowDTO struct {

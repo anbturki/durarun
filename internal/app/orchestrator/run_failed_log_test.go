@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/enginetest/fake"
-	"github.com/duraton/durarun/internal/app/orchestrator"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/enginetest/fake"
+	"github.com/anbturki/durarun/internal/app/orchestrator"
 )
 
 // TestAFailedRunWritesOneLogLine: the line a failed-runs filter counts: identity

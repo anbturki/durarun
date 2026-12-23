@@ -4,9 +4,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/app/ingest"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/app/ingest"
+	"github.com/anbturki/durarun/protocol"
 )
 
 const maxDedupeIDLen = protocol.MaxDedupeIDLen

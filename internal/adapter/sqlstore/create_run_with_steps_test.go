@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/jsontest"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/jsontest"
 )
 
 func TestCreateRunWithStepsSeedsRunAndSteps(t *testing.T) {

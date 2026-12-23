@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // The runtime behaviours, reached only through the internal contract and the connect

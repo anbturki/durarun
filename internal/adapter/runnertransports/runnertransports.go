@@ -8,8 +8,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // Routed is a transport that reaches every runner whose URL starts with Prefix.

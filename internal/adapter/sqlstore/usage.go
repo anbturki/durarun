@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 const usageAddSQL = `INSERT INTO usage_counter (namespace_id, hour, meter, count) VALUES (?, ?, ?, ?)

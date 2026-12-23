@@ -18,11 +18,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/enginetest/fake"
-	"github.com/duraton/durarun/internal/adapter/signing"
-	"github.com/duraton/durarun/internal/egress"
-	"github.com/duraton/durarun/internal/secretbox"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/enginetest/fake"
+	"github.com/anbturki/durarun/internal/adapter/signing"
+	"github.com/anbturki/durarun/internal/egress"
+	"github.com/anbturki/durarun/internal/secretbox"
 )
 
 const (

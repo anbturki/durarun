@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/enginetest/fake"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/enginetest/fake"
 )
 
 func TestDueDebouncesReturnsThePastAndTheBoundaryInFireOrder(t *testing.T) {

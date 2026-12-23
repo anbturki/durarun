@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // TestTriggerWorkflowRouteErrorMapping walks the error table for

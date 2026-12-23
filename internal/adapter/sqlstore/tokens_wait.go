@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 const waitTokenColumns = `id, namespace_id, run_id, status, secret_hash, expires_at, completed_at, data, created_at`

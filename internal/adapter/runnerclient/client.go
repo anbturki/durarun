@@ -15,9 +15,9 @@ import (
 
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/egress"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/egress"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // HTTPClient drives runner invocations over HTTP.

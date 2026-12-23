@@ -3,7 +3,7 @@ package standalone_test
 import (
 	"testing"
 
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // The build rule for runs in flight: stable

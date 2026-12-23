@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // ScriptStep is one step a Runner replays: a sleep (SleepMs>0), an absolute

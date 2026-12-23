@@ -11,9 +11,9 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/app/dedupe"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/app/dedupe"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // WebhookNotifier fans a run's terminal lifecycle event out to subscribed webhook

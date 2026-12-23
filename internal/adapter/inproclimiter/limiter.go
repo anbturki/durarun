@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // evictInterval bounds how often drained keys are swept out of the map.

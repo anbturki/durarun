@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/enginetest/fake"
-	"github.com/duraton/durarun/internal/adapter/sqlstore"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/enginetest/fake"
+	"github.com/anbturki/durarun/internal/adapter/sqlstore"
 )
 
 // findRunner returns the listed endpoint with the given runner id, or fails.

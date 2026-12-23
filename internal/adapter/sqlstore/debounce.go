@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 func (s *Store) UpsertDebounce(ctx context.Context, p domain.DebouncePending) error {

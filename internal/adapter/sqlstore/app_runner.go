@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 // ChangeAppRunner writes one change of an app one runner serves alone and the runner's

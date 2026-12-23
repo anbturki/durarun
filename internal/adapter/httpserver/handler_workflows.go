@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/duraton/durarun/domain"
+	"github.com/anbturki/durarun/domain"
 )
 
 func handleListWorkflows(d Deps) http.HandlerFunc {

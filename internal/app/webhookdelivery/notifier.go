@@ -15,9 +15,9 @@ import (
 	"slices"
 	"time"
 
-	"github.com/duraton/durarun/domain"
-	"github.com/duraton/durarun/internal/app/webhookcfg"
-	"github.com/duraton/durarun/protocol"
+	"github.com/anbturki/durarun/domain"
+	"github.com/anbturki/durarun/internal/app/webhookcfg"
+	"github.com/anbturki/durarun/protocol"
 )
 
 // Enqueuer is the persistence the notifier fans an event out through: it finds the

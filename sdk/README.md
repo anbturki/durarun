@@ -1,6 +1,6 @@
 # durarun
 
-The TypeScript SDK for [Durarun](https://github.com/duraton/durarun), a durable workflow engine: define workflows and run them in your own worker.
+The TypeScript SDK for [Durarun](https://github.com/anbturki/durarun), a durable workflow engine: define workflows and run them in your own worker.
 
 ## Install
 
@@ -47,6 +47,6 @@ const worker = connect({
 
 ## More
 
-The [repository README](https://github.com/duraton/durarun#readme) starts the engine, sends an event and reads the run. This package is in alpha, published as `durarun@next`: its API can change in any release before 1.0.
+The [repository README](https://github.com/anbturki/durarun#readme) starts the engine, sends an event and reads the run. This package is in alpha, published as `durarun@next`: its API can change in any release before 1.0.
 
 Licensed under the Apache License 2.0.
