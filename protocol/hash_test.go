@@ -11,8 +11,8 @@ func TestHashStepID_Golden(t *testing.T) {
 	}
 }
 
-// A repeated step id is disambiguated SDK-side to "charge:1" (wire-protocol §4)
-// before hashing; this pins the suffixed-id memo key across both languages.
+// A repeated step id is disambiguated SDK-side to "charge:1" before hashing; this pins the
+// suffixed-id memo key across both languages.
 func TestHashStepID_GoldenSuffixed(t *testing.T) {
 	const want = "c4cf5b994d81d4e39be60158eab188add2e93d67e41fa26eaa35ebd4151c2834"
 	if got := HashStepID("charge:1"); got != want {

@@ -21,8 +21,7 @@ func rawTestDB(t *testing.T) *sql.DB {
 	return db
 }
 
-// Evals were removed and their storage dropped by migration 0073: a migrated
-// database carries none of the eval tables or the eval columns on workflow_run.
+// The schema carries no eval tables and no eval columns on workflow_run.
 func TestEvalStorageIsDropped(t *testing.T) {
 	ctx := context.Background()
 	openPG(t, fake.NewClock(time.Now()))

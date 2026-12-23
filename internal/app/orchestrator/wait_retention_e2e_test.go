@@ -65,7 +65,7 @@ func waitRetentionIngestor(t *testing.T, store *sqlstore.Store, clk *fake.Clock)
 	})
 }
 
-// TestWaitForEventResumesFromEventBeforePark is the gap-8 race reproduction: a fast
+// TestWaitForEventResumesFromEventBeforePark reproduces the race where a fast
 // callee's event is ingested BEFORE the caller run reaches its waitForEvent park.
 // The live wake finds no waiter, but the park-time lookback finds the retained event
 // and resumes the run now, to Done - instead of waiting out its (1h) timeout.

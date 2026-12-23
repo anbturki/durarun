@@ -13,7 +13,7 @@ func TestNamespaceSuspension(t *testing.T) {
 	withStore(t, func(t *testing.T, store *sqlstore.Store) {
 		ctx := context.Background()
 
-		// The default namespace is bootstrapped by migration 0007 and starts active.
+		// The default namespace exists from install and starts active.
 		suspended, err := store.NamespaceSuspended(ctx, domain.DefaultNamespaceID)
 		if err != nil {
 			t.Fatalf("NamespaceSuspended: %v", err)

@@ -9,7 +9,7 @@ import {
 } from "../protocol/wire";
 import type { LogScope } from "./log-scope";
 
-/** A promise that never settles: a step the engine has not finished blocks this pass (protocol section 7.1). */
+/** A promise that never settles: a step the engine has not finished blocks this pass. */
 function blocked<T>(): Promise<T> {
   return new Promise<T>(() => {});
 }
@@ -57,7 +57,7 @@ interface ResolvedStep {
   readonly memo: StepMemo | undefined;
 }
 
-/** Step names repeat as `id`, `id:1`, `id:2`, counted when called (protocol section 6.4). */
+/** Step names repeat as `id`, `id:1`, `id:2`, counted when called. */
 function resolve(state: MemoState, id: string): ResolvedStep {
   const repeats = state.seen.get(id) ?? 0;
   state.seen.set(id, repeats + 1);

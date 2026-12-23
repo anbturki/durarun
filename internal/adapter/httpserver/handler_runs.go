@@ -136,7 +136,7 @@ type runPageCursor struct {
 	Value   string
 	Started time.Time
 	ID      string
-	// Snapshot is zero for a cursor issued before the field existed; such a walk pages
+	// Snapshot is zero for a cursor that carries none; such a walk pages
 	// without the bound rather than erroring out midway.
 	Snapshot time.Time
 }
@@ -181,7 +181,7 @@ func decodeRunCursor(token string, sort domain.RunSortKey, desc bool) runPageCur
 	}
 	started, err := time.Parse(time.RFC3339Nano, c.T)
 	if err != nil {
-		return runPageCursor{} // pre-row-value cursor: it cannot seek, so restart cleanly
+		return runPageCursor{} // no start time: it cannot seek, so restart cleanly
 	}
 	snap, err := time.Parse(time.RFC3339Nano, c.S)
 	if err != nil {

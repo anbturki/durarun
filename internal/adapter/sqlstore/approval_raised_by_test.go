@@ -35,10 +35,9 @@ func TestRaisedByRoundTrips(t *testing.T) {
 	}
 }
 
-// The migration adds the column with no default, so a row nobody recorded an origin for
-// reads back empty. That is the state every approval stored before this existed is in,
-// and it has to survive the round trip as unknown: a reader that saw "request" here
-// would label a historical gate hand-written on no evidence at all.
+// The column has no default, so a row nobody recorded an origin for reads back empty and
+// has to survive the round trip as unknown: a reader that saw "request" here would label
+// the gate hand-written on no evidence at all.
 func TestAnUnrecordedOriginStaysUnknown(t *testing.T) {
 	ctx := context.Background()
 	s := apprStore(t)

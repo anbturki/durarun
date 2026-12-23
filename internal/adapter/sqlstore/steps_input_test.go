@@ -11,7 +11,7 @@ import (
 )
 
 // A step's input round-trips through StartStep/ListSteps; a step with no input
-// keeps a null input, so the dashboard shows no Input tab for a bare step.run.
+// keeps a null input, so a reader sees there was none for a bare step.run.
 func TestStartStepRoundTripsInput(t *testing.T) {
 	withStore(t, func(t *testing.T, store *sqlstore.Store) {
 		ctx := context.Background()

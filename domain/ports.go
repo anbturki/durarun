@@ -117,7 +117,7 @@ type StateStore interface {
 	ListApps(ctx context.Context, namespaceID string) ([]App, error)
 
 	// NamespaceSuspended reads as not-suspended when the namespace row is missing (fail-open)
-	// so a legacy deploy never wedges ingestion.
+	// so a missing row never blocks ingestion.
 	NamespaceSuspended(ctx context.Context, namespaceID string) (bool, error)
 	ListNamespaces(ctx context.Context) ([]Namespace, error)
 	// SetNamespaceSuspended: non-nil time suspends, nil resumes. Compare-and-set: changed
@@ -381,7 +381,7 @@ type RunnerClient interface {
 	Invoke(ctx context.Context, namespaceID, runnerURL string, req protocol.InvokeRequest) (protocol.InvokeResult, error)
 }
 
-// RunnerTransport is the full port that replaces RunnerClient: one
+// RunnerTransport is how the engine reaches a runner: one
 // adapter per RunnerTransportKinds entry, each held to porttest.RunRunnerTransportContract.
 type RunnerTransport interface {
 	Adapter[RunnerTransportCapability]

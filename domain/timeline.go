@@ -21,8 +21,8 @@ const (
 )
 
 // TransitionTimelineKinds is the kind set the namespace-wide transition stream carries:
-// run- and step-status changes, the durable equivalent of an in-process onStepTransition
-// hook. Logs, ai_chunk and agent_event are excluded to keep the firehose bounded (they
+// run- and step-status changes, read from durable rows. Logs, ai_chunk and agent_event are
+// excluded to keep the stream bounded (they
 // stay on the per-run watch). This is the closed set a namespace stream may request via
 // ?kinds=.
 var TransitionTimelineKinds = []TimelineKind{TimelineKindRunStatus, TimelineKindStepStatus}
@@ -30,10 +30,9 @@ var TransitionTimelineKinds = []TimelineKind{TimelineKindRunStatus, TimelineKind
 // DefaultTransitionMaxLookback bounds how far back a namespace-wide transition stream
 // (?since=) resumes when DURARUN_TRANSITION_MAX_LOOKBACK_MS is unset. This stream is a
 // live ops signal a caller resumes on every reconnect, not an archive, so a same-day
-// bound is enough to absorb a normal outage/redeploy while still capping the worst case
-// (an old or wrong cursor replaying weeks of history as if it just happened - see the
-// incident that motivated this bound: an 18-hour backlog replayed twice within one
-// two-minute window). A caller that needs deeper history reads it explicitly via
+// bound is enough to absorb a normal outage or redeploy while still capping the worst
+// case: an old or wrong cursor replaying a long backlog as if it just happened.
+// A caller that needs deeper history reads it explicitly via
 // ListRunTimeline/ListNamespaceTimeline paging, not the live stream.
 const DefaultTransitionMaxLookback = 24 * time.Hour
 
@@ -108,7 +107,7 @@ type NamespaceTimelineFrame struct {
 // can commit out of order and a strict cursor would drop a late straggler. Delivery is
 // therefore at-least-once; (RunID, Seq) is the idempotency key a resumable consumer
 // dedupes on. Kinds restricts the rows returned; empty defaults to run_status only, which
-// preserves the original runs-list firehose. The transition stream passes
+// is what a runs list needs. The transition stream passes
 // TransitionTimelineKinds to also carry step-level frames. Limit is capped by the store.
 type ListNamespaceTimelineOptions struct {
 	NamespaceID string
@@ -214,9 +213,9 @@ var AgentEventKinds = map[string]struct{}{
 // It carries no free text by construction. Prompt and completion text, tool arguments,
 // tool results and a guardrail's reason (which quotes the value it refused) are all
 // absent, so a trace stays safe to hand an admin who does not own the agent's code -
-// the same invariant AIStepMeta holds for the journal.
+// the same rule the step journal keeps.
 //
-// One shape for every event, with fields read per event, mirroring AIStepMeta. The
+// One shape for every event, with fields read per event. The
 // metering axes are pointers so a turn served from the inference cache records a real
 // zero rather than reading as unmetered.
 type AgentEventPayload struct {

@@ -11,8 +11,8 @@ import (
 	_ "github.com/jackc/pgx/v5/stdlib"
 )
 
-// RunDatabase is a throwaway run database laid out as the embedder leaves it
-// : an empty `workflows` schema owned by the database's
+// RunDatabase is a throwaway run database laid out as the embedder leaves it: an empty
+// `workflows` schema owned by the database's
 // workflows login, whose search_path is pinned to pg_catalog, pg_temp in that database,
 // and an owner login that reads every table the workflows login creates there.
 type RunDatabase struct {

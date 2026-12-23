@@ -85,7 +85,7 @@ function nextTurn(): Promise<void> {
 
 type Settled = { readonly done: true; readonly outcome: PassOutcome } | null;
 
-/** Runs the handler until it returns, throws, or blocks on steps the engine must carry out (protocol section 4). */
+/** Runs the handler until it returns, throws, or blocks on steps the engine must carry out. */
 async function quiesce(
   work: Promise<unknown>,
   proxy: StepProxy,
@@ -120,7 +120,7 @@ function infoOf(request: InvokeRequest, workflow: string): InvokeInfo {
   };
 }
 
-/** One pass of one run: 200 done, 206 new opcodes, 400 unknown workflow, 500 the handler threw (protocol section 3.4). */
+/** One pass of one run: 200 done, 206 new opcodes, 400 unknown workflow, 500 the handler threw. */
 export async function executePass<
   TStep extends Step,
   TWorkflow extends AnyWorkflowDefinition<TStep>,

@@ -38,8 +38,7 @@ func validateEventRequest(req protocol.EventRequest) error {
 	return nil
 }
 
-// MaxEventsPerRequest bounds one send; the embedder holds each namespace to its own
-// workflows.max_events_per_send below it.
+// MaxEventsPerRequest bounds one send; the embedder may hold a namespace to a lower limit.
 const MaxEventsPerRequest = 1000
 
 type sendEventsRequest struct {

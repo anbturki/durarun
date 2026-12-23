@@ -142,6 +142,6 @@ func (e *OutputTooLargeError) Error() string {
 	return fmt.Sprintf("step %q returned an output above the %d-byte message limit", e.Step, e.LimitBytes)
 }
 
-// ErrDatabaseReadOnly is a database over its storage cap: the engine starts no new run
+// ErrDatabaseReadOnly is a run database that takes no new runs: the engine starts none
 // there, and runs already started finish.
 var ErrDatabaseReadOnly = errors.New("database read-only")

@@ -152,8 +152,8 @@ func validEnum[T comparable](v T, set []T) bool {
 	return false
 }
 
-// WebhookSource maps a verified inbound POST to /webhooks/{Token} onto a duraton
-// event. Token is the capability URL segment (globally unique, issued with entropy);
+// WebhookSource maps a verified inbound POST to /webhooks/{Token} onto an event. Token is
+// the capability URL segment (globally unique, issued with entropy);
 // SecretEnc is the verification secret sealed at rest.
 type WebhookSource struct {
 	ID          string

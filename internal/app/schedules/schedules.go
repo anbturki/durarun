@@ -194,7 +194,7 @@ func (s *Service) Sweep(ctx context.Context) {
 // The claim (AdvanceSchedule) commits before the run starts, so a tick fires at most
 // once: a crash or a refused start between the two loses that tick, never doubles it.
 // A tick that comes sooner than minimum after the schedule's last fire is claimed, not
-// fired: a schedule made before the minimum existed stops costing runs, and its last fire
+// fired: a stored schedule under the minimum stops costing runs, and its last fire
 // stays put, so the next tick a full interval on fires.
 func (s *Service) tick(ctx context.Context, sch domain.WorkflowSchedule, now time.Time, minimum time.Duration) {
 	plan, err := PlanTick(s.deps.Cron, sch, now)

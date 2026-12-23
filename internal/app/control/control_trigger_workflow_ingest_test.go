@@ -57,7 +57,7 @@ func scheduleFor(t *testing.T, store *sqlstore.Store, ctx context.Context, workf
 	return domain.Schedule{}
 }
 
-// TestTriggerWorkflowDoesNotAdvanceCronCursor is the §5.4 regression: a manual trigger
+// TestTriggerWorkflowDoesNotAdvanceCronCursor checks that a manual trigger
 // must never write workflow_trigger.next_fire_at, so a cron-only workflow's scheduled
 // tick still fires at exactly the instant it was due before the manual call.
 func TestTriggerWorkflowDoesNotAdvanceCronCursor(t *testing.T) {
@@ -98,7 +98,7 @@ func TestTriggerWorkflowDoesNotAdvanceCronCursor(t *testing.T) {
 	}
 }
 
-// TestTriggerWorkflowWorksForEveryTriggerSet is the §5.5 acceptance case: the manual
+// TestTriggerWorkflowWorksForEveryTriggerSet checks that the manual
 // endpoint starts a run for a workflow regardless of what it declares - event-only,
 // cron-only (the case with no other workaround), both, or none - and it never consults
 // or perturbs the declared trigger set (no fan-out, no second run).

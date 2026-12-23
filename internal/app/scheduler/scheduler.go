@@ -50,7 +50,7 @@ type Deps struct {
 	NamespaceShare float64
 	LeaseMs        int64
 	// LeaseRenewInterval is how often an in-flight run's lease is renewed. Zero
-	// disables renewal (the lease then stands for its full LeaseMs, as before).
+	// disables renewal (the lease then stands for its full LeaseMs).
 	LeaseRenewInterval time.Duration
 }
 

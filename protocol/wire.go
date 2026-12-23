@@ -274,7 +274,7 @@ type Opcode struct {
 
 // Usage is the abstract metering axes a step reports for a model call: the model
 // that answered and its token counts, always; a cost only when the runner supplies
-// one (the engine holds no price list and never derives it - spec 8.1). Pointers
+// one (the engine holds no price list and never derives it). Pointers
 // distinguish "not reported" (nil -> NULL, excluded from sums) from a real zero.
 // The four token axes are mutually exclusive: TokensIn is the UNCACHED input only,
 // so TokensIn + CacheReadTokens + CacheWriteTokens is the total input. That matches
@@ -343,26 +343,25 @@ type RegisterWorkflow struct {
 	// Steps is an optional, advisory manifest of the workflow's steps in declaration
 	// order (name, optional description, optional hidden). It is rendering metadata only:
 	// it never gates execution, never fails a run for drift, and never matches emitted
-	// opcodes. A workflow that omits it behaves exactly as before. The run view diffs it
-	// against the actually-executed steps (discovery wins on any mismatch).
+	// opcodes. A reader can diff it against the actually-executed steps (discovery wins on
+	// any mismatch).
 	Steps []StepManifestEntry `json:"steps,omitempty"`
 	// Tools is the same kind of advisory manifest as Steps, for the tools an agent in this
 	// workflow declares. It never gates execution: a tool the agent offers that is absent
 	// here still runs, and an entry here the agent no longer offers never blocks a run. An
 	// MCP server's own tools are never enumerated here - discovery is a durable step at run
 	// time, so only the server itself appears, as a Source: "mcpServer" entry with no
-	// schema. A workflow that omits it behaves exactly as before.
+	// schema.
 	Tools []ToolManifestEntry `json:"tools,omitempty"`
 	// Agents is the same kind of advisory manifest again, for the agent loops this
-	// workflow runs: what bounds each one, not what it says. A workflow that omits it
-	// behaves exactly as before.
+	// workflow runs: what bounds each one, not what it says.
 	Agents []AgentManifestEntry `json:"agents,omitempty"`
 }
 
 // StepManifestEntry is one entry in a workflow's advisory step manifest. Name is the
 // step id a declared step is matched to an executed step by; Description is an optional
-// human label; Hidden excludes the step from the customer-facing progress view (present
-// for admin/debug). Order is the array order.
+// human label; Hidden marks a step to leave out of an end-user progress view. Order is the
+// array order.
 type StepManifestEntry struct {
 	Name        string `json:"name"`
 	Description string `json:"description,omitempty"`
@@ -483,7 +482,7 @@ type IdempotencyConfig struct {
 // RegisterRequest is runner -> engine on startup. Runner is the optional stable
 // instance id; when empty the engine keys the endpoint by its URL. Runtime,
 // Language, SDKName, Version, Framework, and Region are optional handshake metadata
-// describing the runner, surfaced in the dashboard's fleet view.
+// describing the runner, returned by the runner list.
 type RegisterRequest struct {
 	App             string `json:"app"`
 	Runner          string `json:"runner,omitempty"`

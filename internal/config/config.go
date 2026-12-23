@@ -12,7 +12,7 @@ import (
 )
 
 // EnvSecretKey is the hex-encoded 32-byte key that seals stored secrets at rest
-// (webhook signing secrets and any future sealed field). See Config.SecretKey.
+// (webhook signing secrets). See Config.SecretKey.
 const EnvSecretKey = Prefix + "SECRET_KEY"
 
 // Config holds all runtime configuration for the engine.
@@ -42,7 +42,7 @@ type Config struct {
 	// SchedulerWorkers bounds how many runs the scheduler drives concurrently. The
 	// single-writer lease is per-run, so distinct runs execute in parallel safely;
 	// this caps that parallelism to stay within the DB connection pool. 1 is serial
-	// (the legacy behaviour); non-positive is clamped to 1 by SchedulerWorkerCount.
+	// execution; non-positive is clamped to 1 by SchedulerWorkerCount.
 	SchedulerWorkers int
 	InvokeTimeout    time.Duration
 	ShutdownTimeout  time.Duration
@@ -93,7 +93,7 @@ type Config struct {
 	// lower bound. 0 takes domain.DefaultEventLookbackWindow.
 	EventLookback time.Duration
 	// StateBytesSampleInterval is how often each namespace's journal bytes are sampled for
-	// workflows.state_byte_hours; 0 takes the sampler's default.
+	// usage counting; 0 takes the sampler's default.
 	StateBytesSampleInterval time.Duration
 	// ReaperSweepInterval is how often the stuck-run reaper re-enqueues non-terminal
 	// runs whose lease has expired (an engine died mid-run without releasing it), so a

@@ -18,10 +18,9 @@ import (
 
 // TestShadowRunSuppressesTerminalWebhookAndFinishedEvent: a shadow (fork-compare) run
 // reaching a terminal state must fire neither a terminal webhook nor a run.finished
-// event - both are guarded on applyEmit/applyWebhook/applyRunWorkflow already, but the
-// terminal seam (notifyRunTerminal, the run events) had no such guard, so a shadow
-// run's completion looked identical to a real run's to every subscriber. A sibling
-// non-shadow run in the same test proves the fix does not also suppress real runs.
+// event: without a guard on the terminal seam (notifyRunTerminal, the run events), a
+// shadow run's completion looks identical to a real run's to every subscriber. A sibling
+// non-shadow run in the same test proves real runs are not suppressed.
 func TestShadowRunSuppressesTerminalWebhookAndFinishedEvent(t *testing.T) {
 	ctx := context.Background()
 	store := openSeeded(t, ctx)

@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-// Adapter is what every full-port adapter carries beside its port methods: the optional
+// Adapter is what every port's adapter carries beside its port methods: the optional
 // features it supports, from its port's closed capability set, and a health check
 // against the service it depends on (nil when it depends on none).
 type Adapter[C ~string] interface {
@@ -35,7 +35,7 @@ const QueueCapabilityCrossEngine QueueCapability = "cross-engine"
 
 var QueueCapabilities = []QueueCapability{QueueCapabilityCrossEngine}
 
-// QueueAdapter is the queue full port: the scheduling the engine uses plus the depth
+// QueueAdapter is the queue port: the scheduling the engine uses plus the depth
 // the metrics gauge reads.
 type QueueAdapter interface {
 	Queue

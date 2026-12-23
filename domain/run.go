@@ -1,4 +1,4 @@
-// Package domain holds duraton entities and the port interfaces the
+// Package domain holds the engine's entities and the port interfaces the
 // application layer depends on. It performs no IO and imports no adapter code.
 package domain
 
@@ -52,9 +52,9 @@ var SuspendedStatuses = []RunStatus{RunPaused, RunNeedsAttention}
 var InFlightStatuses = []RunStatus{RunQueued, RunRunning, RunWaiting}
 
 // RunStatusActiveFilter is a run-LIST filter alias, not a lifecycle status: it selects
-// the in-flight set (InFlightStatuses), mirroring the run_stats "active" bucket. It is
-// deliberately absent from RunStatuses so exhaustive status iteration stays over real
-// lifecycle states, and so "running" filters to running alone (never folding in waiting).
+// the in-flight set (InFlightStatuses). It is deliberately absent from RunStatuses
+// so exhaustive status iteration stays over real lifecycle states, and so "running"
+// filters to running alone (never folding in waiting).
 const RunStatusActiveFilter RunStatus = "active"
 
 // RunStatusAllFilter is a run-LIST filter alias meaning "no status filter": the listing
@@ -125,7 +125,7 @@ type Run struct {
 	WorkflowName string
 	// EventName is the name of the event that triggered the run (the cron trigger
 	// id for a scheduled run). It feeds ctx.event.name; the handler dispatches on
-	// WorkflowName, not this. Empty on runs created before triggers existed.
+	// WorkflowName, not this. Empty when none is recorded.
 	EventName   string
 	TriggerKind TriggerKind
 	NamespaceID string
@@ -189,7 +189,7 @@ type Run struct {
 	// the invoke ctx) and the marker that this run is a shadow fork (side effects render
 	// but do not deliver). Nil on every non-fork-compare run.
 	Fork *ForkSpec
-	// SourceEventID is empty for cron, child (runWorkflow), on-failure, and pre-lineage runs.
+	// SourceEventID is empty for cron, child (runWorkflow) and on-failure runs.
 	SourceEventID string
 	// Session threads a run into one conversation (the gen_ai.conversation.id): a
 	// caller-supplied id passes through verbatim, a runWorkflow child inherits its
@@ -248,7 +248,7 @@ type CreateRunInput struct {
 	// merged (a child's own tags over its parent's) by the caller. Empty for a run
 	// with no tags.
 	Tags map[string]string
-	// ExpiresAt is the latest the run may start (T9 ttlSeconds); nil for no deadline.
+	// ExpiresAt is the latest the run may start (ttlSeconds); nil for no deadline.
 	ExpiresAt *time.Time
 }
 
@@ -281,8 +281,7 @@ const (
 	RunSortDuration RunSortKey = "duration"
 )
 
-// RunSortKeys is the closed set, for validation and for surfacing the choices to
-// callers (the API, the UI's sortable columns, the MCP tool schema).
+// RunSortKeys is the closed set, for validation and for showing the choices to callers.
 var RunSortKeys = []RunSortKey{
 	RunSortStarted, RunSortWorkflow, RunSortStatus, RunSortApp, RunSortDuration,
 }
@@ -419,7 +418,7 @@ type BulkCancelFilter struct {
 	Reason string
 }
 
-// MaxReasonLength is MAX_WORKFLOW_REASON_LENGTH: the longest cancel reason, in characters.
+// MaxReasonLength is the longest cancel reason, in characters.
 const MaxReasonLength = 1000
 
 // BulkCancelResult reports the outcome. Matched is how many runs the filter hit;

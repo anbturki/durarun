@@ -68,8 +68,8 @@ const (
 const WebhookCustomSend WebhookEventType = "custom"
 
 // WebhookSend is what a ctx.webhook.send step asks for: a registered endpoint of the run's
-// namespace, sent a Standard Webhooks envelope of Type and signed with its secret, or the
-// older form, Data posted unsigned to URL. DeliveryID is the step's own, so a replay adds none.
+// namespace, sent a Standard Webhooks envelope of Type and signed with its secret, or
+// Data posted unsigned to URL. DeliveryID is the step's own, so a replay adds none.
 type WebhookSend struct {
 	DeliveryID string
 	EndpointID string
@@ -93,8 +93,7 @@ func ValidWebhookSendType(t string) bool {
 	return len(t) <= WebhookSendTypeMaxLen && webhookSendTypePattern.MatchString(t)
 }
 
-// WebhookEngineEventNames are the webhooks/ events the engine sends itself, held to
-// webhookEngineEventNames in the shared closed-sets file; the relay never delivers one.
+// WebhookEngineEventNames are the webhooks/ events only the engine itself sends.
 var WebhookEngineEventNames = []WebhookEventType{
 	WebhookEndpointDisabledEvent, WebhookDeliveryExhaustedEvent, WebhookEndpointTestEvent,
 }

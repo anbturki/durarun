@@ -119,7 +119,7 @@ var (
 	ErrTokenNotWaiting = errors.New("the token is no longer waiting")
 )
 
-// UsageMeter is the engine's share of USAGE_METERS.
+// UsageMeter is a quantity the engine counts.
 type UsageMeter string
 
 const (
@@ -134,21 +134,17 @@ const (
 	UsageMeterWebhookEgressBytes UsageMeter = "webhooks.egress_bytes"
 )
 
-// WebhookUsageMeters are the meters counted per delivery attempt, held to
-// webhookUsageMeters in the shared closed-sets file.
+// WebhookUsageMeters are the meters counted per delivery attempt.
 var WebhookUsageMeters = []UsageMeter{UsageMeterWebhookDeliveries, UsageMeterWebhookEgressBytes}
 
-// UsageMeters is every meter the engine counts, held to usageMeters then
-// webhookUsageMeters in the shared closed-sets file: the embedder's usage sweep drops
-// a meter it does not know.
+// UsageMeters is every meter the engine counts.
 var UsageMeters = []UsageMeter{
 	UsageMeterRuns, UsageMeterSteps, UsageMeterEvents, UsageMeterStateByteHours,
 	UsageMeterWebhookDeliveries, UsageMeterWebhookEgressBytes,
 }
 
-// UsageMaxAge is USAGE_MAX_AGE_SECONDS, held to the shared closed-sets file: the control
-// plane's usage ledger refuses a row whose hour is older, so a counter past it can never
-// be billed and is purged.
+// UsageMaxAge is how long a usage counter is kept for the embedder to read; an older one
+// is purged.
 const UsageMaxAge = 35 * 24 * time.Hour
 
 // UsageCount is one closed hour of one meter in one namespace.

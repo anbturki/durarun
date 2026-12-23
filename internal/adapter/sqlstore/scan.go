@@ -355,8 +355,8 @@ func scanEvent(sc rowScanner) (domain.EventRecord, error) {
 	if err := sc.Scan(&e.ID, &e.Name, &e.NamespaceID, &e.App, &e.Runner, &source, &data, &receivedAt, &e.Woke, &triggered); err != nil {
 		return domain.EventRecord{}, err
 	}
-	// Read back as stored, not validated: a row written by a transport since removed is
-	// history and must still list. Writes validate.
+	// Read back as stored, not validated: a row whose source is outside the current set must
+	// still list. Writes validate.
 	e.Source = domain.EventSource(source)
 	e.Data = data.Raw
 	e.ReceivedAt = receivedAt.Time

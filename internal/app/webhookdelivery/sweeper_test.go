@@ -590,7 +590,7 @@ func TestSweeperCustomSendIsUnsigned(t *testing.T) {
 }
 
 // A ctx.webhook.send to a registered endpoint is signed with the endpoint's secret under the
-// delivery's own id, is metered like any attempt, and counts toward the endpoint's health.
+// delivery's own id, is counted like any attempt, and counts toward the endpoint's health.
 func TestAnEndpointSendIsSignedWithTheEndpointSecret(t *testing.T) {
 	var got http.Header
 	var gotBody []byte
@@ -625,7 +625,7 @@ func TestAnEndpointSendIsSignedWithTheEndpointSecret(t *testing.T) {
 	}
 }
 
-// TestSweeperBlocksSSRFTarget is the regression test for #97: a URL that resolves to a
+// TestSweeperBlocksSSRFTarget checks that a URL that resolves to a
 // link-local or metadata address is refused by the egress-guarded dialer before any
 // connection, and settles dead in one attempt.
 func TestSweeperBlocksSSRFTarget(t *testing.T) {

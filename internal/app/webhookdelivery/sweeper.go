@@ -56,8 +56,8 @@ const (
 	// webhookUserAgent identifies engine-sent deliveries; the version is the signed
 	// header-set format, bumped when the header contract below changes.
 	webhookUserAgent = "Duraton-Webhooks/1"
-	// redactedHeaderValue replaces a sensitive response-header value so the detail
-	// panel still shows the header was present without persisting the secret.
+	// redactedHeaderValue replaces a sensitive response-header value so the attempt record
+	// still shows the header was present without persisting the secret.
 	redactedHeaderValue = "[redacted]"
 )
 
@@ -371,7 +371,7 @@ func eventID(d domain.WebhookDelivery) string {
 
 // requestHeaders is the header set sent on a delivery POST, the Standard Webhooks headers
 // ("Webhook headers") with the signature absent on a custom send that has no endpoint
-// secret. Recorded verbatim so the detail panel shows the true wire.
+// secret. Recorded verbatim so the attempt record shows the true wire.
 func requestHeaders(msgID string, t int64, signature string) map[string]string {
 	h := map[string]string{
 		headerContentType: contentTypeJSON,

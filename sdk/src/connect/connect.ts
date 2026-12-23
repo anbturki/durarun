@@ -97,7 +97,7 @@ function refusalOf(code: number, reason: string): ConnectRefusedError | null {
     : new ConnectRefusedError(terminal, reason);
 }
 
-/** `http(s)://host/workflows/v1` becomes `ws(s)://host/workflows/v1/connect` (protocol section 2.1). */
+/** `http(s)://host/workflows/v1` becomes `ws(s)://host/workflows/v1/connect`. */
 function connectUrlOf(base: string): string {
   const url = new URL(base);
   url.protocol = url.protocol.replace(/^http/, "ws");
@@ -295,8 +295,7 @@ function drain(worker: Worker): void {
 
 /**
  * Dials the engine and serves passes for `workflows` until closed;
- * reconnects with backoff and registers again on every connection (protocol
- * sections 8.2, 8.3).
+ * reconnects with backoff and registers again on every connection.
  */
 export function connect(options: ConnectOptions): ConnectHandle {
   return openConnection(options, PLAIN_WORKER, Math.random);

@@ -1,6 +1,6 @@
 // Package secretbox seals webhook signing secrets at rest with AES-256-GCM. The
-// engine holds the key (a composition-root config knob); the CLI seals a secret on
-// write, the inbound source and outbound sweeper open it to sign/verify. Secrets
+// engine holds the key (a composition-root config knob); a secret is sealed on write, and
+// the inbound source and outbound sweeper open it to sign/verify. Secrets
 // must be recoverable (HMAC needs the raw key), so they are encrypted, not hashed.
 package secretbox
 

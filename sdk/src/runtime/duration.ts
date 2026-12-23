@@ -14,7 +14,7 @@ function isUnit(unit: string): unit is keyof typeof UNIT_MS {
   return unit in UNIT_MS;
 }
 
-/** Integer milliseconds, as every duration travels on the wire (protocol section 3.2.1). */
+/** Integer milliseconds, as every duration travels on the wire. */
 export function durationMs(duration: Duration): number {
   if (typeof duration === "number") return duration;
   const [, amount = "", unit = ""] = DURATION.exec(duration) ?? [];

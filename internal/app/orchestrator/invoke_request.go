@@ -26,7 +26,7 @@ func buildInvokeRequest(ctx context.Context, run domain.Run, steps []domain.Step
 	}
 	// event.name is the triggering event (informational); ctx.workflow is the
 	// dispatch key. They differ when a trigger starts a workflow named differently
-	// from its event. A legacy run has no EventName, where it equals WorkflowName.
+	// from its event. A run with no EventName uses WorkflowName.
 	eventName := run.EventName
 	if eventName == "" {
 		eventName = run.WorkflowName

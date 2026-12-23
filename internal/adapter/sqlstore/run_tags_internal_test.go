@@ -17,7 +17,7 @@ func openInternal(t *testing.T) *Store {
 	return s
 }
 
-// AC #5: the tag filter must be index-backed. The EXISTS on run_tag has to seek
+// The tag filter must be index-backed. The EXISTS on run_tag has to seek
 // run_tag_lookup, never scan the table - a scan turns every tag filter into a full walk of
 // a tenant's tag rows.
 //

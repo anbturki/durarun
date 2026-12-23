@@ -46,8 +46,8 @@ type RunnerEndpoint struct {
 	Version   string
 	Framework string
 	Region    string
-	// BuildID is the runner's buildId, else "m:" + the SHA-256 of its canonical manifest
-	//. MaxConcurrency 0 means unbounded.
+	// BuildID is the runner's buildId, else "m:" + the SHA-256 of its canonical manifest.
+	// MaxConcurrency 0 means unbounded.
 	BuildID        string
 	MaxConcurrency int
 	DrainingSince  *time.Time

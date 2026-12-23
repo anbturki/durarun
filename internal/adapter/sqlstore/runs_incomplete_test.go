@@ -12,8 +12,7 @@ import (
 // ListIncompleteRuns is what makes runs survive an engine restart: scheduler.Recover
 // re-enqueues everything it returns. A status wrongly included re-enqueues a finished run;
 // one wrongly excluded strands a live run with no worker, no lease and so no reaper - the
-// exact state the crash-recovery path exists to prevent. Nothing tested it in either
-// package before (checklist 4.3.7.6.1).
+// exact state the crash-recovery path exists to prevent.
 func TestListIncompleteRunsReturnsEveryUnfinishedStatusInStartOrder(t *testing.T) {
 	ctx := context.Background()
 	t0 := time.Date(2026, 6, 14, 10, 0, 0, 0, time.UTC)

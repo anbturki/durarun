@@ -32,8 +32,8 @@ func TestARunPastItsLongestLifeFails(t *testing.T) {
 	}
 }
 
-// Approvals leave the engine; a run that asks for one
-// fails its step non-retriably with step_kind_unavailable instead of parking.
+// Approvals are not served: a run that asks for one fails its step non-retriably with
+// step_kind_unavailable instead of parking.
 func TestAnApprovalStepFailsTheRun(t *testing.T) {
 	ctx := context.Background()
 	store := openSeeded(t, ctx)

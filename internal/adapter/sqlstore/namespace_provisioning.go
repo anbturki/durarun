@@ -17,8 +17,7 @@ type namespaceLimitsRow struct {
 	MaxConcurrentRuns int `json:"maxConcurrentRuns"`
 	MaxQueuedRuns     int `json:"maxQueuedRuns"`
 	MaxSchedules      int `json:"maxSchedules"`
-	// MinScheduleIntervalMs is absent from a namespace pushed before the limit: zero reads
-	// as the default.
+	// MinScheduleIntervalMs may be absent: zero reads as the default.
 	MinScheduleIntervalMs int64 `json:"minScheduleIntervalMs"`
 	MaxConnections        int   `json:"maxConnections"`
 	MaxStepOutputBytes    int   `json:"maxStepOutputBytes"`

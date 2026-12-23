@@ -245,9 +245,9 @@ func (h *registerHook) Register(ctx context.Context, namespace string, req proto
 }
 
 // Registration is what makes a runner resolvable, so the socket has to be routable by the
-// time it happens. It was not: the gateway registered first and joined the routing table
-// afterwards, and a dispatch landing in between was answered with a retriable 503 for a
-// runner that was already connected, spending the run's transient budget for nothing.
+// time it happens. Otherwise a dispatch landing in between is answered with a retriable
+// 503 for a runner that is already connected, spending the run's transient budget for
+// nothing.
 //
 // The assertion reads the routing table rather than issuing an invoke because it runs on
 // the gateway's own goroutine, which has not reached its read loop yet: a real invoke
@@ -435,10 +435,9 @@ func TestInvokeTimesOutOnStalledRunner(t *testing.T) {
 	}
 }
 
-// A connected runner's endpoint used to be immortal: it was live until something deleted
-// it, and startup deleted every one of them at once. It now ages out on the same terms as
-// an HTTP runner endpoint, which is what lets a gateway's rows outlive it by a bounded window
-// instead of being cleared by whichever process happens to start next.
+// A connected runner's endpoint ages out on the same terms as an HTTP runner endpoint, so
+// a gateway's rows outlive it by a bounded window instead of being cleared by whichever
+// process starts next.
 func TestConnRowGoesStaleWithoutATouch(t *testing.T) {
 	ctx := context.Background()
 	clock, store := storeWithClock(t)

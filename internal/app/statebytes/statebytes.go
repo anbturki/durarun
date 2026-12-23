@@ -1,5 +1,4 @@
-// Package statebytes samples each namespace's journal bytes for the
-// workflows.state_byte_hours meter.
+// Package statebytes samples each namespace's journal bytes for usage counting.
 package statebytes
 
 import (

@@ -76,8 +76,8 @@ var specialPurposeCIDRs = []string{
 // own documentation on 2026-08-23.
 //
 // The addresses inside 169.254.0.0/16 and fc00::/7 are already covered by the
-// table above; they are repeated here so the unconditional deny survives an
-// an admin allowlisting the enclosing range, which production does today.
+// table above; they are repeated here so the unconditional deny survives an admin
+// allowlisting the enclosing range.
 var metadataCIDRs = []string{
 	"169.254.169.254/32", // AWS IMDS, GCP, Azure IMDS, DigitalOcean, Oracle
 	"169.254.170.2/32",   // AWS ECS task IAM roles

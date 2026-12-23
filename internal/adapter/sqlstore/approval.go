@@ -291,8 +291,8 @@ func (s *Store) GetApproval(ctx context.Context, id string) (domain.Approval, er
 }
 
 // escalateExpiredSQL is named so the on_timeout filter can be asserted: without it
-// every deciding action would escalate instead of resolving, which looks exactly like
-// the old behaviour and would pass every other test.
+// every deciding action would escalate instead of resolving, which no other test would
+// catch.
 const escalateExpiredSQL = `UPDATE approval SET status = ? WHERE status = ? AND on_timeout = ? AND expires_at IS NOT NULL AND expires_at <= ? RETURNING id`
 
 // EscalateExpiredApprovals never touches the run: an escalated approval is still open,

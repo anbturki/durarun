@@ -40,7 +40,7 @@ func TestRunRecordsStepInput(t *testing.T) {
 	}
 }
 
-// A bare step.run (no input) records SQL NULL, so the dashboard shows no Input tab.
+// A bare step.run (no input) records SQL NULL, so a reader sees there was none.
 func TestBareStepRunRecordsNoInput(t *testing.T) {
 	ctx := context.Background()
 	store := openSeeded(t, ctx)
@@ -110,7 +110,7 @@ func TestEmitStepRecordsSynthesizedInput(t *testing.T) {
 }
 
 // A runWorkflow that fails before it spawns (unknown child) still records its input,
-// so the dashboard's Input tab shows which child it tried to call.
+// so the step row shows which child it tried to call.
 func TestFailedRunWorkflowRecordsItsInput(t *testing.T) {
 	ctx := context.Background()
 	store := openSeeded(t, ctx)

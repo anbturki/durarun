@@ -32,8 +32,8 @@ const (
 	RunFinishedEvent  = "workflows/run.finished"
 )
 
-// EngineEventNames are the events only the engine sends
-// order, held to the shared closed-sets file.
+// EngineEventNames are the events only the engine sends, in the order of
+// conformance/closed-sets.json.
 var EngineEventNames = []string{RunSucceededEvent, RunFailedEvent, RunCancelledEvent, RunFinishedEvent, TokenCompletedEvent}
 
 const runEventPrefix = "workflows/run."

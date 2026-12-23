@@ -36,7 +36,7 @@ function manifestOf<
   };
 }
 
-/** `runner.register` (protocol section 3.2) with the additive `buildId`, `maxConcurrency` and `capabilities` fields. */
+/** `runner.register` with the additive `buildId`, `maxConcurrency` and `capabilities` fields. */
 export function registerPayloadOf<
   TStep extends Step,
   TWorkflow extends AnyWorkflowDefinition<TStep>,

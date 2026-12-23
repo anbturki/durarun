@@ -29,14 +29,10 @@ func (r *sleeperRunner) Invoke(_ context.Context, _, _ string, _ protocol.Invoke
 	}}, nil
 }
 
-// TestRunAwaitingRunnerStaysQueuedThenParksOnce is the reproduction of the reported
-// "parked run flaps to running" (issue #129), traced against the deployed engine: the
-// run that was observed flipping had NO steps at all. Its first dispatch found no live
-// runner, and the no-runner wait wrote status=waiting - the parked status - so the run
-// read as parked before it had ever started, then flipped to running the moment a runner
-// appeared. A run pending its first dispatch must stay `queued`; `waiting` must mean
-// parked on a durable timer, and once genuinely parked the run must stay parked and be
-// re-parked (not re-invoked) by any spurious dispatch before its wake.
+// TestRunAwaitingRunnerStaysQueuedThenParksOnce: a run whose first dispatch finds no
+// live runner has not started, so it must stay `queued` rather than read as parked.
+// `waiting` must mean parked on a durable timer, and once genuinely parked the run must
+// stay parked and be re-parked (not re-invoked) by any spurious dispatch before its wake.
 func TestRunAwaitingRunnerStaysQueuedThenParksOnce(t *testing.T) {
 	ctx := context.Background()
 	clk := fake.NewClock(time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC))

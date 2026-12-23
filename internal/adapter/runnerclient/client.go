@@ -42,8 +42,8 @@ func New(timeout time.Duration, signer domain.Signer, resolver domain.InvokeKeyR
 		http: &http.Client{
 			Timeout:   timeout,
 			Transport: otelhttp.NewTransport(base),
-			// A runner's invoke URL is tenant-controlled, same as the webhook and
-			// OAuth-refresh clients. Without this, a redirect response carries the
+			// A runner's invoke URL is tenant-controlled, like a webhook URL. Without this, a
+			// redirect response carries the
 			// signed X-Duraton-Signature header (and, on 307/308, the signed body)
 			// to whatever host the redirect names - each hop is re-validated by
 			// policy.DialContext, but NewInfrastructurePolicy is deliberately

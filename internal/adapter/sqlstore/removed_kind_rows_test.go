@@ -8,8 +8,8 @@ import (
 	"github.com/anbturki/durarun/domain"
 )
 
-// Rows written by the removed Kafka connector are history: its event provenance and audit
-// kinds are gone from the closed sets, but the rows must still list rather than fail a read.
+// Rows whose event source or audit kind is outside the closed sets must still list rather
+// than fail a read.
 func TestRowsFromARemovedTransportStillReadBack(t *testing.T) {
 	ctx := context.Background()
 	store := openStore(t)

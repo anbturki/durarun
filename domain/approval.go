@@ -43,9 +43,8 @@ func (r ApprovalRisk) rank() int {
 }
 
 // OrDefault is the risk an unclassified request is stored and judged at. It exists so
-// the creation guard and the insert agree: they used to disagree, and a gate written
-// with no risk at all passed a floor check as unranked and was then persisted as medium,
-// which is above the floor it had just escaped.
+// the creation guard and the insert agree: otherwise a gate with no risk passes a floor
+// check as unranked and is then stored as medium, above that floor.
 func (r ApprovalRisk) OrDefault() ApprovalRisk {
 	if r == "" {
 		return RiskMedium
@@ -82,8 +81,8 @@ const (
 	// all, so the call ran with no decider. It reads beside timeout: both name a
 	// mechanism standing where a person would otherwise be named.
 	DecidedViaRule DecidedVia = "rule"
-	// DecidedViaUnrecorded covers a row decided before this column existed. It claims
-	// nothing, which is different from claiming the weakest surface.
+	// DecidedViaUnrecorded covers a decision with no recorded surface. It claims nothing,
+	// which is different from claiming the weakest surface.
 	DecidedViaUnrecorded DecidedVia = "unrecorded"
 )
 
@@ -189,9 +188,8 @@ func (d HitlDecision) Status() ApprovalStatus {
 // it, so a caller never has to enumerate the verbs to know.
 func (d HitlDecision) Executes() bool { return d.Status() == ApprovalApproved }
 
-// DeriveDecision reads the verb out of a decision that named only a status - a caller
-// on the pre-verb API, and the same derivation the backfill migration applies, so old
-// and new callers land the same verb by construction rather than by agreement.
+// DeriveDecision reads the verb out of a decision that named only a status, so every such
+// decision lands the same verb by construction rather than by agreement.
 func DeriveDecision(status ApprovalStatus, editedArgs json.RawMessage) HitlDecision {
 	if status == ApprovalApproved {
 		if len(editedArgs) > 0 {
@@ -203,8 +201,7 @@ func DeriveDecision(status ApprovalStatus, editedArgs json.RawMessage) HitlDecis
 }
 
 // OnTimeout is what happens when an approval's deadline passes undecided. Escalate is
-// the default, so an approval that names no action behaves exactly as every approval did
-// before this field existed.
+// the default, so a passed deadline never decides an approval that names no action.
 //
 // There is deliberately no "skip": ctx.step.approval resolves to a decision the author
 // branches on, so "continue past the gate without running the tool" is already reject,
@@ -297,9 +294,8 @@ func ValidateOnTimeout(o OnTimeout, risk ApprovalRisk, allow []HitlDecision, hum
 // out, or the request gates every call. Closed set, and deliberately not carried on a
 // decision - it answers "how do I stop the next one", not "who cleared this one".
 //
-// The empty value is a third state, not a default: a row written before the engine
-// recorded this genuinely has no origin on record, and a reader must render nothing
-// rather than call it a request it has no evidence for.
+// The empty value is a third state, not a default: a row with no recorded origin has none,
+// and a reader must render nothing rather than call it a request it has no evidence for.
 type ApprovalRaisedBy string
 
 const (
@@ -322,7 +318,7 @@ const SystemRuleActor = "system:rule"
 
 // ApprovalRule is the declarative condition deciding whether a tool call raises a gate
 // at all. Both fields are optional, and an empty rule gates every call - which is what
-// requiresApproval: true has always meant, so no tool written before this changes.
+// requiresApproval: true means.
 type ApprovalRule struct {
 	// If is a CEL expression over ApprovalRuleInput; empty always gates.
 	If string
@@ -373,7 +369,7 @@ func (r ApprovalRule) RaisedBy() ApprovalRaisedBy {
 }
 
 // ApprovalVerdict is one submitted decision, before the engine has decided which half
-// the caller meant. A caller names either the verb or (on the pre-verb API) the status.
+// the caller meant. A caller names either the verb or only the status.
 type ApprovalVerdict struct {
 	Decision   HitlDecision
 	Status     ApprovalStatus
@@ -444,15 +440,15 @@ type Approval struct {
 	// ExpiresAt is the deadline (RequestedAt + the policy timeout); nil when the
 	// approval carries no timeout and so waits indefinitely.
 	ExpiresAt *time.Time
-	// OnTimeout is what the deadline does. Never empty on a stored row - the column
-	// defaults to escalate, which is what every approval did before it existed.
+	// OnTimeout is what the deadline does. Never empty on a stored row: the column defaults
+	// to escalate.
 	OnTimeout OnTimeout
 	DecidedAt *time.Time
 	DecidedBy string
-	// DecidedVia is the surface the decision arrived through; unrecorded on a row
-	// decided before the column existed.
+	// DecidedVia is the surface the decision arrived through; unrecorded when none is on
+	// record.
 	DecidedVia DecidedVia
-	// RaisedBy is why the gate exists; empty on a row stored before it was recorded,
+	// RaisedBy is why the gate exists; empty when it is not on record,
 	// which is unknown rather than "request".
 	RaisedBy ApprovalRaisedBy
 	// Decision is the verb the decider used; empty while the approval is still open.

@@ -81,7 +81,7 @@ func New(d Deps) *Ingestor {
 // Result reports what an event did: Woke is the number of waiting runs it
 // resumed (waitForEvent broadcast); Triggered is the per-workflow fan-out. The
 // top-level outcome flags mirror the first triggered workflow (sorted by name)
-// so a single-match event reads the same as before.
+// so a single-match event reads as one outcome.
 type Result struct {
 	RunID string
 	// EventID is the id of the event this ingest emitted, empty when the request was
@@ -100,7 +100,7 @@ type Result struct {
 }
 
 // withFirstMatchMirrored copies the first fanned-out workflow's outcome onto the
-// top-level fields so a single-match event reads exactly as it did before triggers.
+// top-level fields so a single-match event reads as one outcome.
 func (r Result) withFirstMatchMirrored() Result {
 	if len(r.Triggered) == 0 {
 		return r

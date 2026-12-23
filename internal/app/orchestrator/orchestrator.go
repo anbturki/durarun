@@ -117,7 +117,7 @@ type Deps struct {
 	SampleRatio float64
 	// Namespaces reads a namespace's limits; nil enforces none.
 	Namespaces NamespaceLimits
-	// Expiries reads a run's start deadline (T9 ttlSeconds); nil keeps none.
+	// Expiries reads a run's start deadline (ttlSeconds); nil keeps none.
 	Expiries RunExpiries
 	// NoRunnerRetryDelay is how long a run parks between re-checks while no live
 	// runner is registered for its workflow; NoRunnerMaxWait bounds that wait before
@@ -246,7 +246,7 @@ func (o *Orchestrator) RunOnce(ctx context.Context, runID string) (Outcome, erro
 	if err != nil {
 		return o.handleResolveError(ctx, run, def, now, err)
 	}
-	// Record which runner ran this pass, only when it changes - so the inspector
+	// Record which runner ran this pass, only when it changes - so a run read
 	// shows the executor without a write on every pass of a stable/pinned run.
 	if resolved.ID != "" && resolved.ID != run.ExecutedBy {
 		if err := o.deps.Store.SetRunExecutedBy(ctx, runID, resolved.ID); err != nil {
@@ -302,8 +302,8 @@ func (o *Orchestrator) RunOnce(ctx context.Context, runID string) (Outcome, erro
 	}
 	// Only a completed invoke proves a runner is actually reachable, so the bounded
 	// no-runner wait resets here rather than after the resolve. A resolve says a row
-	// exists, and a row outlives the process holding its socket - resetting there let a
-	// run whose runner was permanently unreachable re-stamp every pass and wait forever.
+	// exists, and a row outlives the process holding its socket: resetting there would let a
+	// run whose runner is permanently unreachable re-stamp every pass and wait forever.
 	if run.AwaitingRunnerSince != nil {
 		if cerr := o.deps.Store.ClearAwaitingRunner(ctx, runID); cerr != nil {
 			return Outcome{}, cerr

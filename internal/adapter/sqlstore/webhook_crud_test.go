@@ -55,7 +55,7 @@ func TestWebhookEndpointUpdateAndDelete(t *testing.T) {
 }
 
 // The inbound dedupe config (key + period) round-trips through create, read, and update,
-// confirming migration 0049's columns are written and scanned.
+// confirming the dedupe columns are written and scanned.
 func TestWebhookSourceDedupeRoundTrip(t *testing.T) {
 	ctx := context.Background()
 	store := openStore(t)
