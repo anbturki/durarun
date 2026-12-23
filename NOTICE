@@ -1,2 +1,4 @@
 Durarun
 Copyright 2026 Duraton
+
+The licences of the Go modules built into the container image are in THIRD_PARTY_LICENSES.
