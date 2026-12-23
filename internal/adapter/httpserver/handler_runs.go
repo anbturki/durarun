@@ -209,7 +209,7 @@ func runCursorValue(sort domain.RunSortKey, run domain.Run) string {
 }
 
 // parseTriggerKind accepts only the known trigger kinds; anything else (including
-// the dashboard's "all") yields no filter.
+// a client's "all") yields no filter.
 func parseTriggerKind(s string) domain.TriggerKind {
 	k := domain.TriggerKind(s)
 	if k.Valid() {

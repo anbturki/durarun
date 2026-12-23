@@ -25,7 +25,7 @@ type WorkflowDefinition struct {
 	Schedules []Schedule
 	// Steps is the optional advisory step manifest (declaration order). Nil for a
 	// workflow that declared none, in which case behaviour is unchanged. It is never
-	// matched against executed steps by the engine; the run view diffs the two.
+	// matched against executed steps by the engine; a client can diff the two.
 	Steps []StepManifest
 	// Tools is the optional advisory tool manifest, the same shape of promise as Steps:
 	// never a constraint on what a run's agent actually calls.

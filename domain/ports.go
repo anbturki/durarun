@@ -24,7 +24,7 @@ type StateStore interface {
 	CreateRunWithSteps(ctx context.Context, in CreateRunInput, seeded []SeededStep) (Run, error)
 	UpdateRunStatus(ctx context.Context, runID string, status RunStatus) error
 	// SetRunExecutedBy records the id of the runner that last executed a pass of
-	// the run, for the run inspector's "which runner ran this" display.
+	// the run, so a run read shows which runner ran it.
 	SetRunExecutedBy(ctx context.Context, runID, runnerID string) error
 	// SetRunBuild records the build of the runner taking the run's pass: the run's latest
 	// build, and its started build when it has none; each step attempt the pass records

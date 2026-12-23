@@ -30,7 +30,7 @@ type framePredicate func(domain.NamespaceTimelineFrame) bool
 // query params - only the matching frames. Two opt-ins generalize it into the namespace-wide
 // transition stream: ?kinds=run_status,step_status also carries step-level frames,
 // and ?since=<RFC3339 ts> resumes the tail from a persisted cursor instead of connect time.
-// Both default to the original run-status-only, tail-from-connect firehose so existing
+// Both default to the run-status-only, tail-from-connect stream so
 // watchAll/watchFiltered consumers are unaffected. Filtering is a per-frame predicate; the
 // tail mechanics are identical (see streamNamespaceTimeline).
 func handleRunStreamAll(d Deps) http.HandlerFunc {
@@ -96,7 +96,7 @@ func resolveSinceCursor(requested time.Time, maxLookback time.Duration, now time
 // parseTimelineKinds reads ?kinds=a,b and keeps only the values in the transition set
 // (run_status, step_status); anything else - including log/ai_chunk, reserved to per-run
 // watch to bound firehose volume - is dropped. An absent or fully-unknown param defaults to
-// run_status only, so a caller that omits it gets the original firehose.
+// run_status only, so a caller that omits it gets the unfiltered stream.
 func parseTimelineKinds(r *http.Request) []domain.TimelineKind {
 	raw := r.URL.Query().Get("kinds")
 	if raw == "" {
@@ -155,8 +155,8 @@ func streamNamespaceTimeline(d Deps, w http.ResponseWriter, r *http.Request, kee
 	heartbeat := time.NewTicker(streamHeartbeat)
 	defer heartbeat.Stop()
 
-	// Resume from the cursor when given; otherwise tail forward from connect time (the
-	// dashboard refetches the whole list on the first frame, so it needs no history).
+	// Resume from the cursor when given; otherwise tail forward from connect time (a
+	// client refetches the whole list on the first frame, so it needs no history).
 	// seen dedupes the re-scanned overlap.
 	watermark := liveBoundary.Add(-namespaceStreamLookback)
 	if !cursor.effective.IsZero() {
